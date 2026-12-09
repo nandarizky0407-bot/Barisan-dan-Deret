@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barisan dan Deret — Slide Interaktif Kelas 10</title>
+<style>
+:root{
+  --ink:#1e293b; --muted:#64748b; --line:#e2e8f0; --card:#ffffff;
+  --violet:#7c3aed; --blue:#2563eb; --teal:#0d9488; --amber:#d97706;
+  --pink:#db2777; --green:#16a34a; --slate:#475569;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',sans-serif;
+  background:linear-gradient(160deg,#0f172a 0%,#1e1b4b 55%,#312e81 100%);
+  color:var(--ink);
+  display:flex;flex-direction:column;
+  height:100vh;height:100dvh;overflow:hidden;
+}
+/* ===== header ===== */
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 14px;color:#e0e7ff;flex:0 0 auto}
+.topbar .brand{font-weight:700;font-size:clamp(.85rem,2.5vw,1rem);letter-spacing:.3px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#progress{height:4px;background:rgba(255,255,255,.14);flex:0 0 auto}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,#818cf8,#c084fc,#f472b6);transition:width .3s}
+.iconbtn{background:rgba(255,255,255,.12);border:none;color:#e0e7ff;border-radius:10px;padding:8px 12px;font-size:1rem;cursor:pointer}
+.iconbtn:hover{background:rgba(255,255,255,.22)}
+/* ===== deck & slides ===== */
+#deck{flex:1 1 auto;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;padding:clamp(12px,3vw,28px);scrollbar-width:thin}
+.slide.active{display:block}
+.card{max-width:980px;margin:0 auto;background:var(--card);border-radius:var(--radius);
+  box-shadow:0 12px 32px rgba(2,6,23,.4);padding:clamp(18px,3.5vw,36px)}
+.kicker{display:inline-block;font-size:clamp(.68rem,1.6vw,.8rem);font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ac,var(--violet));margin-bottom:6px}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-size:clamp(1.4rem,4.2vw,2rem);margin:.2em 0 .5em;color:var(--ac,var(--violet))}
+h3{font-size:clamp(1.05rem,2.8vw,1.25rem);margin:.8em 0 .4em}
+p,li{font-size:clamp(.95rem,2.4vw,1.05rem);line-height:1.65}
+.hint{color:var(--muted);font-size:clamp(.85rem,2.2vw,.95rem)}
+.badge{display:inline-block;background:var(--ac,var(--violet));color:#fff;font-weight:700;font-size:clamp(.72rem,1.8vw,.82rem);padding:4px 12px;border-radius:999px}
+/* rumus & kotak */
+.rumus{background:#f5f3ff;border:2px dashed var(--ac,var(--violet));border-radius:14px;
+  padding:clamp(12px,2.5vw,20px);margin:14px 0;text-align:center;
+  font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:700;color:#111827}
+.rumus small{display:block;font-weight:400;font-size:clamp(.78rem,2vw,.9rem);color:var(--muted);margin-top:6px}
+.contoh{background:#f0fdf4;border-left:5px solid var(--green);border-radius:0 14px 14px 0;padding:clamp(12px,2.5vw,18px);margin:14px 0}
+.contoh .judul{font-weight:700;color:var(--green)}
+.tip{background:#fffbeb;border-left:5px solid var(--amber);border-radius:0 14px 14px 0;padding:clamp(12px,2.5vw,18px);margin:14px 0}
+.tip b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.5vw,18px)}
+.box h3{margin-top:0}
+table.rapi{border-collapse:collapse;width:100%;margin:12px 0}
+table.rapi th,table.rapi td{border:1px solid var(--line);padding:8px 10px;text-align:left;font-size:clamp(.85rem,2.2vw,.98rem)}
+table.rapi th{background:#eef2ff}
+/* cover */
+.cover{background:linear-gradient(145deg,#4c1d95,#2563eb 70%,#0d9488);color:#fff;text-align:center}
+.cover .kicker{color:#c7d2fe}
+.cover h1{text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.cover p{color:#e0e7ff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:clamp(.75rem,2vw,.9rem)}
+.namebox{background:#fff;color:var(--ink);border-radius:14px;padding:clamp(14px,3vw,22px);margin-top:16px;text-align:left;max-width:520px;margin-left:auto;margin-right:auto}
+.namebox h3{margin:0 0 8px;color:var(--ink)}
+.pil-siswa{display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
+.pil-siswa button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:clamp(.85rem,2.2vw,.95rem)}
+.pil-siswa button.on{background:var(--blue);color:#fff}
+.namewrap{display:grid;gap:8px}
+.namewrap input{width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem}
+.namewrap input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+/* apersepsi */
+.skenario{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media (max-width:640px){.skenario{grid-template-columns:1fr}}
+.skenario .box{background:#f8fafc}
+.skenario .emoji{font-size:1.8rem}
+/* latihan */
+.soal-card{border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.5vw,18px);margin:12px 0;background:#fcfcfd}
+.soal-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.soal-q{font-size:clamp(.98rem,2.6vw,1.08rem);line-height:1.6}
+.soal-q.besar{font-size:clamp(1.05rem,3vw,1.25rem)}
+.jawab-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.jawab-input{flex:1 1 140px;min-width:120px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem}
+.jawab-input:focus{outline:2px solid var(--ac,var(--blue));border-color:var(--ac,var(--blue))}
+.btn{border:none;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;color:#fff;background:var(--ac,var(--blue));font-size:clamp(.85rem,2.2vw,.95rem)}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#eef2ff;color:var(--blue)}
+.btn.danger{background:#dc2626}
+.btn.warn{background:#d97706}
+.btn.ok{background:#16a34a}
+.feedback{margin-top:8px;font-weight:600;font-size:clamp(.9rem,2.3vw,1rem)}
+.feedback.benar{color:var(--green)}
+.feedback.salah{color:#dc2626}
+.pembahasan{background:#eff6ff;border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 14px;margin-top:10px;font-size:clamp(.9rem,2.3vw,1rem);line-height:1.65}
+.hidden{display:none}
+/* kuis */
+.opsi{display:grid;gap:8px;margin:12px 0}
+.opsi-item{border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:clamp(.95rem,2.5vw,1.05rem);background:#fff}
+.opsi-item.kunci{border-color:var(--green);background:#f0fdf4}
+.opsi-item.kunci b{color:var(--green)}
+.sub{color:var(--slate);border-top:1px dashed var(--line);padding-top:12px}
+.siswa-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:#f8fafc}
+.siswa-nama{font-weight:700;min-width:110px;flex:1 1 110px;font-size:clamp(.9rem,2.3vw,1rem)}
+.abtn{min-width:42px;padding:8px 0;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;font-weight:800;cursor:pointer;font-size:.95rem}
+.abtn.pilih{background:var(--blue);color:#fff}
+.abtn.locked{cursor:not-allowed;opacity:.85}
+.abtn.hasil-benar{background:var(--green);border-color:var(--green);color:#fff}
+.abtn.hasil-salah{background:#dc2626;border-color:#dc2626;color:#fff}
+.abtn.hasil-kosong{border-color:#94a3b8;color:#94a3b8;background:#fff}
+#quizbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(15,23,42,.85);
+  backdrop-filter:blur(6px);padding:8px 12px;border-top:1px solid rgba(255,255,255,.15)}
+#quizbar.hidden{display:none}
+#quizbar .qb-progress{color:#e0e7ff;font-weight:700;font-size:clamp(.8rem,2vw,.9rem)}
+#qb-timer{color:#fca5a5;font-weight:800;font-size:clamp(1rem,2.6vw,1.2rem);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);border-radius:8px;padding:4px 10px}
+#qb-status{color:#c7d2fe;font-size:clamp(.72rem,1.9vw,.85rem);flex:1 1 100%;min-width:0}
+#qb-banner{flex:1 1 100%;color:#fde68a;font-weight:700;font-size:clamp(.8rem,2vw,.9rem)}
+#quizbar button{border:none;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:clamp(.78rem,2vw,.88rem);white-space:nowrap}
+#qb-plus{background:#d97706;color:#fff}
+#qb-save{background:#2563eb;color:#fff}
+#qb-reveal{background:#0d9488;color:#fff}
+#qb-end{background:#dc2626;color:#fff}
+#quizbar button:disabled{opacity:.45;cursor:not-allowed}
+/* intro kuis */
+.timer-set{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.timer-set input{width:76px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:1.05rem;text-align:center;font-weight:700}
+.oreo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media (max-width:640px){.oreo{grid-template-columns:1fr}}
+/* hasil */
+.tablewrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+.tablewrap table{border-collapse:collapse;width:100%;min-width:520px}
+.tablewrap th,.tablewrap td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;font-size:clamp(.85rem,2.2vw,.98rem);white-space:nowrap}
+.tablewrap th{background:#eef2ff;position:sticky;top:0}
+.nilai-besar{font-weight:800;color:var(--blue)}
+.sumchips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.sumchips .box{flex:1 1 150px;text-align:center;background:#f8fafc}
+.sumchips .angka{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:800;color:var(--blue)}
+/* menu */
+#menu{position:fixed;inset:0;background:rgba(2,6,23,.72);display:none;z-index:60;padding:16px}
+#menu.open{display:flex;align-items:center;justify-content:center}
+.menu-panel{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:82vh;display:flex;flex-direction:column;overflow:hidden}
+.menu-panel h3{margin:0;padding:14px 18px 8px;color:var(--violet)}
+.menu-list{overflow-y:auto;padding:0 12px 14px}
+.menu-group{font-size:.72rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:12px 6px 4px}
+.menu-item{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+  padding:8px 12px;margin:4px 0;cursor:pointer;font-size:.92rem;color:var(--ink)}
+.menu-item:hover{background:#eef2ff;border-color:#c7d2fe}
+.menu-close{align-self:center;margin:10px}
+/* nav */
+footer.nav{flex:0 0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(15,23,42,.6);backdrop-filter:blur(6px)}
+footer.nav button{border:none;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:clamp(.85rem,2.2vw,.95rem)}
+#btn-prev{background:#334155;color:#e0e7ff}
+#btn-next{background:#7c3aed;color:#fff}
+#btn-prev:disabled,#btn-next:disabled{opacity:.4;cursor:not-allowed}
+#slideinfo{color:#cbd5e1;font-size:clamp(.75rem,2vw,.9rem);text-align:center;min-width:0;flex:1}
+#slideinfo b{color:#fff}
+@media (max-width:480px){#slideinfo .lbl{display:none}}
+/* toast */
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#0f172a;color:#fff;
+  padding:10px 18px;border-radius:12px;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:80;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+/* thanks */
+.thanks{text-align:center;background:linear-gradient(150deg,#312e81,#7c3aed 60%,#db2777);color:#fff}
+.thanks h1{font-size:clamp(2rem,7vw,3.2rem)}
+.thanks p{color:#ede9fe}
+.thanks .rumus{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);color:#fff}
+.thanks .rumus small{color:#ddd6fe}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">📊 Barisan &amp; Deret — Matematika Kelas 10</span>
+  <button class="iconbtn" id="btn-menu" title="Daftar slide">☰</button>
+</header>
+<div id="progress"><div id="progressBar"></div></div>
+<main id="deck">
+<!-- ============ COVER ============ -->
+<section class="slide" data-kind="awal" data-menu="Cover" data-group="Pembuka">
+  <div class="card cover">
+    <span class="kicker">Matematika • Kelas X SMA/MA</span>
+    <h1>BARISAN<br>DAN DERET</h1>
+    <p>Belajar pola bilangan: aritmatika &amp; geometri — dengan latihan interaktif dan kuis seru! 🚀</p>
+    <div class="chips">
+      <span class="chip">➕ Aritmatika</span>
+      <span class="chip">✖️ Geometri</span>
+      <span class="chip">🧮 Latihan 30 Soal</span>
+      <span class="chip">🏆 Kuis 20 Soal</span>
+    </div>
+    <div class="namebox">
+      <h3>👤 Siapa yang hadir hari ini?</h3>
+      <p class="hint" style="margin:0 0 4px">Pilih jumlah siswa, lalu tulis nama kalian. Nama ini akan dipakai pada kuis.</p>
+      <div class="pil-siswa" id="pil-siswa">
+        <button data-n="1">1 siswa</button>
+        <button data-n="2" class="on">2 siswa</button>
+        <button data-n="3">3 siswa</button>
+        <button data-n="4">4 siswa</button>
+      </div>
+      <div class="namewrap" id="namewrap">
+        <input type="text" id="name-0" placeholder="Nama Siswa 1" maxlength="30">
+        <input type="text" id="name-1" placeholder="Nama Siswa 2" maxlength="30">
+        <input type="text" id="name-2" placeholder="Nama Siswa 3" maxlength="30" class="hidden">
+        <input type="text" id="name-3" placeholder="Nama Siswa 4" maxlength="30" class="hidden">
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <button class="btn" id="btn-mulai" style="background:#16a34a">▶ Mulai Presentasi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APERSEPSI ============ -->
+<section class="slide" data-kind="awal" data-menu="Apersepsi" data-group="Pembuka">
+  <div class="card" style="--ac:#0d9488">
+    <span class="kicker">Apersepsi • Memulai dengan Pertanyaan</span>
+    <h2>🔍 Perhatikan Pola di Sekitar Kita!</h2>
+    <p>Hampir semua hal di kehidupan menyusun dirinya mengikuti <b>pola</b>. Coba perhatikan empat situasi berikut, lalu diskusikan dengan teman sebangkumu.</p>
+    <div class="skenario">
+      <div class="box"><div class="emoji">🎬</div><b>Kursi Bioskop</b>
+        <p>Baris pertama 20 kursi, baris kedua 22, baris ketiga 24, … setiap baris <b>bertambah 2</b>.</p></div>
+      <div class="box"><div class="emoji">📄</div><b>Melipat Kertas</b>
+        <p>Selembar kertas dilipat: menjadi 2 bagian, dilipat lagi 4, lalu 8, 16, … setiap lipatan <b>dilipatgandakan</b>.</p></div>
+      <div class="box"><div class="emoji">🦠</div><b>Bakteri Membelah</b>
+        <p>5 bakteri membelah dua setiap 20 menit: 5, 10, 20, 40, … jumlahnya <b>meledak</b> dengan cepat!</p></div>
+      <div class="box"><div class="emoji">🏃</div><b>Program Lari</b>
+        <p>Menit pertama 100 m, tiap menit berikutnya <b>berkurang 5 m</b>: 100, 95, 90, 85, …</p></div>
+    </div>
+    <div class="tip"><b>Pertanyaan pemantik:</b>
+      <ul style="margin:6px 0 0">
+        <li>Pola <b>+2</b> dan pola <b>×2</b> — apa perbedaan cara tumbuhnya?</li>
+        <li>Bagaimana cara <b>menebak suku ke-100</b> tanpa menulis semua suku satu per satu?</li>
+        <li>Pernahkah kamu menjumlahkan <b>semua</b> suku suatu pola? Untuk apa?</li>
+      </ul>
+    </div>
+    <p><b>Tujuan kita hari ini:</b> menemukan "jalan pintas" untuk menjawab pertanyaan-pertanyaan itu — itulah <b>rumus barisan dan deret</b>!</p>
+  </div>
+</section>
+
+<!-- ============ TUJUAN ============ -->
+<section class="slide" data-kind="awal" data-menu="Tujuan Pembelajaran" data-group="Pembuka">
+  <div class="card" style="--ac:#2563eb">
+    <span class="kicker">Tujuan Pembelajaran</span>
+    <h2>🎯 Setelah Pembelajaran Ini, Kamu Dapat…</h2>
+    <ul>
+      <li>✅ Menjelaskan <b>pengertian barisan dan deret</b> serta notasi U<sub>n</sub> dan S<sub>n</sub>.</li>
+      <li>✅ Menentukan <b>suku ke-n barisan aritmatika</b> dengan rumus U<sub>n</sub> = a + (n−1)b.</li>
+      <li>✅ Menghitung <b>jumlah n suku pertama deret aritmatika</b> (S<sub>n</sub>).</li>
+      <li>✅ Menentukan <b>a dan b</b> apabila yang diketahui <b>bukan suku pertama</b>, misalnya U<sub>5</sub> dan U<sub>9</sub>.</li>
+      <li>✅ Menentukan <b>suku ke-n barisan geometri</b> dan rasionya.</li>
+      <li>✅ Menghitung <b>jumlah n suku pertama deret geometri</b>.</li>
+      <li>✅ Menyelesaikan <b>masalah sehari-hari</b> (kursi, bakteri, tabungan) dengan barisan dan deret.</li>
+    </ul>
+    <div class="tip"><b>Alur belajar kita:</b> Materi → Latihan (30 soal berpembahasan) → Kuis 20 soal pilihan ganda → Hasil &amp; refleksi. Siap? Ayo mulai! 💪</div>
+  </div>
+</section>
+<!-- ============ MATERI 1: DEFINISI ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="0" data-menu="Materi 1: Definisi" data-group="Materi">
+  <div class="card" style="--ac:#7c3aed">
+    <span class="kicker">Materi 1</span>
+    <h2>📖 Definisi Barisan dan Deret</h2>
+    <p><b>Barisan bilangan</b> adalah susunan bilangan yang diurutkan mengikuti pola atau aturan tertentu. Setiap anggota barisan disebut <b>suku</b>, ditulis U<sub>1</sub> (suku pertama), U<sub>2</sub> (suku kedua), …, U<sub>n</sub> (suku ke-n).</p>
+    <div class="rumus">Barisan: 3, 7, 11, 15, …<small>polanya: selalu bertambah 4 (beda konstan)</small></div>
+    <p><b>Deret</b> adalah <b>penjumlahan</b> suku-suku suatu barisan. Jika barisan 3, 7, 11, 15, … dijumlahkan menjadi 3 + 7 + 11 + 15 + …, itulah deret. Jumlah <i>n</i> suku pertama dilambangkan <b>S<sub>n</sub></b>.</p>
+    <div class="rumus">S<sub>3</sub> = 3 + 7 + 11 = 21<small>contoh: jumlah tiga suku pertama</small></div>
+    <div class="grid2">
+      <div class="box"><h3>➕ Barisan Aritmatika</h3>
+        <p>Beda (<b>b</b>) konstan: b = U<sub>n+1</sub> − U<sub>n</sub>.<br>Contoh: 3, 7, 11, 15 → b = 4.<br><i>Cek dengan: pengurangan (kurang).</i></p></div>
+      <div class="box"><h3>✖️ Barisan Geometri</h3>
+        <p>Rasio (<b>r</b>) konstan: r = U<sub>n+1</sub> / U<sub>n</sub>.<br>Contoh: 2, 6, 18, 54 → r = 3.<br><i>Cek dengan: pembagian (bagi).</i></p></div>
+    </div>
+    <div class="tip"><b>Ingat:</b> barisan = <b>deretan bilangan</b>; deret = <b>jumlah</b> bilangan barisan tersebut. Untuk mengenali jenisnya: cek <b>selisih</b> → aritmatika, cek <b>rasio</b> → geometri.</div>
+  </div>
+</section>
+
+<!-- ============ MATERI 2: BARISAN ARITMATIKA ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="1" data-menu="Materi 2: Barisan Aritmatika" data-group="Materi">
+  <div class="card" style="--ac:#2563eb">
+    <span class="kicker">Materi 2</span>
+    <h2>➕ Rumus Barisan Aritmatika</h2>
+    <p>Barisan aritmatika adalah barisan yang <b>beda (selisih) setiap dua suku berurutan selalu sama</b>. Beda ditulis <b>b</b> dan bisa positif, nol, atau negatif.</p>
+    <div class="rumus">U<sub>n</sub> = a + (n − 1) b<small>a = suku pertama • b = beda • n = nomor suku</small></div>
+    <p><b>Cara cepat mencari b:</b> kurangkan dua suku berurutan, misalnya b = U<sub>2</sub> − U<sub>1</sub>. Lalu untuk mencari suku ke-n, cukup <i>substitusi</i> a, b, dan n ke rumus.</p>
+    <div class="contoh"><span class="judul">Contoh terjawab:</span>
+      <p style="margin:6px 0">Barisan <b>5, 8, 11, …</b>. Tentukan U<sub>12</sub>!</p>
+      <p style="margin:6px 0">a = 5, b = 8 − 5 = 3.<br>U<sub>12</sub> = 5 + (12 − 1)·3 = 5 + 33 = <b>38</b>. ✔</p>
+    </div>
+    <div class="tip"><b>Hati-hati!</b> Yang dikalikan b adalah <b>(n − 1)</b>, bukan n. Suku kedua = a + 1·b, suku ketiga = a + 2·b, dan seterusnya.</div>
+  </div>
+</section>
+
+<!-- ============ MATERI 3: DERET ARITMATIKA ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="2" data-menu="Materi 3: Deret Aritmatika" data-group="Materi">
+  <div class="card" style="--ac:#0d9488">
+    <span class="kicker">Materi 3</span>
+    <h2>🧮 Rumus Deret Aritmatika</h2>
+    <p><b>Deret aritmatika</b> adalah penjumlahan suku-suku barisan aritmatika. Ada <b>dua bentuk rumus</b> — pilih yang informasinya paling lengkap!</p>
+    <div class="rumus">S<sub>n</sub> = <sup>n</sup>⁄<sub>2</sub> (2a + (n − 1) b)<small>gunakan jika diketahui a dan b</small></div>
+    <div class="rumus">S<sub>n</sub> = <sup>n</sup>⁄<sub>2</sub> (a + U<sub>n</sub>)<small>gunakan jika diketahui suku pertama dan suku terakhir</small></div>
+    <div class="contoh"><span class="judul">Contoh terjawab:</span>
+      <p style="margin:6px 0">Hitung <b>2 + 5 + 8 + … + 29</b>!</p>
+      <p style="margin:6px 0">a = 2, b = 3, U<sub>n</sub> = 29 → banyak suku: n = (29 − 2)/3 + 1 = 10.<br>
+      S<sub>10</sub> = <sup>10</sup>⁄<sub>2</sub> (2 + 29) = 5 · 31 = <b>155</b>. ✔</p>
+    </div>
+    <div class="tip"><b>Tips mencari n:</b> jika suku terakhir diketahui, n = (U<sub>n</sub> − a)/b + 1. Rumus S<sub>n</sub> = <sup>n</sup>⁄<sub>2</sub>(a + U<sub>n</sub>) sangat praktis karena <b>tidak perlu mencari b</b>.</div>
+  </div>
+</section>
+
+<!-- ============ MATERI 4: DIKETAHUI SUKU KE-N ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="3" data-menu="Materi 4: Diketahui Suku ke-n" data-group="Materi">
+  <div class="card" style="--ac:#d97706">
+    <span class="kicker">Materi 4</span>
+    <h2>🔎 Diketahui Suku ke-n (Bukan Suku Pertama)</h2>
+    <p>Seringkali soal <b>tidak memberi a</b>, tetapi memberi dua suku lain, misalnya U<sub>5</sub> dan U<sub>9</sub>. Karena U<sub>n</sub> = a + (n−1)b memuat dua variabel (a dan b), <b>dua suku yang diketahui = dua persamaan</b> yang bisa diselesaikan.</p>
+    <div class="rumus">b = <sup>U<sub>q</sub> − U<sub>p</sub></sup>⁄<sub>q − p</sub><small>rumus selisih: lompatan dari suku ke-p ke suku ke-q sebanyak (q − p) × b</small></div>
+    <p><b>Langkah penyelesaian:</b></p>
+    <ol>
+      <li>Hitung <b>b</b> dengan rumus selisih di atas.</li>
+      <li>Substitusikan b ke <b>satu suku yang diketahui</b> → dapat <b>a</b>.</li>
+      <li>Tulis rumus U<sub>n</sub> atau suku yang diminta soal.</li>
+    </ol>
+    <div class="contoh"><span class="judul">Contoh terjawab:</span>
+      <p style="margin:6px 0">Diketahui U<sub>5</sub> = 13 dan U<sub>9</sub> = 25. Tentukan U<sub>n</sub>!</p>
+      <p style="margin:6px 0">b = (25 − 13)/(9 − 5) = 12/4 = 3.<br>
+      a = U<sub>5</sub> − 4b = 13 − 12 = 1.<br>
+      U<sub>n</sub> = 1 + 3(n − 1) = <b>3n − 2</b>. Cek: U<sub>9</sub> = 27 − 2 = 25 ✔</p>
+    </div>
+    <div class="tip"><b>Kenapa rumus selisih bekerja?</b> Karena dari U<sub>p</sub> ke U<sub>q</sub> terjadi <b>(q − p) kali lompatan sebesar b</b>, sehingga U<sub>q</sub> − U<sub>p</sub> = (q − p)·b. Boleh juga membuat dua persamaan lengkap lalu dieliminasi — rumus selisih hanyalah jalan pintasnya.</div>
+  </div>
+</section>
+
+<!-- ============ MATERI 5: BARISAN GEOMETRI ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="4" data-menu="Materi 5: Barisan Geometri" data-group="Materi">
+  <div class="card" style="--ac:#db2777">
+    <span class="kicker">Materi 5</span>
+    <h2>✖️ Barisan Geometri</h2>
+    <p>Barisan geometri adalah barisan yang <b>rasio (perbandingan) setiap dua suku berurutan selalu sama</b>, ditulis r = U<sub>n+1</sub> / U<sub>n</sub>. Rasio boleh bulat, pecahan, bahkan negatif.</p>
+    <div class="rumus">U<sub>n</sub> = a · r<sup>n − 1</sup><small>a = suku pertama • r = rasio • n = nomor suku</small></div>
+    <div class="contoh"><span class="judul">Contoh terjawab:</span>
+      <p style="margin:6px 0">Barisan <b>5, 10, 20, …</b>. Tentukan U<sub>7</sub>!</p>
+      <p style="margin:6px 0">r = 10/5 = 2, a = 5.<br>U<sub>7</sub> = 5 · 2<sup>6</sup> = 5 · 64 = <b>320</b>. ✔</p>
+    </div>
+    <div class="box" style="margin-top:12px"><h3>Triks penting saat a tidak diketahui</h3>
+      <p>Perbandingan dua suku: <b>U<sub>m</sub> / U<sub>n</sub> = r<sup>m − n</sup></b>. Contoh: dari U<sub>3</sub> = 12 dan U<sub>6</sub> = 96, maka r<sup>3</sup> = 96/12 = 8, sehingga r = 2 dan a = U<sub>3</sub>/r<sup>2</sup> = 12/4 = 3.</p></div>
+    <div class="tip"><b>Catatan:</b> jika r &gt; 1 barisan membesar; jika 0 &lt; r &lt; 1 barisan mengecil; jika r negatif, tanda suku bergantian (+, −, +, −, …).</div>
+  </div>
+</section>
+
+<!-- ============ MATERI 6: DERET GEOMETRI ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="5" data-menu="Materi 6: Deret Geometri" data-group="Materi">
+  <div class="card" style="--ac:#16a34a">
+    <span class="kicker">Materi 6</span>
+    <h2>📈 Deret Geometri</h2>
+    <p><b>Deret geometri</b> adalah penjumlahan suku-suku barisan geometri, misalnya 3 + 6 + 12 + 24 + …. Rumus jumlah <i>n</i> suku pertamanya:</p>
+    <div class="rumus">S<sub>n</sub> = <sup>a(r<sup>n</sup> − 1)</sup>⁄<sub>r − 1</sub> , untuk r ≠ 1<small>jika r = 1, semua suku sama sehingga S<sub>n</sub> = a · n</small></div>
+    <div class="contoh"><span class="judul">Contoh terjawab:</span>
+      <p style="margin:6px 0">Hitung <b>3 + 6 + 12 + 24 + 48</b>!</p>
+      <p style="margin:6px 0">a = 3, r = 2, n = 5.<br>S<sub>5</sub> = 3(2<sup>5</sup> − 1)/(2 − 1) = 3 · 31 = <b>93</b>. ✔ (Cek langsung: 3+6+12+24+48 = 93)</p>
+    </div>
+    <div class="box" style="margin-top:12px"><h3>🚀 Pengayaan: Deret Geometri Tak Hingga</h3>
+      <p>Jika |r| &lt; 1 (misal r = ½), suku-sukunya makin kecil dan jumlahnya menuju satu nilai: <b>S<sub>∞</sub> = a / (1 − r)</b>. Contoh: 9 + 3 + 1 + ⅓ + … = 9/(1 − ⅓) = 9 · ⅔ = 13,5.</p></div>
+    <div class="tip"><b>Ingat:</b> perhatikan syarat <b>r ≠ 1</b> pada rumus, dan hati-hati dengan tanda saat r negatif — tanda kurung pada (r<sup>n</sup> − 1) sangat membantu.</div>
+  </div>
+</section>
+<!-- ============ PENGANTAR KUIS ============ -->
+<section class="slide" data-kind="awal" data-menu="Pengantar Kuis" data-group="Kuis">
+  <div class="card" style="--ac:#2563eb">
+    <span class="kicker">Kuis Kelas</span>
+    <h2>🏆 Kuis 20 Soal Pilihan Ganda</h2>
+    <div class="oreo">
+      <div class="box">
+        <h3>📋 Aturan Main</h3>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li>Setiap soal berisi <b>4 pilihan (A–D)</b>.</li>
+          <li>Setiap siswa menekan tombol pilihan <b>pada baris namanya</b>.</li>
+          <li>Tekan <b>Simpan Jawaban</b> untuk mengunci jawaban soal tersebut.</li>
+          <li>Jika <b>semua siswa sudah menjawab</b> (atau <b>waktu habis</b>), kunci jawaban + <b>pembahasan</b> muncul otomatis.</li>
+          <li>Butuh waktu ekstra? Tekan <b>+15 detik</b>.</li>
+          <li>Setelah selesai, tekan <b>Akhiri Kuis</b> untuk melihat hasil setiap siswa.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>👥 Peserta</h3>
+        <div id="preview-siswa" class="chips" style="justify-content:flex-start"><span class="chip">Siswa 1</span><span class="chip">Siswa 2</span></div>
+        <h3 style="margin-top:14px">⏱️ Atur Waktu (oleh tutor)</h3>
+        <div class="timer-set">
+          <input type="number" id="quiz-menit" min="0" max="180" value="30"> <span>menit</span>
+          <input type="number" id="quiz-detik" min="0" max="59" value="0"> <span>detik</span>
+        </div>
+        <p class="hint" style="margin-top:8px">Isi <b>0 menit dan 0 detik</b> untuk kuis tanpa batas waktu.</p>
+        <button class="btn ok" id="btn-start-quiz" style="margin-top:10px">▶ Mulai Kuis Sekarang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HASIL KUIS ============ -->
+<section class="slide" data-kind="akhir" data-menu="Hasil Kuis" data-group="Penutup">
+  <div class="card" style="--ac:#2563eb">
+    <span class="kicker">Rekap</span>
+    <h2>📊 Hasil Pengerjaan Siswa</h2>
+    <div id="hasil-isi"><p class="hint">Belum ada data. Kerjakan kuis terlebih dahulu, lalu tekan tombol <b>Akhiri Kuis</b>.</p></div>
+    <div class="tip"><b>Untuk tutor:</b> nilai = (jawaban benar ÷ 20) × 100. Soal yang tidak disimpan dihitung sebagai kosong. Bahas soal yang paling banyak salah bersama siswa, lalu lanjutkan ke refleksi. 💡</div>
+  </div>
+</section>
+
+<!-- ============ KESIMPULAN ============ -->
+<section class="slide" data-kind="akhir" data-menu="Kesimpulan" data-group="Penutup">
+  <div class="card" style="--ac:#7c3aed">
+    <span class="kicker">Kesimpulan</span>
+    <h2>🧠 Peta Rumus Barisan &amp; Deret</h2>
+    <div class="tablewrap">
+      <table class="rapi" style="min-width:560px">
+        <tr><th>Jenis</th><th>Barisan (suku ke-n)</th><th>Deret (jumlah n suku)</th></tr>
+        <tr><td><b>➕ Aritmatika</b><br><span class="hint">beda b konstan</span></td>
+            <td>U<sub>n</sub> = a + (n − 1)b</td>
+            <td>S<sub>n</sub> = <sup>n</sup>⁄<sub>2</sub> (2a + (n−1)b)<br>= <sup>n</sup>⁄<sub>2</sub> (a + U<sub>n</sub>)</td></tr>
+        <tr><td><b>✖️ Geometri</b><br><span class="hint">rasio r konstan</span></td>
+            <td>U<sub>n</sub> = a · r<sup>n−1</sup></td>
+            <td>S<sub>n</sub> = <sup>a(r<sup>n</sup> − 1)</sup>⁄<sub>r − 1</sub> , r ≠ 1<br>(jika r = 1 → S<sub>n</sub> = a·n)</td></tr>
+      </table>
+    </div>
+    <ul>
+      <li>🔑 Barisan = <b>deretan bilangan berpola</b>; deret = <b>penjumlahannya</b>.</li>
+      <li>🔑 Jika suku pertama tidak diketahui, pakai <b>b = (U<sub>q</sub> − U<sub>p</sub>)/(q − p)</b> atau <b>U<sub>m</sub>/U<sub>n</sub> = r<sup>m−n</sup></b>.</li>
+      <li>🔍 Cek jenis barisan: selisih konstan → aritmatika; rasio konstan → geometri.</li>
+      <li>🌍 Barisan &amp; deret hidup di sekitar kita: kursi bioskop, bakteri, bunga tabungan, program lari.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ REFLEKSI ============ -->
+<section class="slide" data-kind="akhir" data-menu="Refleksi" data-group="Penutup">
+  <div class="card" style="--ac:#0d9488">
+    <span class="kicker">Refleksi</span>
+    <h2>🪞 Bagaimana Perasaanmu Hari Ini?</h2>
+    <p>Tulis jawabanmu di buku catatan (atau bagikan secara bergantian di depan kelas):</p>
+    <div class="box" style="margin:10px 0"><b>1.</b> Bagian mana yang paling <b>mudah</b> dan mana yang paling <b>sulit</b> untukmu? Mengapa?</div>
+    <div class="box" style="margin:10px 0"><b>2.</b> Tuliskan perbedaan <b>barisan aritmatika</b> dan <b>barisan geometri</b> dengan kalimatmu sendiri, lengkap dengan satu contoh masing-masing.</div>
+    <div class="box" style="margin:10px 0"><b>3.</b> Sebutkan <b>satu contoh barisan atau deret</b> yang kamu temukan di kehidupan sehari-hari (di rumah, di media sosial, atau di alam), dan jelaskan polanya.</div>
+    <div class="box" style="margin:10px 0"><b>4.</b> Nilai dirimu hari ini dari 1–10, lalu tuliskan <b>satu langkah</b> yang akan kamu lakukan agar lebih menguasai materi ini.</div>
+    <div class="tip"><b>Untuk tutor:</b> gunakan jawaban refleksi untuk menentukan remedial atau pengayaan pada pertemuan berikutnya. 🙌</div>
+  </div>
+</section>
+
+<!-- ============ THANKS ============ -->
+<section class="slide" data-kind="akhir" data-menu="Penutup" data-group="Penutup">
+  <div class="card thanks">
+    <h1>Thank You<br>for Today! 🌟</h1>
+    <p>Terima kasih atas semangat belajarnya hari ini. Sampai jumpa di materi berikutnya — jangan lupa tetap berlatih, ya!</p>
+    <div class="rumus">U<sub>n</sub> = a + (n−1)b &nbsp;•&nbsp; U<sub>n</sub> = a·r<sup>n−1</sup><small>bawa dua rumus ini pulang, sisanya akan mengikuti 😊</small></div>
+    <div class="chips">
+      <span class="chip">📚 Matematika Kelas 10</span>
+      <span class="chip">➕✖️ Barisan &amp; Deret</span>
+      <span class="chip">💪 Keep Practicing!</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- quiz bar -->
+<div id="quizbar" class="hidden">
+  <span class="qb-progress" id="qb-progress">Soal 1/20</span>
+  <span id="qb-timer">--:--</span>
+  <button id="qb-plus">+15 detik</button>
+  <button id="qb-save">Simpan Jawaban</button>
+  <button id="qb-reveal">Buka Pembahasan</button>
+  <button id="qb-end">Akhiri Kuis</button>
+  <span id="qb-banner" class="hidden"></span>
+  <span id="qb-status"></span>
+</div>
+
+<footer class="nav">
+  <button id="btn-prev">◀ Sebelumnya</button>
+  <div id="slideinfo"><b>1</b>/<span>1</span> <span class="lbl"></span></div>
+  <button id="btn-next">Berikutnya ▶</button>
+</footer>
+
+<!-- menu overlay -->
+<div id="menu">
+  <div class="menu-panel">
+    <h3>📑 Daftar Slide</h3>
+    <div class="menu-list" id="menu-list"></div>
+    <button class="btn menu-close" id="menu-close">Tutup</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ====== DATA (dinject oleh build_html.py dari scripts/data.json) ====== */
+const DATA = {"topics": [{"judul": "Definisi Barisan dan Deret", "latihan": [{"q": "Perhatikan barisan: <b>4, 9, 14, 19, …</b><br>Tentukan suku berikutnya!", "a": "24", "accept": ["24"], "bahas": "Selisih suku berurutan: 9−4 = 5, 14−9 = 5, 19−14 = 5 → beda konstan <b>b = 5</b> (barisan aritmatika). Suku berikutnya = 19 + 5 = <b>24</b>."}, {"q": "Perhatikan barisan: <b>3, 6, 12, 24, …</b><br>Tentukan suku berikutnya!", "a": "48", "accept": ["48"], "bahas": "Rasio: 6/3 = 2, 12/6 = 2, 24/12 = 2 → rasio konstan <b>r = 2</b> (barisan geometri). Suku berikutnya = 24 × 2 = <b>48</b>."}, {"q": "Barisan <b>7, 10, 13, 16, …</b> termasuk barisan <i>aritmatika</i> atau <i>geometri</i>? Tulis satu kata jawabanmu!", "a": "aritmatika", "accept": ["aritmatika", "aritmetika", "barisan aritmatika"], "bahas": "Selisih: 10−7 = 3, 13−10 = 3, 16−13 = 3 → konstan. Rasio: 10/7 ≈ 1,43 tetapi 13/10 = 1,3 → tidak konstan. Karena <b>beda konstan</b>, barisan ini <b>aritmatika</b> dengan b = 3."}, {"q": "Sebuah barisan memiliki rumus suku ke-n <b>U<sub>n</sub> = 3n − 1</b>. Tuliskan empat suku pertamanya!<br><i>Format jawaban (contoh): 1, 2, 3, 4</i>", "a": "2, 5, 8, 11", "accept": ["2,5,8,11", "2, 5, 8, 11", "2,5,8,11,", "2 dan 5 dan 8 dan 11"], "bahas": "U<sub>1</sub> = 3(1)−1 = 2, U<sub>2</sub> = 3(2)−1 = 5, U<sub>3</sub> = 3(3)−1 = 8, U<sub>4</sub> = 3(4)−1 = 11. Jadi empat suku pertama: <b>2, 5, 8, 11</b>."}, {"q": "Hitunglah nilai deret <b>2 + 5 + 8 + 11</b>!", "a": "26", "accept": ["26"], "bahas": "Deret adalah <b>penjumlahan</b> suku-suku barisan. 2 + 5 = 7, 7 + 8 = 15, 15 + 11 = <b>26</b>. (Deret ini berasal dari barisan aritmatika 2, 5, 8, 11 dengan b = 3.)"}]}, {"judul": "Rumus Barisan Aritmatika", "latihan": [{"q": "Diketahui barisan aritmatika dengan <b>a = 5</b> dan <b>b = 3</b>. Tentukan <b>U<sub>10</sub></b>!", "a": "32", "accept": ["32"], "bahas": "U<sub>n</sub> = a + (n−1)b → U<sub>10</sub> = 5 + (10−1)·3 = 5 + 27 = <b>32</b>."}, {"q": "Barisan <b>8, 13, 18, …</b> merupakan barisan aritmatika. Tentukan <b>U<sub>20</sub></b>!", "a": "103", "accept": ["103"], "bahas": "a = 8, b = 13−8 = 5. U<sub>20</sub> = 8 + (20−1)·5 = 8 + 95 = <b>103</b>."}, {"q": "Diketahui barisan aritmatika dengan <b>a = 7</b> dan <b>b = 4</b>. Tentukan <b>U<sub>15</sub></b>!", "a": "63", "accept": ["63"], "bahas": "U<sub>15</sub> = 7 + (15−1)·4 = 7 + 56 = <b>63</b>."}, {"q": "Pada barisan <b>10, 16, 22, …</b>, suku ke berapakah yang bernilai <b>76</b>?", "a": "12", "accept": ["12"], "bahas": "b = 16−10 = 6. 76 = 10 + (n−1)·6 → (n−1)·6 = 66 → n−1 = 11 → <b>n = 12</b>. Cek: U<sub>12</sub> = 10 + 11·6 = 76 ✓"}, {"q": "Suku ketiga sebuah barisan aritmatika adalah <b>11</b> dan bedanya <b>4</b>. Tentukan suku pertama (a)!", "a": "3", "accept": ["3"], "bahas": "U<sub>3</sub> = a + 2b → 11 = a + 2·4 = a + 8 → <b>a = 3</b>."}]}, {"judul": "Rumus Deret Aritmatika", "latihan": [{"q": "Diketahui barisan aritmatika dengan <b>a = 4</b> dan <b>b = 3</b>. Tentukan jumlah 10 suku pertama <b>S<sub>10</sub></b>!", "a": "175", "accept": ["175"], "bahas": "S<sub>n</sub> = n/2 · (2a + (n−1)b) → S<sub>10</sub> = 10/2 · (2·4 + 9·3) = 5 · (8 + 27) = 5 · 35 = <b>175</b>."}, {"q": "Hitunglah <b>2 + 5 + 8 + … + 23</b>!", "a": "100", "accept": ["100"], "bahas": "a = 2, b = 3, U<sub>n</sub> = 23 → n = (23−2)/3 + 1 = 8. S<sub>8</sub> = 8/2 · (2 + 23) = 4 · 25 = <b>100</b>."}, {"q": "Deret <b>7 + 12 + 17 + …</b>. Tentukan <b>S<sub>15</sub></b>!", "a": "630", "accept": ["630"], "bahas": "a = 7, b = 5. U<sub>15</sub> = 7 + 14·5 = 77. S<sub>15</sub> = 15/2 · (7 + 77) = 15/2 · 84 = <b>630</b>."}, {"q": "Hitunglah jumlah 20 suku pertama deret bilangan genap <b>2 + 4 + 6 + …</b>!", "a": "420", "accept": ["420"], "bahas": "a = 2, b = 2, U<sub>20</sub> = 2 + 19·2 = 40. S<sub>20</sub> = 20/2 · (2 + 40) = 10 · 42 = <b>420</b>."}, {"q": "Suku pertama suatu deret aritmatika adalah <b>6</b> dan suku ke-12 adalah <b>61</b>. Tentukan <b>S<sub>12</sub></b>!", "a": "402", "accept": ["402"], "bahas": "Gunakan S<sub>n</sub> = n/2 · (a + U<sub>n</sub>) — tidak perlu mencari b! S<sub>12</sub> = 12/2 · (6 + 61) = 6 · 67 = <b>402</b>."}]}, {"judul": "Menentukan Barisan jika Diketahui Suku ke-n", "latihan": [{"q": "Diketahui <b>U<sub>5</sub> = 13</b> dan <b>U<sub>9</sub> = 25</b>. Tentukan beda (b) barisan tersebut!", "a": "3", "accept": ["3"], "bahas": "b = (U<sub>9</sub> − U<sub>5</sub>)/(9 − 5) = (25 − 13)/4 = 12/4 = <b>3</b>."}, {"q": "Diketahui <b>U<sub>3</sub> = 10</b> dan <b>U<sub>7</sub> = 22</b>. Tentukan suku pertama (a)!", "a": "4", "accept": ["4"], "bahas": "b = (22 − 10)/(7 − 3) = 12/4 = 3. Lalu a = U<sub>3</sub> − 2b = 10 − 6 = <b>4</b>."}, {"q": "Diketahui <b>U<sub>2</sub> = 7</b> dan <b>U<sub>6</sub> = 19</b>. Tentukan <b>U<sub>10</sub></b>!", "a": "31", "accept": ["31"], "bahas": "b = (19 − 7)/(6 − 2) = 3; a = 7 − 3 = 4. U<sub>10</sub> = 4 + 9·3 = <b>31</b>."}, {"q": "Diketahui <b>U<sub>4</sub> = 15</b> dan <b>U<sub>8</sub> = 27</b>. Tentukan <b>U<sub>15</sub></b>!", "a": "48", "accept": ["48"], "bahas": "b = (27 − 15)/(8 − 4) = 3; a = 15 − 3·3 = 6. U<sub>15</sub> = 6 + 14·3 = <b>48</b>."}, {"q": "Rumus suku ke-n suatu barisan adalah <b>U<sub>n</sub> = 7n − 4</b>. Berapakah beda (b) barisan tersebut?", "a": "7", "accept": ["7", "b=7", "beda 7"], "bahas": "U<sub>n+1</sub> − U<sub>n</sub> = [7(n+1) − 4] − [7n − 4] = 7. Jadi <b>b = 7</b> (beda = koefisien n), dan a = 7(1) − 4 = 3."}]}, {"judul": "Barisan Geometri", "latihan": [{"q": "Diketahui barisan geometri dengan <b>a = 3</b> dan <b>r = 2</b>. Tentukan <b>U<sub>6</sub></b>!", "a": "96", "accept": ["96"], "bahas": "U<sub>n</sub> = a·r<sup>n−1</sup> → U<sub>6</sub> = 3 · 2<sup>5</sup> = 3 · 32 = <b>96</b>."}, {"q": "Barisan <b>5, 10, 20, …</b>. Tentukan <b>U<sub>8</sub></b>!", "a": "640", "accept": ["640"], "bahas": "r = 10/5 = 2. U<sub>8</sub> = 5 · 2<sup>7</sup> = 5 · 128 = <b>640</b>."}, {"q": "Barisan <b>81, 27, 9, …</b>. Tentukan <b>U<sub>5</sub></b>!", "a": "1", "accept": ["1"], "bahas": "r = 27/81 = 1/3. U<sub>5</sub> = 81 · (1/3)<sup>4</sup> = 81 · 1/81 = <b>1</b>."}, {"q": "Diketahui <b>U<sub>2</sub> = 6</b> dan <b>U<sub>5</sub> = 48</b>. Tentukan rasio (r)!", "a": "2", "accept": ["2"], "bahas": "U<sub>5</sub>/U<sub>2</sub> = a·r<sup>4</sup> / a·r = r<sup>3</sup> = 48/6 = 8 → r = <b>2</b> (karena 2<sup>3</sup> = 8)."}, {"q": "Barisan <b>4, 12, 36, …</b>. Tentukan <b>U<sub>7</sub></b>!", "a": "2916", "accept": ["2916"], "bahas": "r = 12/4 = 3. U<sub>7</sub> = 4 · 3<sup>6</sup> = 4 · 729 = <b>2916</b>."}]}, {"judul": "Deret Geometri", "latihan": [{"q": "Diketahui barisan geometri dengan <b>a = 2</b> dan <b>r = 3</b>. Tentukan jumlah 5 suku pertama <b>S<sub>5</sub></b>!", "a": "242", "accept": ["242"], "bahas": "S<sub>n</sub> = a(r<sup>n</sup> − 1)/(r − 1) → S<sub>5</sub> = 2(3<sup>5</sup> − 1)/(3 − 1) = 2 · 242 / 2 = <b>242</b>."}, {"q": "Hitunglah jumlah 7 suku pertama dari <b>3 + 6 + 12 + …</b>!", "a": "381", "accept": ["381"], "bahas": "a = 3, r = 2. S<sub>7</sub> = 3(2<sup>7</sup> − 1)/(2 − 1) = 3 · 127 = <b>381</b>."}, {"q": "Hitunglah <b>5 + 10 + 20 + 40 + 80</b>!", "a": "155", "accept": ["155"], "bahas": "a = 5, r = 2, n = 5. S<sub>5</sub> = 5(2<sup>5</sup> − 1)/(2 − 1) = 5 · 31 = <b>155</b>. (Cek langsung: 5+10+20+40+80 = 155 ✓)"}, {"q": "Hitunglah <b>9 + 3 + 1</b>!", "a": "13", "accept": ["13"], "bahas": "r = 3/9 = 1/3, n = 3. S<sub>3</sub> = 9(1 − (1/3)<sup>3</sup>)/(1 − 1/3) = 9 · (26/27) · (3/2) = 13. (Cek: 9 + 3 + 1 = 13 ✓)"}, {"q": "Deret <b>2 + 6 + 18 + …</b>. Tentukan jumlah 6 suku pertama!", "a": "728", "accept": ["728"], "bahas": "a = 2, r = 3. S<sub>6</sub> = 2(3<sup>6</sup> − 1)/(3 − 1) = 2 · 728 / 2 = <b>728</b>."}]}], "quiz": [{"q": "Barisan <b>7, 11, 15, 19, …</b>. Nilai <b>U<sub>10</sub></b> adalah …", "opts": ["39", "43", "47", "51"], "c": 1, "bahas": "a = 7, b = 11 − 7 = 4. U<sub>10</sub> = 7 + 9·4 = <b>43</b>."}, {"q": "Barisan <b>3, 6, 12, 24, 48, …</b> termasuk barisan …", "opts": ["Geometri", "Aritmatika", "Fibonacci", "Kuadrat"], "c": 0, "bahas": "Rasio: 6/3 = 2, 12/6 = 2, 24/12 = 2 → rasio konstan → barisan <b>geometri</b> dengan r = 2."}, {"q": "Diketahui U<sub>n</sub> = 5n + 2. Nilai <b>U<sub>7</sub></b> adalah …", "opts": ["33", "35", "37", "39"], "c": 2, "bahas": "U<sub>7</sub> = 5·7 + 2 = 35 + 2 = <b>37</b>."}, {"q": "Barisan aritmatika dengan <b>a = 12</b> dan <b>b = −3</b>. Nilai <b>U<sub>8</sub></b> adalah …", "opts": ["−3", "−6", "3", "−9"], "c": 3, "bahas": "U<sub>8</sub> = 12 + 7·(−3) = 12 − 21 = <b>−9</b>."}, {"q": "Barisan <b>20, 15, 10, …</b> — suku pertama yang bernilai <b>negatif</b> adalah suku ke-…", "opts": ["6", "5", "7", "4"], "c": 0, "bahas": "U<sub>n</sub> = 20 − 5(n−1). U<sub>5</sub> = 20 − 20 = 0 (bukan negatif), U<sub>6</sub> = 20 − 25 = −5. Jadi suku ke-<b>6</b>."}, {"q": "Diketahui <b>U<sub>3</sub> = 13</b> dan <b>U<sub>8</sub> = 33</b>. Beda (b) barisan tersebut adalah …", "opts": ["3", "4", "5", "6"], "c": 1, "bahas": "b = (33 − 13)/(8 − 3) = 20/5 = <b>4</b>."}, {"q": "Diketahui <b>U<sub>5</sub> = 23</b> dan <b>U<sub>11</sub> = 47</b>. Suku pertama (a) barisan tersebut adalah …", "opts": ["3", "5", "7", "9"], "c": 2, "bahas": "b = (47 − 23)/(11 − 5) = 24/6 = 4. a = U<sub>5</sub> − 4b = 23 − 16 = <b>7</b>."}, {"q": "Jumlah seluruh suku deret <b>2 + 7 + 12 + … + 97</b> adalah …", "opts": ["890", "990", "1010", "1090"], "c": 1, "bahas": "a = 2, b = 5. n = (97 − 2)/5 + 1 = 20. S<sub>20</sub> = 20/2 · (2 + 97) = 10 · 99 = <b>990</b>."}, {"q": "Jumlah 10 suku pertama deret <b>4 + 9 + 14 + …</b> adalah …", "opts": ["245", "255", "275", "265"], "c": 3, "bahas": "a = 4, b = 5. S<sub>10</sub> = 10/2 · (2·4 + 9·5) = 5 · (8 + 45) = 5 · 53 = <b>265</b>."}, {"q": "Pada barisan aritmatika diketahui <b>a = 9</b> dan <b>U<sub>8</sub> = 39</b>. Nilai <b>S<sub>8</sub></b> adalah …", "opts": ["182", "172", "192", "202"], "c": 2, "bahas": "S<sub>8</sub> = 8/2 · (a + U<sub>8</sub>) = 4 · (9 + 39) = 4 · 48 = <b>192</b>."}, {"q": "Barisan geometri <b>2, 8, 32, …</b> memiliki rasio …", "opts": ["2", "4", "6", "8"], "c": 1, "bahas": "r = 8/2 = 4 (cek: 32/8 = 4 juga). Jadi rasio = <b>4</b>."}, {"q": "Diketahui barisan geometri dengan <b>a = 5</b> dan <b>r = 3</b>. Nilai <b>U<sub>6</sub></b> adalah …", "opts": ["1215", "405", "3645", "605"], "c": 0, "bahas": "U<sub>6</sub> = 5 · 3<sup>5</sup> = 5 · 243 = <b>1215</b>."}, {"q": "Barisan <b>243, 81, 27, …</b> — nilai <b>U<sub>6</sub></b> adalah …", "opts": ["1", "3", "9", "1/9"], "c": 0, "bahas": "r = 81/243 = 1/3. U<sub>6</sub> = 243 · (1/3)<sup>5</sup> = 243/243 = <b>1</b>."}, {"q": "Diketahui <b>U<sub>3</sub> = 12</b> dan <b>U<sub>6</sub> = 96</b> (barisan geometri). Suku pertama (a) adalah …", "opts": ["2", "3", "4", "6"], "c": 1, "bahas": "r<sup>3</sup> = 96/12 = 8 → r = 2. a = U<sub>3</sub>/r<sup>2</sup> = 12/4 = <b>3</b>."}, {"q": "Jumlah 10 suku pertama deret <b>1 + 2 + 4 + 8 + …</b> adalah …", "opts": ["512", "1022", "1023", "2047"], "c": 2, "bahas": "a = 1, r = 2. S<sub>10</sub> = 1 · (2<sup>10</sup> − 1)/(2 − 1) = 1024 − 1 = <b>1023</b>."}, {"q": "Diketahui deret geometri dengan <b>a = 3</b> dan <b>r = 2</b>. Nilai <b>S<sub>8</sub></b> adalah …", "opts": ["255", "510", "1530", "765"], "c": 3, "bahas": "S<sub>8</sub> = 3(2<sup>8</sup> − 1)/(2 − 1) = 3 · 255 = <b>765</b>."}, {"q": "Nilai dari <b>5 + 10 + 20 + 40</b> adalah …", "opts": ["65", "75", "85", "155"], "c": 1, "bahas": "a = 5, r = 2, n = 4. S<sub>4</sub> = 5(2<sup>4</sup> − 1) = 5 · 15 = <b>75</b>."}, {"q": "Diketahui <b>U<sub>2</sub> = 18</b> dan <b>U<sub>5</sub> = 486</b> (barisan geometri). Rasio (r) adalah …", "opts": ["2", "9", "3", "6"], "c": 2, "bahas": "r<sup>3</sup> = U<sub>5</sub>/U<sub>2</sub> = 486/18 = 27 → r = <b>3</b>."}, {"q": "Sebuah bakteri membelah diri menjadi dua setiap 20 menit. Jika mula-mula ada <b>5</b> bakteri, setelah <b>2 jam</b> banyak bakteri adalah …", "opts": ["160", "300", "640", "320"], "c": 3, "bahas": "2 jam = 120 menit = 6 periode pembelahan. Banyak bakteri = 5 · 2<sup>6</sup> = 5 · 64 = <b>320</b> (barisan geometri)."}, {"q": "Diketahui barisan aritmatika dengan <b>U<sub>4</sub> = 17</b> dan <b>U<sub>9</sub> = 37</b>. Rumus suku ke-n barisan tersebut adalah …", "opts": ["U<sub>n</sub> = 4n + 1", "U<sub>n</sub> = 4n + 3", "U<sub>n</sub> = 5n − 3", "U<sub>n</sub> = 3n + 5"], "c": 0, "bahas": "b = (37 − 17)/(9 − 4) = 4. a = 17 − 3·4 = 5. U<sub>n</sub> = 5 + 4(n−1) = <b>4n + 1</b>. Cek: n=4 → 17 ✓, n=9 → 37 ✓."}]};
+
+const META = [
+  { judul: 'Definisi Barisan & Deret', accent: 'violet', warna: '#7c3aed' },
+  { judul: 'Barisan Aritmatika', accent: 'blue', warna: '#2563eb' },
+  { judul: 'Deret Aritmatika', accent: 'teal', warna: '#0d9488' },
+  { judul: 'Diketahui Suku ke-n', accent: 'amber', warna: '#d97706' },
+  { judul: 'Barisan Geometri', accent: 'pink', warna: '#db2777' },
+  { judul: 'Deret Geometri', accent: 'green', warna: '#16a34a' }
+];
+
+const state = {
+  slide: 0,
+  jumlah: 2,
+  students: [],
+  quiz: {
+    aktif: false, selesai: false,
+    pilih: {},    // qi -> {studentIdx: optIdx|null}  (masih bisa diubah)
+    answers: {},  // qi -> snapshot setelah Simpan Jawaban
+    saved: {},    // qi -> bool
+    revealed: {}, // qi -> bool
+    timer: { limit: 0, left: 0, id: null, unlimited: true, habis: false }
+  }
+};
+
+/* ====== helpers ====== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._id);
+  t._id = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function norm(s) { return (s || '').toString().trim().toLowerCase().replace(/\s+/g, ''); }
+function cekJawaban(nilai, soal) {
+  const v = norm(nilai);
+  if (!v) return false;
+  return soal.accept.some(a => norm(a) === v);
+}
+function defaultNames() {
+  return [1, 2, 3, 4].slice(0, state.jumlah).map(i => 'Siswa ' + i);
+}
+
+/* ====== build slide latihan (sisip setelah slide teori masing-masing) ====== */
+function buildLatihanSlides() {
+  DATA.topics.forEach((top, ti) => {
+    const meta = META[ti];
+    const sec = el('section', 'slide');
+    sec.dataset.kind = 'latihan';
+    sec.dataset.menu = 'Latihan ' + (ti + 1);
+    sec.dataset.group = 'Materi';
+    const card = el('div', 'card');
+    card.style.setProperty('--ac', meta.warna);
+    card.appendChild(el('span', 'kicker', 'Latihan ' + (ti + 1) + ' • ' + meta.judul));
+    card.appendChild(el('h2', null, '✏️ Latihan ' + (ti + 1) + ': ' + meta.judul));
+    card.appendChild(el('p', 'hint', 'Tulis jawabanmu pada kotak isian, lalu tekan <b>Cek Jawaban</b>. Butuh bantuan? Tekan <b>Lihat Pembahasan</b>. (5 soal)'));
+
+    top.latihan.forEach((soal, si) => {
+      const c = el('div', 'soal-card');
+      c.appendChild(el('div', 'soal-head', '<span class="badge" style="--ac:' + meta.warna + '">Soal ' + (si + 1) + '</span>'));
+      c.appendChild(el('div', 'soal-q', soal.q));
+      const row = el('div', 'jawab-row');
+      const inp = el('input', 'jawab-input');
+      inp.type = 'text'; inp.placeholder = 'Tulis jawabanmu…'; inp.autocomplete = 'off';
+      const bCek = el('button', 'btn', 'Cek Jawaban'); bCek.style.setProperty('--ac', meta.warna);
+      const bBahas = el('button', 'btn ghost', 'Lihat Pembahasan');
+      row.appendChild(inp); row.appendChild(bCek); row.appendChild(bBahas);
+      c.appendChild(row);
+      const fb = el('div', 'feedback'); c.appendChild(fb);
+      const bah = el('div', 'pembahasan hidden', '<b>📘 Pembahasan:</b> ' + soal.bahas);
+      c.appendChild(bah);
+      const cek = () => {
+        if (cekJawaban(inp.value, soal)) {
+          fb.className = 'feedback benar';
+          fb.innerHTML = '✅ <b>Benar! Jawabanmu tepat.</b> Kerjakan soal berikutnya 💪';
+        } else {
+          fb.className = 'feedback salah';
+          fb.innerHTML = '❌ <b>Belum tepat.</b> Periksa kembali hitunganmu, atau buka pembahasan untuk belajar.';
+        }
+      };
+      bCek.addEventListener('click', cek);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') cek(); });
+      bBahas.addEventListener('click', () => {
+        bah.classList.toggle('hidden');
+        bBahas.textContent = bah.classList.contains('hidden') ? 'Lihat Pembahasan' : 'Tutup Pembahasan';
+      });
+      card.appendChild(c);
+    });
+
+    const teori = $('.slide[data-topic-theory="' + ti + '"]');
+    sec.appendChild(card);
+    teori.after(sec);
+  });
+}
+
+/* ====== build slide soal kuis (sisip berurutan setelah pengantar kuis) ====== */
+function buildQuizSlides() {
+  const intro = $('.slide[data-menu="Pengantar Kuis"]');
+  let cursor = intro;
+  DATA.quiz.forEach((soal, qi) => {
+    const sec = el('section', 'slide');
+    sec.dataset.kind = 'quiz';
+    sec.dataset.menu = 'Soal ' + (qi + 1);
+    sec.dataset.group = 'Kuis';
+    sec.dataset.qi = qi;
+    const card = el('div', 'card');
+    card.style.setProperty('--ac', '#2563eb');
+    card.appendChild(el('span', 'kicker', 'Kuis • Soal ' + (qi + 1) + ' dari ' + DATA.quiz.length));
+    card.appendChild(el('div', 'soal-q besar', soal.q));
+    const opts = el('div', 'opsi');
+    soal.opts.forEach((t, oi) => {
+      const o = el('div', 'opsi-item', '<b>' + 'ABCD'[oi] + '.</b> ' + t);
+      o.dataset.oi = oi;
+      opts.appendChild(o);
+    });
+    card.appendChild(opts);
+    card.appendChild(el('h3', 'sub', '🙋 Jawaban Siswa — setiap siswa menekan salah satu tombol A–D'));
+    const wrap = el('div', 'siswa-wrap'); wrap.dataset.wrap = qi;
+    card.appendChild(wrap);
+    const bah = el('div', 'pembahasan hidden', '<b>📘 Pembahasan:</b> ' + soal.bahas);
+    bah.dataset.bahas = qi;
+    card.appendChild(bah);
+    sec.appendChild(card);
+    cursor.after(sec);
+    cursor = sec;
+  });
+}
+
+/* ====== navigasi slide ====== */
+let slides = [];
+function showSlide(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  state.slide = i;
+  slides.forEach((s, k) => s.classList.toggle('active', k === i));
+  const s = slides[i];
+  s.scrollTop = 0;
+  $('#progressBar').style.width = (100 * (i + 1) / slides.length) + '%';
+  $('#slideinfo').innerHTML = '<b>' + (i + 1) + '</b>/<span>' + slides.length + '</span> <span class="lbl">• ' + (s.dataset.menu || '') + '</span>';
+  $('#btn-prev').disabled = i === 0;
+  $('#btn-next').disabled = i === slides.length - 1;
+  const qb = $('#quizbar');
+  if (s.dataset.kind === 'quiz') {
+    const qi = +s.dataset.qi;
+    $('#qb-progress').textContent = 'Soal ' + (qi + 1) + '/' + DATA.quiz.length;
+    paintQuiz(qi);
+    qb.classList.toggle('hidden', !(state.quiz.aktif && !state.quiz.selesai));
+  } else {
+    qb.classList.add('hidden');
+  }
+}
+function goTo(i) { showSlide(i); }
+function step(d) { showSlide(state.slide + d); }
+
+/* ====== menu overlay ====== */
+function buildMenu() {
+  const list = $('#menu-list');
+  list.innerHTML = '';
+  const groups = { 'Pembuka': [], 'Materi': [], 'Kuis': [], 'Penutup': [], '_': [] };
+  slides.forEach((s, i) => {
+    const g = groups[s.dataset.group || '_'];
+    g.push({ i, label: s.dataset.menu || 'Slide ' + (i + 1) });
+  });
+  Object.keys(groups).forEach(g => {
+    if (!groups[g].length) return;
+    const t = el('div', 'menu-group', g === '_' ? 'Lainnya' : g);
+    list.appendChild(t);
+    groups[g].forEach(it => {
+      const b = el('button', 'menu-item', (it.i + 1) + '. ' + it.label);
+      b.addEventListener('click', () => { closeMenu(); goTo(it.i); });
+      list.appendChild(b);
+    });
+  });
+}
+function openMenu() { $('#menu').classList.add('open'); }
+function closeMenu() { $('#menu').classList.remove('open'); }
+
+/* ====== cover: jumlah siswa & nama ====== */
+function initCover() {
+  $('#pil-siswa').addEventListener('click', e => {
+    const b = e.target.closest('button[data-n]');
+    if (!b) return;
+    state.jumlah = +b.dataset.n;
+    $$('#pil-siswa button').forEach(x => x.classList.toggle('on', x === b));
+    for (let i = 0; i < 4; i++) {
+      $('#name-' + i).classList.toggle('hidden', i >= state.jumlah);
+    }
+  });
+  $('#btn-mulai').addEventListener('click', () => {
+    readStudents();
+    toast('Selamat datang, ' + state.students.join(', ') + '! 👋');
+    goTo(1);
+  });
+}
+function readStudents() {
+  state.students = [];
+  for (let i = 0; i < state.jumlah; i++) {
+    const v = ($('#name-' + i).value || '').trim();
+    state.students.push(v || 'Siswa ' + (i + 1));
+  }
+}
+
+/* ====== latihan & kuis: render siswa ====== */
+function activeStudents() {
+  return state.quiz.aktif ? state.students : defaultNames();
+}
+function paintQuiz(qi) {
+  const soal = DATA.quiz[qi];
+  const sec = $('.slide[data-qi="' + qi + '"]');
+  if (!sec) return;
+  const q = state.quiz;
+  const revealed = !!q.revealed[qi];
+  const locked = !!q.saved[qi] || revealed || q.timer.habis;
+
+  // tandai kunci jawaban pada daftar opsi
+  sec.querySelectorAll('.opsi-item').forEach(o => {
+    o.classList.toggle('kunci', revealed && +o.dataset.oi === soal.c);
+  });
+
+  // baris jawaban siswa
+  const wrap = sec.querySelector('[data-wrap="' + qi + '"]');
+  wrap.innerHTML = '';
+  const names = activeStudents();
+  names.forEach((nm, i) => {
+    const row = el('div', 'siswa-row');
+    row.appendChild(el('span', 'siswa-nama', '👤 ' + nm));
+    const sel = q.pilih[qi] ? q.pilih[qi][i] : null;
+    for (let oi = 0; oi < 4; oi++) {
+      const b = el('button', 'abtn', 'ABCD'[oi]);
+      if (revealed) {
+        const ans = q.answers[qi];
+        const chosen = ans ? ans[i] : null;
+        if (chosen == null) {
+          b.classList.add(oi === soal.c ? 'hasil-benar' : 'hasil-kosong');
+        } else if (oi === chosen) {
+          b.classList.add(chosen === soal.c ? 'hasil-benar' : 'hasil-salah');
+        } else if (oi === soal.c) {
+          b.classList.add('hasil-benar');
+        } else {
+          b.classList.add('locked');
+        }
+        b.disabled = true;
+      } else {
+        if (sel === oi) b.classList.add('pilih');
+        if (locked) b.classList.add('locked');
+        b.addEventListener('click', () => {
+          if (locked) return;
+          q.pilih[qi] = q.pilih[qi] || {};
+          q.pilih[qi][i] = oi;
+          paintQuiz(qi);
+        });
+      }
+      row.appendChild(b);
+    }
+    wrap.appendChild(row);
+  });
+
+  // pembahasan
+  const bah = sec.querySelector('[data-bahas="' + qi + '"]');
+  bah.classList.toggle('hidden', !revealed);
+
+  // status pada quizbar
+  if (state.slide === slides.indexOf(sec)) {
+    $('#qb-save').disabled = locked;
+    $('#qb-reveal').disabled = revealed;
+    $('#qb-plus').disabled = q.timer.unlimited || q.timer.habis || !q.timer.id;
+    if (revealed) {
+      $('#qb-status').textContent = q.timer.habis
+        ? 'Waktu habis — jawaban dikonfirmasi & pembahasan dibuka.'
+        : '✅ Semua siswa sudah menjawab — jawaban dikonfirmasi & pembahasan dibuka.';
+    } else if (q.saved[qi]) {
+      const belum = names.length - Object.values(q.answers[qi] || {}).filter(v => v != null).length;
+      $('#qb-status').textContent = '💾 Jawaban tersimpan. Menunggu ' + belum + ' siswa lain…';
+    } else {
+      $('#qb-status').textContent = 'Pilih jawaban lalu tekan Simpan Jawaban.';
+    }
+  }
+}
+
+/* ====== timer kuis ====== */
+function fmt(t) {
+  const m = Math.floor(t / 60), s = t % 60;
+  return (m < 100 ? (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function startTimer(limit) {
+  const T = state.quiz.timer;
+  clearInterval(T.id);
+  T.limit = limit; T.left = limit;
+  T.unlimited = limit <= 0;
+  T.habis = false;
+  $('#qb-banner').classList.add('hidden');
+  if (T.unlimited) {
+    $('#qb-timer').textContent = '∞';
+    return;
+  }
+  $('#qb-timer').textContent = fmt(T.left);
+  T.id = setInterval(() => {
+    T.left--;
+    if (T.left <= 0) { timeUp(); return; }
+    $('#qb-timer').textContent = fmt(T.left);
+    if (T.left <= 30) $('#qb-timer').style.color = '#f87171';
+  }, 1000);
+}
+function timeUp() {
+  const T = state.quiz.timer;
+  clearInterval(T.id); T.id = null;
+  T.habis = true; T.left = 0;
+  $('#qb-timer').textContent = '00:00';
+  const q = state.quiz;
+  DATA.quiz.forEach((_, qi) => {
+    q.answers[qi] = Object.assign({}, q.pilih[qi] || {});
+    q.saved[qi] = true;
+    q.revealed[qi] = true;
+  });
+  $('#qb-banner').textContent = '⏰ Waktu habis! Jawaban dikonfirmasi dan pembahasan seluruh soal dibuka.';
+  $('#qb-banner').classList.remove('hidden');
+  const cur = slides[state.slide];
+  if (cur.dataset.kind === 'quiz') paintQuiz(+cur.dataset.qi);
+  toast('⏰ Waktu habis!');
+}
+
+/* ====== tombol quizbar ====== */
+function simpanJawaban() {
+  const cur = slides[state.slide];
+  if (!cur || cur.dataset.kind !== 'quiz') return;
+  const qi = +cur.dataset.qi;
+  const q = state.quiz;
+  if (q.revealed[qi] || q.saved[qi]) return;
+  const n = activeStudents().length;
+  const pilih = q.pilih[qi] || {};
+  const kosong = [];
+  for (let i = 0; i < n; i++) if (pilih[i] == null) kosong.push(activeStudents()[i]);
+  if (kosong.length && !window.confirm('Masih ada siswa yang belum memilih: ' + kosong.join(', ') + '.\nSimpan jawaban sekarang?')) return;
+  q.answers[qi] = Object.assign({}, pilih);
+  q.saved[qi] = true;
+  const semua = Array.from({ length: n }, (_, i) => q.answers[qi][i] != null).every(Boolean);
+  if (semua) q.revealed[qi] = true;
+  paintQuiz(qi);
+  if (semua) toast('✅ Semua siswa sudah menjawab — pembahasan dibuka!');
+}
+function bukaPembahasanManual() {
+  const cur = slides[state.slide];
+  if (!cur || cur.dataset.kind !== 'quiz') return;
+  const qi = +cur.dataset.qi;
+  const q = state.quiz;
+  if (!q.revealed[qi]) {
+    q.answers[qi] = Object.assign({}, q.pilih[qi] || {});
+    q.saved[qi] = true;
+    q.revealed[qi] = true;
+    paintQuiz(qi);
+    toast('📘 Pembahasan dibuka untuk soal ini.');
+  }
+}
+function tambah15() {
+  const T = state.quiz.timer;
+  if (T.unlimited) { toast('Kuis ini tanpa batas waktu — tombol +15 detik tidak aktif.'); return; }
+  if (T.habis) { toast('Waktu sudah habis, kuis diakhiri.'); return; }
+  T.left += 15;
+  $('#qb-timer').textContent = fmt(T.left);
+  toast('⏱️ +15 detik ditambahkan! Sisa ' + fmt(T.left));
+}
+function akhiriKuis() {
+  const q = state.quiz;
+  if (!q.aktif) { toast('Kuis belum dimulai. Tekan “Mulai Kuis” di slide pengantar.'); return; }
+  if (q.selesai) { goTo(slides.findIndex(s => s.dataset.menu === 'Hasil Kuis')); return; }
+  const belum = DATA.quiz.filter((_, qi) => !q.saved[qi]).length;
+  let msg = 'Akhiri kuis dan tampilkan hasil pengerjaan siswa?';
+  if (belum) msg = belum + ' soal belum disimpan. ' + msg + ' Soal yang belum disimpan dihitung kosong.';
+  if (!window.confirm(msg)) return;
+  const T = q.timer;
+  clearInterval(T.id); T.id = null;
+  DATA.quiz.forEach((_, qi) => {
+    if (!q.saved[qi]) q.answers[qi] = Object.assign({}, q.pilih[qi] || {});
+    q.saved[qi] = true;
+  });
+  q.selesai = true; q.aktif = false;
+  isiHasil();
+  goTo(slides.findIndex(s => s.dataset.menu === 'Hasil Kuis'));
+  $('#quizbar').classList.add('hidden');
+  toast('🎉 Kuis selesai! Hasil ditampilkan.');
+}
+
+/* ====== hasil kuis ====== */
+function isiHasil() {
+  const q = state.quiz;
+  const box = $('#hasil-isi');
+  const n = state.students.length || 1;
+  const rows = [];
+  let totalNilai = 0, terbaik = null;
+  state.students.forEach((nm, i) => {
+    let benar = 0, kosong = 0;
+    const salahSoal = [];
+    DATA.quiz.forEach((soal, qi) => {
+      const ans = q.answers[qi];
+      const p = ans ? ans[i] : null;
+      if (p == null) { kosong++; salahSoal.push(qi + 1); }
+      else if (p === soal.c) benar++;
+      else salahSoal.push(qi + 1);
+    });
+    const nilai = Math.round(benar / DATA.quiz.length * 100);
+    totalNilai += nilai;
+    if (!terbaik || nilai > terbaik.nilai) terbaik = { nm, nilai };
+    rows.push({ nm, benar, salah: DATA.quiz.length - benar - kosong, kosong, nilai, salahSoal });
+  });
+  const rata = Math.round(totalNilai / n);
+  const emas = rows.filter(r => r.nilai === Math.max(...rows.map(x => x.nilai))).map(r => r.nm);
+  let html = '<div class="sumchips">' +
+    '<div class="box"><div class="angka">' + rata + '</div>Rata-rata Kelas</div>' +
+    '<div class="box"><div class="angka">' + Math.max(...rows.map(r => r.nilai)) + '</div>Nilai Tertinggi</div>' +
+    '<div class="box"><div class="angka">🏆</div><div style="font-weight:700;font-size:.9rem">' + emas.join(', ') + '</div>Terbaik Hari Ini</div>' +
+    '</div>';
+  html += '<div class="tablewrap"><table><tr><th>Nama Siswa</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Nilai</th><th>Perlu Dibahas (nomor soal)</th></tr>';
+  rows.forEach(r => {
+    html += '<tr><td>👤 ' + r.nm + '</td><td>' + r.benar + '</td><td>' + r.salah + '</td><td>' + r.kosong +
+      '</td><td class="nilai-besar">' + r.nilai + '</td><td>' + (r.salahSoal.length ? r.salahSoal.join(', ') : '—') + '</td></tr>';
+  });
+  html += '</table></div>';
+  html += '<p class="hint">Skor maksimum ' + DATA.quiz.length + '. Nilai = jawaban benar ÷ ' + DATA.quiz.length + ' × 100. Soal kosong = tidak disimpan / waktu habis sebelum menjawab.</p>';
+  box.innerHTML = html;
+}
+
+/* ====== pengantar kuis ====== */
+function initQuizIntro() {
+  $('#btn-start-quiz').addEventListener('click', () => {
+    readStudents();
+    $('#preview-siswa').innerHTML = state.students.map(s => '<span class="chip">👤 ' + s + '</span>').join('');
+    const m = Math.max(0, parseInt($('#quiz-menit').value || '0', 10));
+    const d = Math.max(0, parseInt($('#quiz-detik').value || '0', 10));
+    const q = state.quiz;
+    q.aktif = true; q.selesai = false;
+    q.pilih = {}; q.answers = {}; q.saved = {}; q.revealed = {};
+    q.timer.habis = false;
+    $('#qb-timer').style.color = '#fca5a5';
+    startTimer(m * 60 + d);
+    const first = slides.findIndex(s => s.dataset.qi === '0');
+    goTo(first);
+    toast('🚀 Kuis dimulai! Semangat, ' + state.students.join(', ') + '!');
+  });
+}
+
+/* ====== keyboard & swipe ====== */
+function initKeys() {
+  document.addEventListener('keydown', e => {
+    if ($('#menu').classList.contains('open')) {
+      if (e.key === 'Escape') closeMenu();
+      return;
+    }
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') step(1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') step(-1);
+  });
+  let x0 = null, y0 = null;
+  $('#deck').addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    const t = e.target.closest('button,input,a');
+    x0 = t ? null : e.touches[0].clientX;
+    y0 = t ? null : e.touches[0].clientY;
+  }, { passive: true });
+  $('#deck').addEventListener('touchend', e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 80 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    x0 = y0 = null;
+  }, { passive: true });
+}
+
+/* ====== init ====== */
+function init() {
+  buildLatihanSlides();
+  buildQuizSlides();
+  slides = $$('.slide');
+  buildMenu();
+  initCover();
+  initQuizIntro();
+  $('#btn-prev').addEventListener('click', () => step(-1));
+  $('#btn-next').addEventListener('click', () => step(1));
+  $('#btn-menu').addEventListener('click', openMenu);
+  $('#menu-close').addEventListener('click', closeMenu);
+  $('#menu').addEventListener('click', e => { if (e.target.id === 'menu') closeMenu(); });
+  $('#qb-plus').addEventListener('click', tambah15);
+  $('#qb-save').addEventListener('click', simpanJawaban);
+  $('#qb-reveal').addEventListener('click', bukaPembahasanManual);
+  $('#qb-end').addEventListener('click', akhiriKuis);
+  initKeys();
+  showSlide(0);
+}
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
