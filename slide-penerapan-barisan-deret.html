@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penerapan Barisan &amp; Deret — Slide Interaktif Kelas 10</title>
+<style>
+:root{
+  --ink:#1e293b; --muted:#64748b; --line:#e2e8f0; --card:#ffffff;
+  --violet:#7c3aed; --blue:#2563eb; --teal:#0d9488; --amber:#d97706;
+  --pink:#db2777; --green:#16a34a; --slate:#475569;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',sans-serif;
+  background:linear-gradient(160deg,#0f172a 0%,#1e1b4b 55%,#312e81 100%);
+  color:var(--ink);
+  display:flex;flex-direction:column;
+  height:100vh;height:100dvh;overflow:hidden;
+}
+/* ===== header ===== */
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 14px;color:#e0e7ff;flex:0 0 auto}
+.topbar .brand{font-weight:700;font-size:clamp(.85rem,2.5vw,1rem);letter-spacing:.3px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#progress{height:4px;background:rgba(255,255,255,.14);flex:0 0 auto}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,#818cf8,#c084fc,#f472b6);transition:width .3s}
+.iconbtn{background:rgba(255,255,255,.12);border:none;color:#e0e7ff;border-radius:10px;padding:8px 12px;font-size:1rem;cursor:pointer}
+.iconbtn:hover{background:rgba(255,255,255,.22)}
+/* ===== deck & slides ===== */
+#deck{flex:1 1 auto;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;padding:clamp(12px,3vw,28px);scrollbar-width:thin}
+.slide.active{display:block}
+.card{max-width:980px;margin:0 auto;background:var(--card);border-radius:var(--radius);
+  box-shadow:0 12px 32px rgba(2,6,23,.4);padding:clamp(18px,3.5vw,36px)}
+.kicker{display:inline-block;font-size:clamp(.68rem,1.6vw,.8rem);font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ac,var(--violet));margin-bottom:6px}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-size:clamp(1.4rem,4.2vw,2rem);margin:.2em 0 .5em;color:var(--ac,var(--violet))}
+h3{font-size:clamp(1.05rem,2.8vw,1.25rem);margin:.8em 0 .4em}
+p,li{font-size:clamp(.95rem,2.4vw,1.05rem);line-height:1.65}
+.hint{color:var(--muted);font-size:clamp(.85rem,2.2vw,.95rem)}
+.badge{display:inline-block;background:var(--ac,var(--violet));color:#fff;font-weight:700;font-size:clamp(.72rem,1.8vw,.82rem);padding:4px 12px;border-radius:999px}
+/* rumus & kotak */
+.rumus{background:#f5f3ff;border:2px dashed var(--ac,var(--violet));border-radius:14px;
+  padding:clamp(12px,2.5vw,20px);margin:14px 0;text-align:center;
+  font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:700;color:#111827}
+.rumus small{display:block;font-weight:400;font-size:clamp(.78rem,2vw,.9rem);color:var(--muted);margin-top:6px}
+.contoh{background:#f0fdf4;border-left:5px solid var(--green);border-radius:0 14px 14px 0;padding:clamp(12px,2.5vw,18px);margin:14px 0}
+.contoh .judul{font-weight:700;color:var(--green)}
+.tip{background:#fffbeb;border-left:5px solid var(--amber);border-radius:0 14px 14px 0;padding:clamp(12px,2.5vw,18px);margin:14px 0}
+.tip b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.5vw,18px)}
+.box h3{margin-top:0}
+table.rapi{border-collapse:collapse;width:100%;margin:12px 0}
+table.rapi th,table.rapi td{border:1px solid var(--line);padding:8px 10px;text-align:left;font-size:clamp(.85rem,2.2vw,.98rem)}
+table.rapi th{background:#eef2ff}
+/* cover */
+.cover{background:linear-gradient(145deg,#4c1d95,#2563eb 70%,#0d9488);color:#fff;text-align:center}
+.cover .kicker{color:#c7d2fe}
+.cover h1{text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.cover p{color:#e0e7ff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:clamp(.75rem,2vw,.9rem)}
+.namebox{background:#fff;color:var(--ink);border-radius:14px;padding:clamp(14px,3vw,22px);margin-top:16px;text-align:left;max-width:520px;margin-left:auto;margin-right:auto}
+.namebox h3{margin:0 0 8px;color:var(--ink)}
+.pil-siswa{display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
+.pil-siswa button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:clamp(.85rem,2.2vw,.95rem)}
+.pil-siswa button.on{background:var(--blue);color:#fff}
+.namewrap{display:grid;gap:8px}
+.namewrap input{width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem}
+.namewrap input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+/* apersepsi */
+.skenario{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media (max-width:640px){.skenario{grid-template-columns:1fr}}
+.skenario .box{background:#f8fafc}
+.skenario .emoji{font-size:1.8rem}
+/* latihan */
+.soal-card{border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.5vw,18px);margin:12px 0;background:#fcfcfd}
+.soal-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.soal-q{font-size:clamp(.98rem,2.6vw,1.08rem);line-height:1.6}
+.soal-q.besar{font-size:clamp(1.05rem,3vw,1.25rem)}
+.jawab-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.jawab-input{flex:1 1 140px;min-width:120px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:1rem}
+.jawab-input:focus{outline:2px solid var(--ac,var(--blue));border-color:var(--ac,var(--blue))}
+.btn{border:none;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;color:#fff;background:var(--ac,var(--blue));font-size:clamp(.85rem,2.2vw,.95rem)}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#eef2ff;color:var(--blue)}
+.btn.danger{background:#dc2626}
+.btn.warn{background:#d97706}
+.btn.ok{background:#16a34a}
+.feedback{margin-top:8px;font-weight:600;font-size:clamp(.9rem,2.3vw,1rem)}
+.feedback.benar{color:var(--green)}
+.feedback.salah{color:#dc2626}
+.pembahasan{background:#eff6ff;border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 14px;margin-top:10px;font-size:clamp(.9rem,2.3vw,1rem);line-height:1.65}
+.hidden{display:none}
+/* kuis */
+.opsi{display:grid;gap:8px;margin:12px 0}
+.opsi-item{border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:clamp(.95rem,2.5vw,1.05rem);background:#fff}
+.opsi-item.kunci{border-color:var(--green);background:#f0fdf4}
+.opsi-item.kunci b{color:var(--green)}
+.sub{color:var(--slate);border-top:1px dashed var(--line);padding-top:12px}
+.siswa-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:#f8fafc}
+.siswa-nama{font-weight:700;min-width:110px;flex:1 1 110px;font-size:clamp(.9rem,2.3vw,1rem)}
+.abtn{min-width:42px;padding:8px 0;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;font-weight:800;cursor:pointer;font-size:.95rem}
+.abtn.pilih{background:var(--blue);color:#fff}
+.abtn.locked{cursor:not-allowed;opacity:.85}
+.abtn.hasil-benar{background:var(--green);border-color:var(--green);color:#fff}
+.abtn.hasil-salah{background:#dc2626;border-color:#dc2626;color:#fff}
+.abtn.hasil-kosong{border-color:#94a3b8;color:#94a3b8;background:#fff}
+#quizbar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(15,23,42,.85);
+  backdrop-filter:blur(6px);padding:8px 12px;border-top:1px solid rgba(255,255,255,.15)}
+#quizbar.hidden{display:none}
+#quizbar .qb-progress{color:#e0e7ff;font-weight:700;font-size:clamp(.8rem,2vw,.9rem)}
+#qb-timer{color:#fca5a5;font-weight:800;font-size:clamp(1rem,2.6vw,1.2rem);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);border-radius:8px;padding:4px 10px}
+#qb-status{color:#c7d2fe;font-size:clamp(.72rem,1.9vw,.85rem);flex:1 1 100%;min-width:0}
+#qb-banner{flex:1 1 100%;color:#fde68a;font-weight:700;font-size:clamp(.8rem,2vw,.9rem)}
+#quizbar button{border:none;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:clamp(.78rem,2vw,.88rem);white-space:nowrap}
+#qb-plus{background:#d97706;color:#fff}
+#qb-save{background:#2563eb;color:#fff}
+#qb-reveal{background:#0d9488;color:#fff}
+#qb-end{background:#dc2626;color:#fff}
+#quizbar button:disabled{opacity:.45;cursor:not-allowed}
+/* intro kuis */
+.timer-set{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.timer-set input{width:76px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:1.05rem;text-align:center;font-weight:700}
+.oreo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media (max-width:640px){.oreo{grid-template-columns:1fr}}
+/* hasil */
+.tablewrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+.tablewrap table{border-collapse:collapse;width:100%;min-width:520px}
+.tablewrap th,.tablewrap td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;font-size:clamp(.85rem,2.2vw,.98rem);white-space:nowrap}
+.tablewrap th{background:#eef2ff;position:sticky;top:0}
+.nilai-besar{font-weight:800;color:var(--blue)}
+.sumchips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.sumchips .box{flex:1 1 150px;text-align:center;background:#f8fafc}
+.sumchips .angka{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:800;color:var(--blue)}
+/* menu */
+#menu{position:fixed;inset:0;background:rgba(2,6,23,.72);display:none;z-index:60;padding:16px}
+#menu.open{display:flex;align-items:center;justify-content:center}
+.menu-panel{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:82vh;display:flex;flex-direction:column;overflow:hidden}
+.menu-panel h3{margin:0;padding:14px 18px 8px;color:var(--violet)}
+.menu-list{overflow-y:auto;padding:0 12px 14px}
+.menu-group{font-size:.72rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:12px 6px 4px}
+.menu-item{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+  padding:8px 12px;margin:4px 0;cursor:pointer;font-size:.92rem;color:var(--ink)}
+.menu-item:hover{background:#eef2ff;border-color:#c7d2fe}
+.menu-close{align-self:center;margin:10px}
+/* nav */
+footer.nav{flex:0 0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(15,23,42,.6);backdrop-filter:blur(6px)}
+footer.nav button{border:none;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:clamp(.85rem,2.2vw,.95rem)}
+#btn-prev{background:#334155;color:#e0e7ff}
+#btn-next{background:#7c3aed;color:#fff}
+#btn-prev:disabled,#btn-next:disabled{opacity:.4;cursor:not-allowed}
+#slideinfo{color:#cbd5e1;font-size:clamp(.75rem,2vw,.9rem);text-align:center;min-width:0;flex:1}
+#slideinfo b{color:#fff}
+@media (max-width:480px){#slideinfo .lbl{display:none}}
+/* toast */
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#0f172a;color:#fff;
+  padding:10px 18px;border-radius:12px;font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:80;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+/* thanks */
+.thanks{text-align:center;background:linear-gradient(150deg,#312e81,#7c3aed 60%,#db2777);color:#fff}
+.thanks h1{font-size:clamp(2rem,7vw,3.2rem)}
+.thanks p{color:#ede9fe}
+.thanks .rumus{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);color:#fff}
+.thanks .rumus small{color:#ddd6fe}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">🌍 Penerapan Barisan &amp; Deret — Matematika Kelas 10</span>
+  <button class="iconbtn" id="btn-menu" title="Daftar slide">☰</button>
+</header>
+<div id="progress"><div id="progressBar"></div></div>
+<main id="deck">
+<!-- ============ COVER ============ -->
+<section class="slide" data-kind="awal" data-menu="Cover" data-group="Pembuka">
+  <div class="card cover">
+    <span class="kicker">Matematika • Kelas X SMA/MA</span>
+    <h1 style="font-size:clamp(1.6rem,5.2vw,2.6rem)">PENERAPAN BARISAN<br>DAN DERET</h1>
+    <p>dalam <b>Kehidupan Sehari-hari</b> — dari bunga bank, tarif ojek, bakteri, sampai bola memantul! 🚀</p>
+    <div class="chips">
+      <span class="chip">💰 Bunga Tunggal</span>
+      <span class="chip">🛵 Tarif Ojek</span>
+      <span class="chip">🅿️ Parkir</span>
+      <span class="chip">🏟️ Stadion</span>
+      <span class="chip">🦠 Bakteri</span>
+      <span class="chip">📈 Investasi</span>
+      <span class="chip">📉 Penyusutan</span>
+      <span class="chip">🏀 Bola Memantul</span>
+    </div>
+    <div class="namebox">
+      <h3>👤 Siapa yang hadir hari ini?</h3>
+      <p class="hint" style="margin:0 0 4px">Pilih jumlah siswa, lalu tulis nama kalian. Nama ini akan dipakai pada kuis.</p>
+      <div class="pil-siswa" id="pil-siswa">
+        <button data-n="1">1 siswa</button>
+        <button data-n="2" class="on">2 siswa</button>
+        <button data-n="3">3 siswa</button>
+        <button data-n="4">4 siswa</button>
+      </div>
+      <div class="namewrap" id="namewrap">
+        <input type="text" id="name-0" placeholder="Nama Siswa 1" maxlength="30">
+        <input type="text" id="name-1" placeholder="Nama Siswa 2" maxlength="30">
+        <input type="text" id="name-2" placeholder="Nama Siswa 3" maxlength="30" class="hidden">
+        <input type="text" id="name-3" placeholder="Nama Siswa 4" maxlength="30" class="hidden">
+      </div>
+      <div style="text-align:center;margin-top:14px">
+        <button class="btn" id="btn-mulai" style="background:#16a34a">▶ Mulai Presentasi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APERSEPSI ============ -->
+<section class="slide" data-kind="awal" data-menu="Apersepsi" data-group="Pembuka">
+  <div class="card" style="--ac:#0d9488">
+    <span class="kicker">Apersepsi • Matematika di Sekitar Kita</span>
+    <h2>🔍 Barisan dan Deret Itu Nyata!</h2>
+    <p>Hari ini kita tidak berhenti di rumus — kita akan <b>menggunakan</b> barisan dan deret untuk menjawab pertanyaan sehari-hari. Perhatikan empat situasi berikut:</p>
+    <div class="skenario">
+      <div class="box"><div class="emoji">💰</div><b>Tabungan di Bank</b>
+        <p>Bunga yang masuk setiap bulan <b>tetap sama</b>: saldo bertambah menurut pola <b>penjumlahan</b>.</p></div>
+      <div class="box"><div class="emoji">🛵</div><b>Tarif Ojek Online</b>
+        <p>Kilometer pertama satu harga, setiap kilometer berikutnya <b>bertambah tetap</b> — pola <b>+</b>.</p></div>
+      <div class="box"><div class="emoji">🦠</div><b>Bakteri &amp; Penduduk</b>
+        <p>Tiap periode jumlahnya <b>dikali rasio yang sama</b> (menggandakan, bertambah 10%) — pola <b>×</b>.</p></div>
+      <div class="box"><div class="emoji">📱</div><b>Harga Gadget Turun</b>
+        <p>Setiap tahun nilai barang <b>berkurang dengan persentase tetap</b> — pola perkalian yang menurun.</p></div>
+    </div>
+    <div class="tip"><b>Pertanyaan pemantik:</b>
+      <ul style="margin:6px 0 0">
+        <li>Kapan suatu situasi menjadi <b>barisan aritmatika</b> dan kapan menjadi <b>barisan geometri</b>?</li>
+        <li>Bunga bank <b>tunggal</b> dan <b>majemuk</b> — mana yang membuat saldo tumbuh lebih cepat? Mengapa?</li>
+        <li>Bola memantul makin rendah — bisakah kita menghitung <b>total lintasan selamanya</b>?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TUJUAN ============ -->
+<section class="slide" data-kind="awal" data-menu="Tujuan Pembelajaran" data-group="Pembuka">
+  <div class="card" style="--ac:#2563eb">
+    <span class="kicker">Tujuan Pembelajaran</span>
+    <h2>🎯 Setelah Pembelajaran Ini, Kamu Dapat…</h2>
+    <ul>
+      <li>✅ Mengenali <b>pola aritmatika</b> (tambah tetap) dan <b>geometri</b> (kali tetap) dalam masalah nyata.</li>
+      <li>✅ Menghitung <b>bunga tunggal</b> dan menentukan modal awalnya.</li>
+      <li>✅ Menentukan <b>tarif ojek</b> dan <b>tarif parkir/keterlambatan</b> sebagai barisan aritmatika.</li>
+      <li>✅ Menghitung <b>total kursi stadion</b> dengan deret aritmatika.</li>
+      <li>✅ Menghitung <b>pertumbuhan penduduk/bakteri</b> dan <b>bunga majemuk</b> sebagai barisan geometri.</li>
+      <li>✅ Menghitung <b>penyusutan nilai barang</b>.</li>
+      <li>✅ Menghitung <b>total lintasan bola memantul</b> dengan deret geometri tak hingga S<sub>∞</sub> = a/(1−r).</li>
+    </ul>
+    <div class="tip"><b>Alur belajar:</b> 8 sub-materi (materi + contoh terjawab + latihan 5 soal per materi) → Kuis 20 soal pilihan ganda → Hasil &amp; refleksi. Total <b>40 soal latihan</b> berpembahasan! 💪</div>
+  </div>
+</section>
+<!-- ============ M1: BUNGA TUNGGAL ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="0" data-menu="Materi 1: Bunga Tunggal" data-group="Materi">
+  <div class="card" style="--ac:#7c3aed">
+    <span class="kicker">Materi 1 • Penerapan Barisan Aritmatika</span>
+    <h2>💰 Bunga Tunggal</h2>
+    <p>Pada <b>bunga tunggal</b>, bunga setiap periode dihitung dari <b>modal awal yang sama</b>, sehingga besar bunga tiap periode <b>tetap</b>. Nilai tabungan tiap periode membentuk <b>barisan aritmatika</b> dengan beda = bunga per periode.</p>
+    <div class="rumus">J = M × p% × n &nbsp;&nbsp;dan&nbsp;&nbsp; M<sub>n</sub> = M + J = M(1 + p% × n)<small>J = bunga • M = modal awal • p% = suku bunga • n = lama (periode)</small></div>
+    <p>Barisan saldo: M, M + J, M + 2J, M + 3J, … → beda selalu J. Karena beda konstan, inilah <b>barisan aritmatika</b>.</p>
+    <div class="contoh"><span class="judul">Contoh soal terjawab:</span>
+      <p style="margin:6px 0">Dina menabung <b>Rp500.000</b> dengan bunga tunggal <b>2% per bulan</b>. Tentukan saldo setelah <b>6 bulan</b>!</p>
+      <p style="margin:6px 0"><b>Langkah 1</b> — hitung bunga satu periode: 500.000 × 2% = Rp10.000 per bulan.<br>
+      <b>Langkah 2</b> — bunga selama 6 bulan: J = 500.000 × 2% × 6 = Rp60.000.<br>
+      <b>Langkah 3</b> — saldo akhir: 500.000 + 60.000 = <b>Rp560.000</b>. ✔</p>
+      <p style="margin:6px 0"><b>Periksa dengan barisan:</b> 500.000 → 510.000 → 520.000 → … → 560.000 (suku ke-6, beda 10.000 ✓).</p>
+    </div>
+    <div class="tip"><b>Ingat:</b> karena bunga selalu dihitung dari modal awal, saldo bertambah <b>linier</b>. Bandingkan dengan bunga majemuk (Materi 6) yang tumbuh makin cepat!</div>
+  </div>
+</section>
+
+<!-- ============ M2: TARIF OJEK ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="1" data-menu="Materi 2: Tarif Ojek" data-group="Materi">
+  <div class="card" style="--ac:#2563eb">
+    <span class="kicker">Materi 2 • Penerapan Barisan Aritmatika</span>
+    <h2>🛵 Tarif Ojek</h2>
+    <p>Tarif ojek umumnya = <b>tarif kilometer pertama</b> + <b>tambahan tetap</b> untuk setiap kilometer berikutnya. Jika ditulis per jarak, tarif membentuk <b>barisan aritmatika</b>: a = tarif km pertama, b = tambahan per km berikutnya.</p>
+    <div class="rumus">U<sub>n</sub> = a + (n − 1) b<small>n = jarak (km) • a = tarif km pertama • b = tambahan per km berikutnya</small></div>
+    <p>Jika yang diketahui <b>dua tarif jarak</b> (bukan km pertama), gunakan rumus selisih: <b>b = (U<sub>q</sub> − U<sub>p</sub>)/(q − p)</b>, lalu cari a.</p>
+    <div class="contoh"><span class="judul">Contoh soal terjawab:</span>
+      <p style="margin:6px 0">Ojek "Sadewa": <b>Rp8.000</b> untuk kilometer pertama, setiap km berikutnya bertambah <b>Rp2.500</b>. Tentukan tarif jarak <b>7 km</b>!</p>
+      <p style="margin:6px 0"><b>Langkah 1</b> — tulis pola: 8.000; 10.500; 13.000; … (a = 8.000, b = 2.500).<br>
+      <b>Langkah 2</b> — gunakan rumus: U<sub>7</sub> = 8.000 + (7 − 1) × 2.500.<br>
+      <b>Langkah 3</b> — hitung: 8.000 + 6 × 2.500 = 8.000 + 15.000 = <b>Rp23.000</b>. ✔</p>
+    </div>
+    <div class="tip"><b>Hati-hati!</b> Yang dikalikan b adalah <b>(km − 1)</b>, bukan km, karena km pertama sudah termasuk tarif awal. Model sama berlaku untuk tarif pengiriman/paket per kg.</div>
+  </div>
+</section>
+
+<!-- ============ M3: TARIF PARKIR & KETERLAMBATAN ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="2" data-menu="Materi 3: Tarif Parkir & Keterlambatan" data-group="Materi">
+  <div class="card" style="--ac:#0d9488">
+    <span class="kicker">Materi 3 • Penerapan Barisan &amp; Deret Aritmatika</span>
+    <h2>🅿️ Tarif Parkir &amp; Keterlambatan</h2>
+    <p>Parkir biasanya berbunyi: "<i>2 jam pertama Rp5.000, setiap jam berikutnya Rp3.000</i>". Tarif dasar mencakup beberapa jam pertama, lalu tiap jam berikutnya bertambah tetap → pola <b>aritmatika</b>. Denda keterlambatan (perpustakaan, tulangan) juga sering memakai pola yang sama.</p>
+    <div class="rumus">Biaya = tarif dasar + (n − jam dasar) × b&nbsp;&nbsp;•&nbsp;&nbsp; Total denda n hari = S<sub>n</sub> = <sup>n</sup>⁄<sub>2</sub>(a + U<sub>n</sub>)<small>hati-hati: (n − jam dasar), karena jam dasar sudah termasuk tarif dasar</small></div>
+    <div class="contoh"><span class="judul">Contoh soal terjawab:</span>
+      <p style="margin:6px 0">Parkir mobil: <b>2 jam pertama Rp5.000</b>, jam berikutnya <b>Rp3.000/jam</b>. Berapa biaya parkir <b>6 jam</b>?</p>
+      <p style="margin:6px 0"><b>Langkah 1</b> — tentukan jam yang dihitung tambahan: 6 − 2 = 4 jam.<br>
+      <b>Langkah 2</b> — biaya tambahan: 4 × 3.000 = Rp12.000.<br>
+      <b>Langkah 3</b> — total: 5.000 + 12.000 = <b>Rp17.000</b>. ✔</p>
+      <p style="margin:6px 0"><b>Periksa dengan barisan</b> (mulai jam ke-3): 5.000 → 8.000 → 11.000 → 14.000 → 17.000 (beda 3.000 ✓).</p>
+    </div>
+    <div class="tip"><b>Kesalahan umum:</b> mengalikan seluruh jam dengan b (6 × 3.000). Yang dibayar 3.000/jam hanya <b>jam berikutnya setelah jam dasar</b>. Untuk total denda beberapa hari, gunakan <b>deret</b> (S<sub>n</sub>).</div>
+  </div>
+</section>
+
+<!-- ============ M4: SUSUNAN KURSI STADION ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="3" data-menu="Materi 4: Susunan Kursi Stadion" data-group="Materi">
+  <div class="card" style="--ac:#d97706">
+    <span class="kicker">Materi 4 • Penerapan Barisan &amp; Deret Aritmatika</span>
+    <h2>🏟️ Susunan Kursi Stadion</h2>
+    <p>Kursi pada tiap baris tribun biasanya bertambah <b>sebanyak tetap</b> (baris belakang lebih panjang). Banyak kursi per baris = <b>barisan aritmatika</b>; jumlah seluruh kursi = <b>deret aritmatika</b>.</p>
+    <div class="rumus">U<sub>n</sub> = a + (n − 1) b&nbsp;&nbsp;•&nbsp;&nbsp; S<sub>n</sub> = <sup>n</sup>⁄<sub>2</sub>(a + U<sub>n</sub>) = <sup>n</sup>⁄<sub>2</sub>(2a + (n−1)b)<small>bisa positif (makin panjang) atau negatif (makin pendek)</small></div>
+    <div class="contoh"><span class="judul">Contoh soal terjawab:</span>
+      <p style="margin:6px 0">Baris pertama stadion berisi <b>20 kursi</b>, setiap baris berikutnya bertambah <b>4 kursi</b>. Jika ada <b>15 baris</b>, berapa total kursi?</p>
+      <p style="margin:6px 0"><b>Langkah 1</b> — cari kursi baris terakhir: U<sub>15</sub> = 20 + 14 × 4 = 76.<br>
+      <b>Langkah 2</b> — jumlah seluruh kursi: S<sub>15</sub> = <sup>15</sup>⁄<sub>2</sub> × (20 + 76).<br>
+      <b>Langkah 3</b> — hitung: 7,5 × 96 = <b>720 kursi</b>. ✔</p>
+      <p style="margin:6px 0"><b>Periksa dengan barisan:</b> 20, 24, 28, …, 76 — beda 4, banyak suku 15 ✓.</p>
+    </div>
+    <div class="tip"><b>Tip cepat:</b> jika soal menanyakan "baris terakhir" padahal yang diketahui baris pertama, hitung dulu U<sub>n</sub>, baru S<sub>n</sub>. Jika yang diketahui baris terakhir, langkahnya dibalik: a = U<sub>n</sub> − (n−1)b.</div>
+  </div>
+</section>
+<!-- ============ M5: PERTUMBUHAN PENDUDUK & BAKTERI ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="4" data-menu="Materi 5: Pertumbuhan Penduduk & Bakteri" data-group="Materi">
+  <div class="card" style="--ac:#db2777">
+    <span class="kicker">Materi 5 • Penerapan Barisan Geometri</span>
+    <h2>🦠 Pertumbuhan Penduduk &amp; Bakteri</h2>
+    <p>Bakteri yang <b>membelah dua</b> tiap periode, penduduk yang bertambah <b>p% per tahun</b> — keduanya <b>dikali rasio yang sama</b> tiap periode → <b>barisan geometri</b>. Untuk pertumbuhan p%, rasio = (1 + p%).</p>
+    <div class="rumus">U<sub>n</sub> = a × r<sup>n−1</sup> &nbsp;&nbsp;•&nbsp;&nbsp; pertumbuhan p%: U<sub>n</sub> = a(1 + p%)<sup>n</sup><small>bakteri membelah: r = 2 • penduduk +10%/tahun: rasio = 1,1</small></div>
+    <div class="contoh"><span class="judul">Contoh soal terjawab:</span>
+      <p style="margin:6px 0">Mula-mula ada <b>5 bakteri</b> yang membelah diri menjadi dua setiap <b>20 menit</b>. Berapa banyak bakteri setelah <b>2 jam</b>?</p>
+      <p style="margin:6px 0"><b>Langkah 1</b> — tentukan banyak periode: 2 jam = 120 menit → 120 ÷ 20 = <b>6 periode</b>.<br>
+      <b>Langkah 2</b> — tulis barisan: 5, 10, 20, 40, 80, 160, … (rasio 2).<br>
+      <b>Langkah 3</b> — hitung: 5 × 2<sup>6</sup> = 5 × 64 = <b>320 bakteri</b>. ✔</p>
+    </div>
+    <div class="tip"><b>Perhatikan:</b> banyak periode = total waktu ÷ panjang satu periode. Untuk pertumbuhan persen, jangan lupa rasionya <b>1 + p%</b> (bukan p%-nya langsung).</div>
+  </div>
+</section>
+
+<!-- ============ M6: BUNGA MAJEMUK & INVESTASI ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="5" data-menu="Materi 6: Bunga Majemuk & Investasi" data-group="Materi">
+  <div class="card" style="--ac:#16a34a">
+    <span class="kicker">Materi 6 • Penerapan Barisan Geometri</span>
+    <h2>📈 Bunga Majemuk &amp; Investasi</h2>
+    <p>Pada <b>bunga majemuk</b> (bunga berbunga), bunga periode berikutnya dihitung dari <b>saldo terakhir</b> (modal + bunga yang sudah masuk). Akibatnya saldo <b>dikali (1 + p%)</b> tiap periode → <b>barisan geometri</b>.</p>
+    <div class="rumus">M<sub>n</sub> = M × (1 + p%)<sup>n</sup><small>M = modal awal • p% = suku bunga per periode • n = banyak periode</small></div>
+    <div class="contoh"><span class="judul">Contoh soal terjawab:</span>
+      <p style="margin:6px 0">Pak Budi menabung <b>Rp1.000.000</b> dengan bunga majemuk <b>10% per tahun</b>. Berapa saldo setelah <b>2 tahun</b>?</p>
+      <p style="margin:6px 0"><b>Langkah 1</b> — saldo tahun 1: 1.000.000 × 1,1 = Rp1.100.000.<br>
+      <b>Langkah 2</b> — saldo tahun 2 (bunga dihitung dari 1.100.000!): 1.100.000 × 1,1 = <b>Rp1.210.000</b>. ✔<br>
+      <b>Langkah 3</b> — cara cepat: 1.000.000 × (1,1)² = 1.000.000 × 1,21 = 1.210.000.</p>
+      <p style="margin:6px 0"><b>Bandingkan bunga tunggal</b> (Materi 1): hanya 1.200.000 → majemuk lebih untung Rp10.000, dan selisihnya makin besar tiap tahun!</p>
+    </div>
+    <div class="tip"><b>Barisannya:</b> 1.000.000; 1.100.000; 1.210.000; 1.331.000; … — rasio tetap 1,1. Inilah beda inti bunga majemuk (geometri) dengan bunga tunggal (aritmatika).</div>
+  </div>
+</section>
+
+<!-- ============ M7: PELUHAN / PENYUSUTAN NILAI ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="6" data-menu="Materi 7: Peluruhan & Penyusutan Nilai" data-group="Materi">
+  <div class="card" style="--ac:#dc2626">
+    <span class="kicker">Materi 7 • Penerapan Barisan Geometri</span>
+    <h2>📉 Peluruhan dan Penyusutan Nilai</h2>
+    <p>Nilai barang (motor, laptop, mobil) biasanya <b>turun dengan persentase tetap</b> tiap tahun. Karena dikali rasio yang sama, nilai barang membentuk <b>barisan geometri menurun</b> dengan rasio = (1 − p%).</p>
+    <div class="rumus">U<sub>n</sub> = a × (1 − p%)<sup>n</sup><small>menyusut 10%/tahun → rasio = 0,9 • menyusut 20%/tahun → rasio = 0,8</small></div>
+    <div class="contoh"><span class="judul">Contoh soal terjawab:</span>
+      <p style="margin:6px 0">Motor dibeli <b>Rp4.000.000</b> dan nilainya menyusut <b>10% per tahun</b>. Berapa nilai motor setelah <b>2 tahun</b>?</p>
+      <p style="margin:6px 0"><b>Langkah 1</b> — rasio penyusutan: 1 − 10% = 0,9.<br>
+      <b>Langkah 2</b> — nilai tahun 1: 4.000.000 × 0,9 = Rp3.600.000.<br>
+      <b>Langkah 3</b> — nilai tahun 2: 3.600.000 × 0,9 = <b>Rp3.240.000</b>. ✔ (Cepat: 4.000.000 × 0,9² = 4.000.000 × 0,81.)</p>
+    </div>
+    <div class="tip"><b>Ingat:</b> penyusutan = kebalikan pertumbuhan. Susut 10% ≠ nilai jadi 90% dari tahun sebelumnya <b>dikali selamanya</b> — tapi justru itu: tiap tahun dikali 0,9, sehingga nilainya tak pernah benar-benar nol (barisan geometri).</div>
+  </div>
+</section>
+
+<!-- ============ M8: GERAK MEMANTUL (DERET TAK HINGGA) ============ -->
+<section class="slide" data-kind="teori" data-topic-theory="7" data-menu="Materi 8: Gerak Memantul (Deret Tak Hingga)" data-group="Materi">
+  <div class="card" style="--ac:#4f46e5">
+    <span class="kicker">Materi 8 • Penerapan Deret Geometri Tak Hingga</span>
+    <h2>🏀 Gerak Memantul (Deret Tak Hingga)</h2>
+    <p>Bola dijatuhkan dari ketinggian <b>a</b>, memantul kembali setinggi <b>r × a</b>, lalu <b>r × r × a</b>, dan seterusnya — tinggi pantulan membentuk <b>barisan geometri turun</b> (r &lt; 1). Karena suku makin kecil, jumlahnya <b>konvergen</b> ke nilai tetap: itulah <b>deret geometri tak hingga</b>.</p>
+    <div class="rumus">S<sub>∞</sub> = <sup>a</sup>⁄<sub>1 − r</sub> , untuk |r| &lt; 1&nbsp;&nbsp;•&nbsp;&nbsp; Total lintasan jatuh-naik-turun: S = a × <sup>1 + r</sup>⁄<sub>1 − r</sub><small>lintasan naik-turun = 2 × jumlah tinggi pantulan</small></div>
+    <div class="contoh"><span class="judul">Contoh soal terjawab:</span>
+      <p style="margin:6px 0">Bola dijatuhkan dari <b>4 m</b>, memantul setinggi <b>½ kali</b> tinggi sebelumnya. Berapa <b>total lintasan</b> sampai berhenti?</p>
+      <p style="margin:6px 0"><b>Langkah 1</b> — tinggi pantulan: 2, 1, ½, ¼, … (a = 2, r = ½).<br>
+      <b>Langkah 2</b> — jumlah seluruh tinggi pantulan: 2 ÷ (1 − ½) = 2 × 2 = 4 m.<br>
+      <b>Langkah 3</b> — lintasan naik-turun = 2 × 4 = 8 m; tambah jatuh pertama: 4 + 8 = <b>12 m</b>. ✔<br>
+      <b>Cek rumus cepat:</b> S = 4 × (1 + ½)/(1 − ½) = 4 × 3 = 12 m ✓</p>
+    </div>
+    <div class="tip"><b>Syarat penting:</b> rumus S<sub>∞</sub> hanya berlaku jika <b>|r| &lt; 1</b> (0 &lt; r &lt; 1 untuk masalah fisika). Jika r ≥ 1, jumlahnya justru membesar tanpa batas!</div>
+  </div>
+</section>
+<!-- ============ PENGANTAR KUIS ============ -->
+<section class="slide" data-kind="awal" data-menu="Pengantar Kuis" data-group="Kuis">
+  <div class="card" style="--ac:#2563eb">
+    <span class="kicker">Kuis Kelas</span>
+    <h2>🏆 Kuis 20 Soal Pilihan Ganda</h2>
+    <div class="oreo">
+      <div class="box">
+        <h3>📋 Aturan Main</h3>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li>Setiap soal berisi <b>4 pilihan (A–D)</b> tentang penerapan barisan &amp; deret.</li>
+          <li>Setiap siswa menekan tombol pilihan <b>pada baris namanya</b>.</li>
+          <li>Tekan <b>Simpan Jawaban</b> untuk mengunci jawaban soal tersebut.</li>
+          <li>Jika <b>semua siswa sudah menjawab</b> (atau <b>waktu habis</b>), kunci jawaban + <b>pembahasan</b> muncul otomatis.</li>
+          <li>Butuh waktu ekstra? Tekan <b>+15 detik</b>.</li>
+          <li>Setelah selesai, tekan <b>Akhiri Kuis</b> untuk melihat hasil setiap siswa.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>👥 Peserta</h3>
+        <div id="preview-siswa" class="chips" style="justify-content:flex-start"><span class="chip">Siswa 1</span><span class="chip">Siswa 2</span></div>
+        <h3 style="margin-top:14px">⏱️ Atur Waktu (oleh tutor)</h3>
+        <div class="timer-set">
+          <input type="number" id="quiz-menit" min="0" max="180" value="30"> <span>menit</span>
+          <input type="number" id="quiz-detik" min="0" max="59" value="0"> <span>detik</span>
+        </div>
+        <p class="hint" style="margin-top:8px">Isi <b>0 menit dan 0 detik</b> untuk kuis tanpa batas waktu.</p>
+        <button class="btn ok" id="btn-start-quiz" style="margin-top:10px">▶ Mulai Kuis Sekarang</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HASIL KUIS ============ -->
+<section class="slide" data-kind="akhir" data-menu="Hasil Kuis" data-group="Penutup">
+  <div class="card" style="--ac:#2563eb">
+    <span class="kicker">Rekap</span>
+    <h2>📊 Hasil Pengerjaan Siswa</h2>
+    <div id="hasil-isi"><p class="hint">Belum ada data. Kerjakan kuis terlebih dahulu, lalu tekan tombol <b>Akhiri Kuis</b>.</p></div>
+    <div class="tip"><b>Untuk tutor:</b> nilai = (jawaban benar ÷ 20) × 100. Soal yang tidak disimpan dihitung sebagai kosong. Bahas soal yang paling banyak salah bersama siswa, lalu lanjutkan ke refleksi. 💡</div>
+  </div>
+</section>
+
+<!-- ============ KESIMPULAN ============ -->
+<section class="slide" data-kind="akhir" data-menu="Kesimpulan" data-group="Penutup">
+  <div class="card" style="--ac:#7c3aed">
+    <span class="kicker">Kesimpulan</span>
+    <h2>🧠 Panduan Memilih Pola &amp; Rumus</h2>
+    <div class="tablewrap">
+      <table class="rapi" style="min-width:560px">
+        <tr><th>Pola yang terlihat</th><th>Jenis</th><th>Contoh penerapan &amp; rumus</th></tr>
+        <tr><td>Bertambah/berkurang dengan <b>jumlah tetap</b></td>
+            <td><b>Aritmatika</b></td>
+            <td>Bunga tunggal J = M × p% × n<br>Tarif ojek/parkir: a + (n−1)b<br>Total kursi: S<sub>n</sub> = <sup>n</sup>⁄<sub>2</sub>(a + U<sub>n</sub>)</td></tr>
+        <tr><td>Dikali dengan <b>rasio tetap</b> — tumbuh</td>
+            <td><b>Geometri</b></td>
+            <td>Bakteri: a × 2<sup>n</sup><br>Penduduk &amp; bunga majemuk: a(1 + p%)<sup>n</sup></td></tr>
+        <tr><td>Dikali rasio tetap — <b>menurun</b></td>
+            <td><b>Geometri</b></td>
+            <td>Penyusutan: a(1 − p%)<sup>n</sup></td></tr>
+        <tr><td>Dikali rasio, |r| &lt; 1, <b>tanpa batas</b></td>
+            <td><b>Deret tak hingga</b></td>
+            <td>Bola memantul: S = a(1+r)/(1−r)<br>Jumlah tinggi pantulan: S<sub>∞</sub> = a/(1−r)</td></tr>
+      </table>
+    </div>
+    <ul>
+      <li>🔑 Kunci memilih rumus: tanyakan "<b>ditambah tetap atau dikali tetap?</b>" pada tiap periode.</li>
+      <li>🔑 Bunga <b>tunggal</b> = dari modal awal (aritmatika); bunga <b>majemuk</b> = dari saldo terakhir (geometri).</li>
+      <li>🔑 Hati-hati dengan "jam/km pertama sudah termasuk": yang berbayar hanya sisanya → kalikan (n − jam/km dasar).</li>
+      <li>🌍 Barisan &amp; deret adalah alat menghitung dunia nyata: uang, transportasi, biosfer, dan olahraga.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ REFLEKSI ============ -->
+<section class="slide" data-kind="akhir" data-menu="Refleksi" data-group="Penutup">
+  <div class="card" style="--ac:#0d9488">
+    <span class="kicker">Refleksi</span>
+    <h2>🪞 Bagaimana Perasaanmu Hari Ini?</h2>
+    <p>Tulis jawabanmu di buku catatan (atau bagikan bergantian di depan kelas):</p>
+    <div class="box" style="margin:10px 0"><b>1.</b> Dari 8 penerapan hari ini, mana yang <b>paling sering</b> kamu temui sendiri? Jelaskan pola barisannya.</div>
+    <div class="box" style="margin:10px 0"><b>2.</b> Jelaskan dengan kalimatmu sendiri: mengapa <b>bunga majemuk</b> tumbuh lebih cepat daripada <b>bunga tunggal</b> walaupun persentasenya sama?</div>
+    <div class="box" style="margin:10px 0"><b>3.</b> Cari di rumah sebuah barang yang harganya pernah <b>menurun</b> (misal HP bekas). Perkirakan penyusutannya per tahun, lalu tulis barisan nilainya.</div>
+    <div class="box" style="margin:10px 0"><b>4.</b> Soal tipe apa yang masih membuatmu ragu? Tuliskan <b>satu langkah</b> yang akan kamu lakukan untuk menguasainya, dan nilai pemahamanmu hari ini dari 1–10.</div>
+    <div class="tip"><b>Untuk tutor:</b> gunakan jawaban refleksi + kolom "Perlu Dibahas" pada hasil kuis untuk merancang remedial atau pengayaan. 🙌</div>
+  </div>
+</section>
+
+<!-- ============ THANKS ============ -->
+<section class="slide" data-kind="akhir" data-menu="Penutup" data-group="Penutup">
+  <div class="card thanks">
+    <h1>Thank You<br>for Today! 🌟</h1>
+    <p>Terima kasih atas semangat belajarnya hari ini. Sekarang kamu tahu — barisan dan deret bekerja di bank, di jalan raya, bahkan di bola yang memantul. Sampai jumpa!</p>
+    <div class="rumus">M(1 + p%)<sup>n</sup> &nbsp;•&nbsp; a + (n−1)b &nbsp;•&nbsp; S<sub>∞</sub> = <sup>a</sup>⁄<sub>1−r</sub><small>tiga kunci untuk membuka soal penerapan 😊</small></div>
+    <div class="chips">
+      <span class="chip">📚 Matematika Kelas 10</span>
+      <span class="chip">🌍 Penerapan Sehari-hari</span>
+      <span class="chip">💪 Keep Practicing!</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- quiz bar -->
+<div id="quizbar" class="hidden">
+  <span class="qb-progress" id="qb-progress">Soal 1/20</span>
+  <span id="qb-timer">--:--</span>
+  <button id="qb-plus">+15 detik</button>
+  <button id="qb-save">Simpan Jawaban</button>
+  <button id="qb-reveal">Buka Pembahasan</button>
+  <button id="qb-end">Akhiri Kuis</button>
+  <span id="qb-banner" class="hidden"></span>
+  <span id="qb-status"></span>
+</div>
+
+<footer class="nav">
+  <button id="btn-prev">◀ Sebelumnya</button>
+  <div id="slideinfo"><b>1</b>/<span>1</span> <span class="lbl"></span></div>
+  <button id="btn-next">Berikutnya ▶</button>
+</footer>
+
+<!-- menu overlay -->
+<div id="menu">
+  <div class="menu-panel">
+    <h3>📑 Daftar Slide</h3>
+    <div class="menu-list" id="menu-list"></div>
+    <button class="btn menu-close" id="menu-close">Tutup</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ====== DATA (dinject oleh build_html2.py dari scripts/data2.json) ====== */
+const DATA = {"topics": [{"judul": "Bunga Tunggal", "latihan": [{"q": "Bu Sari menabung <b>Rp2.000.000</b> dengan bunga tunggal <b>5% per tahun</b>. Berapakah <b>jumlah bunga</b> setelah 2 tahun? <i>(tulis angka saja, tanpa titik/Rp)</i>", "a": "200000", "accept": ["200000"], "bahas": "Bunga tunggal dihitung dari modal awal: J = M × p% × n.<br>J = 2.000.000 × 5% × 2 = 2.000.000 × 0,05 × 2 = <b>200.000</b>. (Bunga tiap tahun selalu 100.000 → barisan aritmatika dengan beda 100.000.)"}, {"q": "Dina menabung <b>Rp500.000</b> dengan bunga tunggal <b>2% per bulan</b>. Berapakah <b>saldo</b> tabungan Dina setelah 6 bulan? <i>(tulis angka saja)</i>", "a": "560000", "accept": ["560000"], "bahas": "Bunga per bulan = 500.000 × 2% = 10.000 (tetap). Bunga 6 bulan = 10.000 × 6 = 60.000.<br>Saldo = 500.000 + 60.000 = <b>560.000</b>. (Barisan saldo: 500.000, 510.000, 520.000, … beda 10.000.)"}, {"q": "Modal <b>Rp800.000</b> dengan bunga tunggal <b>8% per tahun</b>. Berapakah jumlah bunga setelah <b>3 tahun</b>? <i>(tulis angka saja)</i>", "a": "192000", "accept": ["192000"], "bahas": "J = M × p% × n = 800.000 × 8% × 3 = 800.000 × 0,08 × 3 = <b>192.000</b>. (Bunga per tahun = 64.000, tiga tahun = 192.000.)"}, {"q": "Rudi menabung <b>Rp1.000.000</b> dengan bunga tunggal <b>10% per tahun</b>. Berapakah <b>saldo</b> Rudi setelah <b>1,5 tahun</b>? <i>(tulis angka saja)</i>", "a": "1150000", "accept": ["1150000"], "bahas": "Pada bunga tunggal, n boleh pecahan (proporsional).<br>J = 1.000.000 × 10% × 1,5 = 150.000. Saldo = 1.000.000 + 150.000 = <b>1.150.000</b>."}, {"q": "Sejumlah modal disimpan dengan bunga tunggal <b>10% per tahun</b>. Setelah <b>2 tahun</b> saldo menjadi <b>Rp1.200.000</b>. Berapakah modal awalnya? <i>(tulis angka saja)</i>", "a": "1000000", "accept": ["1000000"], "bahas": "Saldo = M(1 + p% × n) → 1.200.000 = M(1 + 10% × 2) = M × 1,2.<br>M = 1.200.000 ÷ 1,2 = <b>1.000.000</b>. (Cek: bunga 2 tahun = 200.000 ✓)"}]}, {"judul": "Tarif Ojek", "latihan": [{"q": "Tarif ojek: <b>Rp6.000</b> untuk kilometer pertama, setiap kilometer berikutnya bertambah <b>Rp2.000</b>. Berapakah tarif untuk jarak <b>5 km</b>? <i>(tulis angka saja)</i>", "a": "14000", "accept": ["14000"], "bahas": "Barisan tarif: 6.000, 8.000, 10.000, … (a = 6.000, b = 2.000).<br>U<sub>5</sub> = a + 4b = 6.000 + 4 × 2.000 = <b>14.000</b>."}, {"q": "Ojek yang sama (km pertama Rp6.000, berikutnya +Rp2.000/km). Berapakah tarif jarak <b>8 km</b>? <i>(tulis angka saja)</i>", "a": "20000", "accept": ["20000"], "bahas": "U<sub>8</sub> = 6.000 + 7 × 2.000 = 6.000 + 14.000 = <b>20.000</b>. (Yang dikalikan b adalah km berikutnya = 8 − 1 = 7.)"}, {"q": "Tarif ojek untuk <b>3 km</b> adalah <b>Rp16.000</b> dan untuk <b>5 km</b> adalah <b>Rp20.000</b>. Berapakah tarif untuk kilometer <b>pertama</b>? <i>(tulis angka saja)</i>", "a": "12000", "accept": ["12000"], "bahas": "b = (U<sub>5</sub> − U<sub>3</sub>)/(5 − 3) = (20.000 − 16.000)/2 = 2.000.<br>a = U<sub>3</sub> − 2b = 16.000 − 4.000 = <b>12.000</b>. (Cek: 12.000, 14.000, 16.000 ✓)"}, {"q": "Tarif ojek untuk <b>4 km</b> adalah <b>Rp18.000</b>. Setiap kilometer berikutnya bertambah <b>Rp2.500</b>. Berapakah tarif kilometer <b>pertama</b>? <i>(tulis angka saja)</i>", "a": "10500", "accept": ["10500"], "bahas": "U<sub>4</sub> = a + 3b → 18.000 = a + 3 × 2.500 = a + 7.500.<br>a = 18.000 − 7.500 = <b>10.500</b>."}, {"q": "Tarif ojek: <b>Rp7.000</b> untuk km pertama, tiap km berikutnya bertambah <b>Rp1.500</b>. Jika seorang penumpang membayar <b>Rp16.000</b>, berapa <b>km</b> jarak yang ditempuh? <i>(tulis angkanya saja)</i>", "a": "7", "accept": ["7"], "bahas": "16.000 = 7.000 + (n − 1) × 1.500 → (n − 1) × 1.500 = 9.000 → n − 1 = 6 → <b>n = 7 km</b>."}]}, {"judul": "Tarif Parkir dan Keterlambatan", "latihan": [{"q": "Tarif parkir mobil: <b>2 jam pertama Rp5.000</b>, setiap jam berikutnya <b>Rp3.000/jam</b>. Berapakah biaya parkir <b>7 jam</b>? <i>(tulis angka saja)</i>", "a": "20000", "accept": ["20000"], "bahas": "2 jam pertama sudah dibayar Rp5.000 (bukan per jam). Sisa jam berbayar = 7 − 2 = 5.<br>Biaya = 5.000 + 5 × 3.000 = <b>20.000</b>."}, {"q": "Tarif parkir motor: <b>jam pertama Rp2.000</b>, setiap jam berikutnya <b>Rp1.000/jam</b>. Berapakah biaya parkir <b>6 jam</b>? <i>(tulis angka saja)</i>", "a": "7000", "accept": ["7000"], "bahas": "Barisan: 2.000, 3.000, 4.000, … (a = 2.000, b = 1.000).<br>U<sub>6</sub> = 2.000 + 5 × 1.000 = <b>7.000</b>."}, {"q": "Denda keterlambatan mengembalikan buku perpustakaan: <b>hari ke-1 Rp1.000</b>, setiap hari berikutnya <b>bertambah Rp500</b>. Berapakah denda pada <b>hari ke-8</b>? <i>(tulis angka saja)</i>", "a": "4500", "accept": ["4500"], "bahas": "Barisan denda: 1.000, 1.500, 2.000, … (a = 1.000, b = 500).<br>U<sub>8</sub> = 1.000 + 7 × 500 = <b>4.500</b>."}, {"q": "Dengan pola yang sama (hari ke-1 Rp1.000, bertambah Rp500 tiap hari), berapakah <b>total denda</b> jika buku terlambat <b>10 hari</b>? <i>(tulis angka saja)</i>", "a": "32500", "accept": ["32500"], "bahas": "Total = S<sub>10</sub> = 10/2 × (U<sub>1</sub> + U<sub>10</sub>).<br>U<sub>10</sub> = 1.000 + 9 × 500 = 5.500. S<sub>10</sub> = 5 × (1.000 + 5.500) = 5 × 6.500 = <b>32.500</b>."}, {"q": "Parkir: <b>2 jam pertama Rp4.000</b>, setiap jam berikutnya <b>Rp2.000/jam</b>. Jika seseorang membayar <b>Rp16.000</b>, berapa <b>jam</b> ia parkir? <i>(tulis angkanya saja)</i>", "a": "8", "accept": ["8"], "bahas": "16.000 = 4.000 + (n − 2) × 2.000 → (n − 2) × 2.000 = 12.000 → n − 2 = 6 → <b>n = 8 jam</b>. (n − 2 karena 2 jam pertama sudah termasuk tarif dasar.)"}]}, {"judul": "Susunan Kursi Stadion", "latihan": [{"q": "Pada sebuah stadion, baris pertama berisi <b>18 kursi</b> dan setiap baris berikutnya bertambah <b>3 kursi</b>. Berapakah banyak kursi pada <b>baris ke-12</b>? <i>(tulis angkanya saja)</i>", "a": "51", "accept": ["51"], "bahas": "U<sub>12</sub> = a + 11b = 18 + 11 × 3 = 18 + 33 = <b>51 kursi</b>."}, {"q": "Baris pertama stadion berisi <b>20 kursi</b>, setiap baris berikutnya bertambah <b>4 kursi</b>. Jika ada <b>15 baris</b>, berapakah <b>total</b> kursi seluruh stadion? <i>(tulis angkanya saja)</i>", "a": "720", "accept": ["720"], "bahas": "U<sub>15</sub> = 20 + 14 × 4 = 76. Total = S<sub>15</sub> = 15/2 × (20 + 76) = 7,5 × 96 = <b>720 kursi</b>."}, {"q": "Di sebuah gedung pertunjukan, baris pertama berisi <b>24 kursi</b> dan setiap baris berikutnya <b>berkurang 2 kursi</b> (semakin belakang semakin pendek). Berapakah banyak kursi pada <b>baris ke-10</b>? <i>(tulis angkanya saja)</i>", "a": "6", "accept": ["6"], "bahas": "b = −2 (negatif!). U<sub>10</sub> = 24 + 9 × (−2) = 24 − 18 = <b>6 kursi</b>. (Beda negatif → barisan menurun.)"}, {"q": "Sebuah tribun memiliki <b>18 baris</b>. Baris <b>terakhir</b> berisi <b>52 kursi</b> dan setiap baris bertambah <b>2 kursi</b> dari depan ke belakang. Berapakah banyak kursi pada <b>baris pertama</b>? <i>(tulis angkanya saja)</i>", "a": "18", "accept": ["18"], "bahas": "U<sub>18</sub> = a + 17b → 52 = a + 17 × 2 = a + 34.<br>a = 52 − 34 = <b>18 kursi</b>."}, {"q": "Baris pertama stadion berisi <b>15 kursi</b>, setiap baris berikutnya bertambah <b>6 kursi</b>. Berapakah <b>total kursi</b> pada <b>20 baris pertama</b>? <i>(tulis angkanya saja)</i>", "a": "1440", "accept": ["1440"], "bahas": "U<sub>20</sub> = 15 + 19 × 6 = 129. S<sub>20</sub> = 20/2 × (15 + 129) = 10 × 144 = <b>1.440 kursi</b>."}]}, {"judul": "Pertumbuhan Penduduk dan Bakteri", "latihan": [{"q": "Sejumlah <b>6 bakteri</b> membelah diri menjadi dua setiap <b>30 menit</b>. Berapakah banyak bakteri setelah <b>3 jam</b>? <i>(tulis angkanya saja)</i>", "a": "384", "accept": ["384"], "bahas": "3 jam = 6 periode pembelahan. Banyak bakteri = 6 × 2<sup>6</sup> = 6 × 64 = <b>384</b>. (Barisan: 6, 12, 24, 48, … rasio 2.)"}, {"q": "Penduduk sebuah kota berjumlah <b>20.000 jiwa</b> dan bertambah <b>10% per tahun</b>. Berapakah jumlah penduduk setelah <b>2 tahun</b>? <i>(tulis angkanya saja)</i>", "a": "24200", "accept": ["24200"], "bahas": "Un = a(1 + p%)<sup>n</sup> = 20.000 × (1,1)<sup>2</sup> = 20.000 × 1,21 = <b>24.200 jiwa</b>. (Barisan: 20.000; 22.000; 24.200 — rasio 1,1.)"}, {"q": "Seekor amoeba berjumlah <b>50</b> dan bertambah menjadi <b>2 kali lipat</b> setiap jam. Berapakah jumlahnya setelah <b>4 jam</b>? <i>(tulis angkanya saja)</i>", "a": "800", "accept": ["800"], "bahas": "50 × 2<sup>4</sup> = 50 × 16 = <b>800</b>."}, {"q": "Penduduk desa berjumlah <b>2.000 jiwa</b> dan bertambah <b>20% per tahun</b>. Berapakah jumlah penduduk setelah <b>2 tahun</b>? <i>(tulis angkanya saja)</i>", "a": "2880", "accept": ["2880"], "bahas": "2.000 × (1,2)<sup>2</sup> = 2.000 × 1,44 = <b>2.880 jiwa</b>. (Rasio = 1 + 20% = 1,2.)"}, {"q": "Bakteri membelah dua setiap jam. Setelah <b>5 jam</b> jumlahnya <b>1.600</b>. Berapakah jumlah bakteri <b>mula-mula</b>? <i>(tulis angkanya saja)</i>", "a": "50", "accept": ["50"], "bahas": "a × 2<sup>5</sup> = 1.600 → a × 32 = 1.600 → a = 1.600 ÷ 32 = <b>50 bakteri</b>."}]}, {"judul": "Bunga Majemuk dan Investasi", "latihan": [{"q": "Pak Budi menabung <b>Rp1.000.000</b> dengan bunga majemuk <b>10% per tahun</b> (bunga digabungkan ke saldo). Berapakah <b>saldo</b> setelah <b>2 tahun</b>? <i>(tulis angka saja)</i>", "a": "1210000", "accept": ["1210000"], "bahas": "M<sub>n</sub> = M(1 + p%)<sup>n</sup> = 1.000.000 × (1,1)<sup>2</sup> = 1.000.000 × 1,21 = <b>1.210.000</b>.<br>Langkah: tahun 1 → 1.100.000; tahun 2 → 1.100.000 × 1,1 = 1.210.000."}, {"q": "Investasi <b>Rp2.000.000</b> dengan bunga majemuk <b>5% per tahun</b>. Berapakah nilainya setelah <b>2 tahun</b>? <i>(tulis angka saja)</i>", "a": "2205000", "accept": ["2205000"], "bahas": "2.000.000 × (1,05)<sup>2</sup> = 2.000.000 × 1,1025 = <b>2.205.000</b>."}, {"q": "Ibu menanamkan modal <b>Rp5.000.000</b> pada suatu investasi dengan imbal hasil <b>10% per tahun</b> (majemuk). Berapakah nilai investasi setelah <b>3 tahun</b>? <i>(tulis angka saja)</i>", "a": "6655000", "accept": ["6655000"], "bahas": "5.000.000 × (1,1)<sup>3</sup> = 5.000.000 × 1,331 = <b>6.655.000</b>. (1,1³ = 1,1 × 1,1 × 1,1 = 1,331.)"}, {"q": "Dua orang sama-sama menyimpan <b>Rp1.000.000</b> selama <b>2 tahun</b>: satu dengan bunga <b>tunggal</b> 10%/tahun, satu dengan bunga <b>majemuk</b> 10%/tahun. Berapakah <b>selisih</b> saldo keduanya setelah 2 tahun? <i>(tulis angka saja)</i>", "a": "10000", "accept": ["10000"], "bahas": "Bunga tunggal: 1.000.000 × (1 + 10% × 2) = 1.200.000.<br>Bunga majemuk: 1.000.000 × (1,1)² = 1.210.000.<br>Selisih = 1.210.000 − 1.200.000 = <b>10.000</b>."}, {"q": "Suatu investasi dengan bunga majemuk <b>10% per tahun</b> bernilai <b>Rp1.331.000</b> setelah <b>3 tahun</b>. Berapakah modal awalnya? <i>(tulis angka saja)</i>", "a": "1000000", "accept": ["1000000"], "bahas": "M × (1,1)³ = 1.331.000 → M × 1,331 = 1.331.000 → M = <b>1.000.000</b>."}]}, {"judul": "Peluruhan dan Penyusutan Nilai", "latihan": [{"q": "Sebuah motor dibeli dengan harga <b>Rp4.000.000</b>. Nilainya <b>menyusut 10% per tahun</b>. Berapakah nilai motor setelah <b>2 tahun</b>? <i>(tulis angka saja)</i>", "a": "3240000", "accept": ["3240000"], "bahas": "Un = a(1 − p%)<sup>n</sup> = 4.000.000 × (0,9)² = 4.000.000 × 0,81 = <b>3.240.000</b>.<br>Langkah: tahun 1 → 3.600.000; tahun 2 → 3.600.000 × 0,9 = 3.240.000."}, {"q": "Mobil senilai <b>Rp200.000.000</b> mengalami penyusutan <b>20% per tahun</b>. Berapakah nilainya setelah <b>2 tahun</b>? <i>(tulis angka saja)</i>", "a": "128000000", "accept": ["128000000"], "bahas": "200.000.000 × (0,8)² = 200.000.000 × 0,64 = <b>128.000.000</b>. (Rasio = 1 − 20% = 0,8.)"}, {"q": "Laptop seharga <b>Rp8.000.000</b> menyusut <b>25% per tahun</b>. Berapakah nilainya setelah <b>2 tahun</b>? <i>(tulis angka saja)</i>", "a": "4500000", "accept": ["4500000"], "bahas": "8.000.000 × (0,75)² = 8.000.000 × 0,5625 = <b>4.500.000</b>. (Tahun 1: 6.000.000; tahun 2: 4.500.000.)"}, {"q": "Sepeda seharga <b>Rp2.000.000</b> menyusut <b>10% per tahun</b>. Berapakah nilainya setelah <b>3 tahun</b>? <i>(tulis angka saja)</i>", "a": "1458000", "accept": ["1458000"], "bahas": "2.000.000 × (0,9)³ = 2.000.000 × 0,729 = <b>1.458.000</b>."}, {"q": "Nilai sebuah barang setelah <b>2 tahun</b> (menyusut <b>10% per tahun</b>) adalah <b>Rp8.100.000</b>. Berapakah nilai awal barang tersebut? <i>(tulis angka saja)</i>", "a": "10000000", "accept": ["10000000"], "bahas": "a × (0,9)² = 8.100.000 → a × 0,81 = 8.100.000 → a = 8.100.000 ÷ 0,81 = <b>10.000.000</b>."}]}, {"judul": "Gerak Memantul (Deret Tak Hingga)", "latihan": [{"q": "Sebuah bola dijatuhkan dari ketinggian <b>8 m</b> dan memantul setinggi <b>½ kali</b> tinggi jatuhnya. Berapakah <b>tinggi pantulan pertama</b>? <i>(tulis angkanya saja)</i>", "a": "4", "accept": ["4"], "bahas": "Tinggi pantulan pertama = 8 × ½ = <b>4 m</b>. (Barisan tinggi pantulan: 4, 2, 1, ½, … — barisan geometri rasio ½.)"}, {"q": "Bola dijatuhkan dari ketinggian <b>8 m</b>, memantul setinggi ½ kali tinggi sebelumnya. Berapakah tinggi <b>pantulan ketiga</b>? <i>(tulis angkanya saja)</i>", "a": "1", "accept": ["1"], "bahas": "Tinggi pantulan ke-n = 8 × (½)<sup>n</sup>.<br>Pantulan ke-3 = 8 × (½)³ = 8 × ⅛ = <b>1 m</b>."}, {"q": "Bola dijatuhkan dari ketinggian <b>9 m</b> dan memantul setinggi <b>⅓ kali</b> tinggi sebelumnya. Berapakah <b>total lintasan</b> bola sampai berhenti (turun + naik + turun + …)? <i>(tulis angkanya saja)</i>", "a": "18", "accept": ["18"], "bahas": "Total = a(1 + r)/(1 − r) = 9 × (1 + ⅓)/(1 − ⅓) = 9 × (4/3)/(2/3) = 9 × 2 = <b>18 m</b>.<br>Cek: turun 9 + 2 × (3 + 1 + ⅓ + …) = 9 + 2 × (3 ÷ (1 − ⅓)) = 9 + 2 × 4,5 = 18."}, {"q": "Bola dijatuhkan dari ketinggian <b>4 m</b> dan memantul setinggi <b>½ kali</b> tinggi sebelumnya. Berapakah <b>total lintasan</b> bola sampai berhenti? <i>(tulis angkanya saja)</i>", "a": "12", "accept": ["12"], "bahas": "Total = a(1 + r)/(1 − r) = 4 × (1 + ½)/(1 − ½) = 4 × 1,5/0,5 = <b>12 m</b>.<br>Cek: 4 + 2(2 + 1 + ½ + ¼ + …) = 4 + 2 × 4 = 12."}, {"q": "Tinggi pantulan sebuah bola membentuk barisan: <b>3 m, 1,5 m, 0,75 m, …</b> Berapakah <b>jumlah seluruh tinggi pantulan</b> (hanya lintasan naik) sampai bola berhenti? <i>(tulis angkanya saja)</i>", "a": "6", "accept": ["6"], "bahas": "Deret geometri tak hingga: a = 3, r = ½ (|r| &lt; 1).<br>S<sub>∞</sub> = a/(1 − r) = 3 ÷ (1 − ½) = 3 × 2 = <b>6 m</b>."}]}], "quiz": [{"q": "Modal <b>Rp2.000.000</b> disimpan dengan bunga tunggal <b>5% per tahun</b>. Jumlah bunga setelah <b>3 tahun</b> adalah …", "opts": ["Rp250.000", "Rp300.000", "Rp350.000", "Rp400.000"], "c": 1, "bahas": "J = M × p% × n = 2.000.000 × 5% × 3 = 2.000.000 × 0,05 × 3 = <b>Rp300.000</b>."}, {"q": "Tarif ojek: <b>Rp8.000</b> untuk km pertama, tiap km berikutnya bertambah <b>Rp2.500</b>. Tarif untuk jarak <b>6 km</b> adalah …", "opts": ["Rp20.500", "Rp18.000", "Rp23.000", "Rp15.500"], "c": 0, "bahas": "U<sub>6</sub> = a + 5b = 8.000 + 5 × 2.500 = <b>Rp20.500</b> (barisan aritmatika)."}, {"q": "Tarif parkir: <b>2 jam pertama Rp5.000</b>, jam berikutnya <b>Rp3.000/jam</b>. Biaya parkir <b>8 jam</b> adalah …", "opts": ["Rp20.000", "Rp23.000", "Rp26.000", "Rp17.000"], "c": 1, "bahas": "Sisa jam berbayar = 8 − 2 = 6. Biaya = 5.000 + 6 × 3.000 = <b>Rp23.000</b>."}, {"q": "Baris pertama tribun berisi <b>16 kursi</b>, setiap baris berikutnya bertambah <b>5 kursi</b>. Banyak kursi pada <b>baris ke-10</b> adalah …", "opts": ["61", "56", "66", "71"], "c": 0, "bahas": "U<sub>10</sub> = 16 + 9 × 5 = 16 + 45 = <b>61 kursi</b>."}, {"q": "<b>4 bakteri</b> membelah diri menjadi dua setiap <b>30 menit</b>. Banyak bakteri setelah <b>2,5 jam</b> adalah …", "opts": ["128", "64", "256", "512"], "c": 0, "bahas": "2,5 jam = 5 periode. Banyak bakteri = 4 × 2<sup>5</sup> = 4 × 32 = <b>128</b> (barisan geometri r = 2)."}, {"q": "<b>Rp1.000.000</b> dengan bunga majemuk <b>10% per tahun</b>. Saldo setelah <b>2 tahun</b> adalah …", "opts": ["Rp1.200.000", "Rp1.210.000", "Rp1.100.000", "Rp1.331.000"], "c": 1, "bahas": "M(1,1)² = 1.000.000 × 1,21 = <b>Rp1.210.000</b>. (Tahun 1: 1.100.000 → tahun 2: 1.210.000.)"}, {"q": "Motor seharga <b>Rp4.000.000</b> menyusut <b>10% per tahun</b>. Nilainya setelah <b>2 tahun</b> adalah …", "opts": ["Rp3.200.000", "Rp3.600.000", "Rp3.240.000", "Rp3.400.000"], "c": 2, "bahas": "4.000.000 × (0,9)² = 4.000.000 × 0,81 = <b>Rp3.240.000</b>."}, {"q": "Bola dijatuhkan dari ketinggian <b>4 m</b>, memantul setinggi ½ kali sebelumnya. <b>Total lintasan</b> sampai berhenti adalah …", "opts": ["8 m", "10 m", "12 m", "16 m"], "c": 2, "bahas": "Total = a(1 + r)/(1 − r) = 4 × (1,5)/(0,5) = <b>12 m</b>. (Turun 4 + 2 × jumlah tinggi pantulan 4 m.)"}, {"q": "Penduduk kota <b>20.000 jiwa</b>, bertambah <b>10% per tahun</b>. Jumlah penduduk setelah <b>2 tahun</b> adalah …", "opts": ["22.000", "24.200", "24.000", "26.200"], "c": 1, "bahas": "20.000 × (1,1)² = 20.000 × 1,21 = <b>24.200 jiwa</b>."}, {"q": "Denda keterlambatan: hari ke-1 <b>Rp1.000</b>, tiap hari berikutnya <b>bertambah Rp500</b>. Denda pada <b>hari ke-8</b> adalah …", "opts": ["Rp4.000", "Rp4.500", "Rp5.000", "Rp5.500"], "c": 1, "bahas": "U<sub>8</sub> = 1.000 + 7 × 500 = <b>Rp4.500</b> (barisan aritmatika, b = 500)."}, {"q": "Baris pertama stadion <b>20 kursi</b>, tiap baris berikutnya <b>+4</b>. Banyak kursi pada <b>baris ke-15</b> adalah …", "opts": ["64", "72", "76", "80"], "c": 2, "bahas": "U<sub>15</sub> = 20 + 14 × 4 = <b>76 kursi</b>."}, {"q": "Investasi <b>Rp5.000.000</b> dengan imbal hasil majemuk <b>10% per tahun</b>. Nilainya setelah <b>3 tahun</b> adalah …", "opts": ["Rp6.500.000", "Rp6.550.000", "Rp6.655.000", "Rp7.000.000"], "c": 2, "bahas": "5.000.000 × (1,1)³ = 5.000.000 × 1,331 = <b>Rp6.655.000</b>."}, {"q": "Tarif ojek <b>3 km = Rp16.000</b> dan <b>5 km = Rp20.000</b>. Tarif untuk kilometer <b>pertama</b> adalah …", "opts": ["Rp10.000", "Rp12.000", "Rp14.000", "Rp16.000"], "c": 1, "bahas": "b = (20.000 − 16.000)/(5 − 3) = 2.000; a = 16.000 − 2 × 2.000 = <b>Rp12.000</b>."}, {"q": "Laptop seharga <b>Rp8.000.000</b> menyusut <b>25% per tahun</b>. Nilainya setelah <b>2 tahun</b> adalah …", "opts": ["Rp5.000.000", "Rp4.000.000", "Rp5.500.000", "Rp4.500.000"], "c": 3, "bahas": "8.000.000 × (0,75)² = 8.000.000 × 0,5625 = <b>Rp4.500.000</b>."}, {"q": "Bola dijatuhkan dari <b>9 m</b>, memantul setinggi <b>⅓ kali</b> sebelumnya. Total lintasan sampai berhenti adalah …", "opts": ["18 m", "15 m", "12 m", "21 m"], "c": 0, "bahas": "Total = 9 × (1 + ⅓)/(1 − ⅓) = 9 × 2 = <b>18 m</b>."}, {"q": "Modal <b>Rp1.000.000</b>, bunga tunggal <b>8% per tahun</b>. Bunga selama <b>6 bulan</b> (0,5 tahun) adalah …", "opts": ["Rp40.000", "Rp80.000", "Rp60.000", "Rp48.000"], "c": 0, "bahas": "J = 1.000.000 × 8% × 0,5 = <b>Rp40.000</b> (bunga tunggal proporsional terhadap waktu)."}, {"q": "Sepeda <b>Rp2.000.000</b> menyusut <b>10% per tahun</b>. Nilainya setelah <b>3 tahun</b> adalah …", "opts": ["Rp1.458.000", "Rp1.400.000", "Rp1.600.000", "Rp1.500.000"], "c": 0, "bahas": "2.000.000 × (0,9)³ = 2.000.000 × 0,729 = <b>Rp1.458.000</b>."}, {"q": "<b>50 amoeba</b> bertambah menjadi 2 kali lipat setiap jam. Jumlahnya setelah <b>4 jam</b> adalah …", "opts": ["400", "600", "1.600", "800"], "c": 3, "bahas": "50 × 2<sup>4</sup> = 50 × 16 = <b>800</b>."}, {"q": "Tribun mempunyai <b>15 baris</b>, baris pertama <b>20 kursi</b>, tiap baris berikutnya <b>+4</b>. <b>Total kursi</b> seluruh tribun adalah …", "opts": ["600", "720", "760", "680"], "c": 1, "bahas": "U<sub>15</sub> = 20 + 14 × 4 = 76; S<sub>15</sub> = 15/2 × (20 + 76) = 7,5 × 96 = <b>720</b> (deret aritmatika)."}, {"q": "Tinggi pantulan bola: <b>3 m, 1,5 m, 0,75 m, …</b> Jumlah seluruh tinggi pantulan (lintasan naik saja) sampai berhenti adalah …", "opts": ["4,5 m", "7,5 m", "3 m", "6 m"], "c": 3, "bahas": "S<sub>∞</sub> = a/(1 − r) = 3/(1 − ½) = 3 × 2 = <b>6 m</b> (deret geometri tak hingga, |r| &lt; 1)."}]};
+
+const META = [
+  { judul: 'Bunga Tunggal', warna: '#7c3aed' },
+  { judul: 'Tarif Ojek', warna: '#2563eb' },
+  { judul: 'Tarif Parkir & Keterlambatan', warna: '#0d9488' },
+  { judul: 'Susunan Kursi Stadion', warna: '#d97706' },
+  { judul: 'Pertumbuhan Penduduk & Bakteri', warna: '#db2777' },
+  { judul: 'Bunga Majemuk & Investasi', warna: '#16a34a' },
+  { judul: 'Peluruhan & Penyusutan Nilai', warna: '#dc2626' },
+  { judul: 'Gerak Memantul (Deret Tak Hingga)', warna: '#4f46e5' }
+];
+
+const state = {
+  slide: 0,
+  jumlah: 2,
+  students: [],
+  quiz: {
+    aktif: false, selesai: false,
+    pilih: {},    // qi -> {studentIdx: optIdx|null}  (masih bisa diubah)
+    answers: {},  // qi -> snapshot setelah Simpan Jawaban
+    saved: {},    // qi -> bool
+    revealed: {}, // qi -> bool
+    timer: { limit: 0, left: 0, id: null, unlimited: true, habis: false }
+  }
+};
+
+/* ====== helpers ====== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._id);
+  t._id = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function norm(s) { return (s || '').toString().replace(/[^0-9]/g, ''); }
+function cekJawaban(nilai, soal) {
+  const v = norm(nilai);
+  if (!v) return false;
+  return soal.accept.some(a => norm(a) === v);
+}
+function defaultNames() {
+  return [1, 2, 3, 4].slice(0, state.jumlah).map(i => 'Siswa ' + i);
+}
+
+/* ====== build slide latihan (sisip setelah slide teori masing-masing) ====== */
+function buildLatihanSlides() {
+  DATA.topics.forEach((top, ti) => {
+    const meta = META[ti];
+    const sec = el('section', 'slide');
+    sec.dataset.kind = 'latihan';
+    sec.dataset.menu = 'Latihan ' + (ti + 1);
+    sec.dataset.group = 'Materi';
+    const card = el('div', 'card');
+    card.style.setProperty('--ac', meta.warna);
+    card.appendChild(el('span', 'kicker', 'Latihan ' + (ti + 1) + ' • ' + meta.judul));
+    card.appendChild(el('h2', null, '✏️ Latihan ' + (ti + 1) + ': ' + meta.judul));
+    card.appendChild(el('p', 'hint', 'Tulis jawabanmu pada kotak isian, lalu tekan <b>Cek Jawaban</b>. Butuh bantuan? Tekan <b>Lihat Pembahasan</b>. (5 soal)'));
+
+    top.latihan.forEach((soal, si) => {
+      const c = el('div', 'soal-card');
+      c.appendChild(el('div', 'soal-head', '<span class="badge" style="--ac:' + meta.warna + '">Soal ' + (si + 1) + '</span>'));
+      c.appendChild(el('div', 'soal-q', soal.q));
+      const row = el('div', 'jawab-row');
+      const inp = el('input', 'jawab-input');
+      inp.type = 'text'; inp.placeholder = 'Tulis jawabanmu…'; inp.autocomplete = 'off';
+      const bCek = el('button', 'btn', 'Cek Jawaban'); bCek.style.setProperty('--ac', meta.warna);
+      const bBahas = el('button', 'btn ghost', 'Lihat Pembahasan');
+      row.appendChild(inp); row.appendChild(bCek); row.appendChild(bBahas);
+      c.appendChild(row);
+      const fb = el('div', 'feedback'); c.appendChild(fb);
+      const bah = el('div', 'pembahasan hidden', '<b>📘 Pembahasan:</b> ' + soal.bahas);
+      c.appendChild(bah);
+      const cek = () => {
+        if (cekJawaban(inp.value, soal)) {
+          fb.className = 'feedback benar';
+          fb.innerHTML = '✅ <b>Benar! Jawabanmu tepat.</b> Kerjakan soal berikutnya 💪';
+        } else {
+          fb.className = 'feedback salah';
+          fb.innerHTML = '❌ <b>Belum tepat.</b> Periksa kembali hitunganmu, atau buka pembahasan untuk belajar.';
+        }
+      };
+      bCek.addEventListener('click', cek);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') cek(); });
+      bBahas.addEventListener('click', () => {
+        bah.classList.toggle('hidden');
+        bBahas.textContent = bah.classList.contains('hidden') ? 'Lihat Pembahasan' : 'Tutup Pembahasan';
+      });
+      card.appendChild(c);
+    });
+
+    const teori = $('.slide[data-topic-theory="' + ti + '"]');
+    sec.appendChild(card);
+    teori.after(sec);
+  });
+}
+
+/* ====== build slide soal kuis (sisip berurutan setelah pengantar kuis) ====== */
+function buildQuizSlides() {
+  const intro = $('.slide[data-menu="Pengantar Kuis"]');
+  let cursor = intro;
+  DATA.quiz.forEach((soal, qi) => {
+    const sec = el('section', 'slide');
+    sec.dataset.kind = 'quiz';
+    sec.dataset.menu = 'Soal ' + (qi + 1);
+    sec.dataset.group = 'Kuis';
+    sec.dataset.qi = qi;
+    const card = el('div', 'card');
+    card.style.setProperty('--ac', '#2563eb');
+    card.appendChild(el('span', 'kicker', 'Kuis • Soal ' + (qi + 1) + ' dari ' + DATA.quiz.length));
+    card.appendChild(el('div', 'soal-q besar', soal.q));
+    const opts = el('div', 'opsi');
+    soal.opts.forEach((t, oi) => {
+      const o = el('div', 'opsi-item', '<b>' + 'ABCD'[oi] + '.</b> ' + t);
+      o.dataset.oi = oi;
+      opts.appendChild(o);
+    });
+    card.appendChild(opts);
+    card.appendChild(el('h3', 'sub', '🙋 Jawaban Siswa — setiap siswa menekan salah satu tombol A–D'));
+    const wrap = el('div', 'siswa-wrap'); wrap.dataset.wrap = qi;
+    card.appendChild(wrap);
+    const bah = el('div', 'pembahasan hidden', '<b>📘 Pembahasan:</b> ' + soal.bahas);
+    bah.dataset.bahas = qi;
+    card.appendChild(bah);
+    sec.appendChild(card);
+    cursor.after(sec);
+    cursor = sec;
+  });
+}
+
+/* ====== navigasi slide ====== */
+let slides = [];
+function showSlide(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  state.slide = i;
+  slides.forEach((s, k) => s.classList.toggle('active', k === i));
+  const s = slides[i];
+  s.scrollTop = 0;
+  $('#progressBar').style.width = (100 * (i + 1) / slides.length) + '%';
+  $('#slideinfo').innerHTML = '<b>' + (i + 1) + '</b>/<span>' + slides.length + '</span> <span class="lbl">• ' + (s.dataset.menu || '') + '</span>';
+  $('#btn-prev').disabled = i === 0;
+  $('#btn-next').disabled = i === slides.length - 1;
+  const qb = $('#quizbar');
+  if (s.dataset.kind === 'quiz') {
+    const qi = +s.dataset.qi;
+    $('#qb-progress').textContent = 'Soal ' + (qi + 1) + '/' + DATA.quiz.length;
+    paintQuiz(qi);
+    qb.classList.toggle('hidden', !(state.quiz.aktif && !state.quiz.selesai));
+  } else {
+    qb.classList.add('hidden');
+  }
+}
+function goTo(i) { showSlide(i); }
+function step(d) { showSlide(state.slide + d); }
+
+/* ====== menu overlay ====== */
+function buildMenu() {
+  const list = $('#menu-list');
+  list.innerHTML = '';
+  const groups = { 'Pembuka': [], 'Materi': [], 'Kuis': [], 'Penutup': [], '_': [] };
+  slides.forEach((s, i) => {
+    const g = groups[s.dataset.group || '_'];
+    g.push({ i, label: s.dataset.menu || 'Slide ' + (i + 1) });
+  });
+  Object.keys(groups).forEach(g => {
+    if (!groups[g].length) return;
+    const t = el('div', 'menu-group', g === '_' ? 'Lainnya' : g);
+    list.appendChild(t);
+    groups[g].forEach(it => {
+      const b = el('button', 'menu-item', (it.i + 1) + '. ' + it.label);
+      b.addEventListener('click', () => { closeMenu(); goTo(it.i); });
+      list.appendChild(b);
+    });
+  });
+}
+function openMenu() { $('#menu').classList.add('open'); }
+function closeMenu() { $('#menu').classList.remove('open'); }
+
+/* ====== cover: jumlah siswa & nama ====== */
+function initCover() {
+  $('#pil-siswa').addEventListener('click', e => {
+    const b = e.target.closest('button[data-n]');
+    if (!b) return;
+    state.jumlah = +b.dataset.n;
+    $$('#pil-siswa button').forEach(x => x.classList.toggle('on', x === b));
+    for (let i = 0; i < 4; i++) {
+      $('#name-' + i).classList.toggle('hidden', i >= state.jumlah);
+    }
+  });
+  $('#btn-mulai').addEventListener('click', () => {
+    readStudents();
+    toast('Selamat datang, ' + state.students.join(', ') + '! 👋');
+    goTo(1);
+  });
+}
+function readStudents() {
+  state.students = [];
+  for (let i = 0; i < state.jumlah; i++) {
+    const v = ($('#name-' + i).value || '').trim();
+    state.students.push(v || 'Siswa ' + (i + 1));
+  }
+}
+
+/* ====== latihan & kuis: render siswa ====== */
+function activeStudents() {
+  return state.quiz.aktif ? state.students : defaultNames();
+}
+function paintQuiz(qi) {
+  const soal = DATA.quiz[qi];
+  const sec = $('.slide[data-qi="' + qi + '"]');
+  if (!sec) return;
+  const q = state.quiz;
+  const revealed = !!q.revealed[qi];
+  const locked = !!q.saved[qi] || revealed || q.timer.habis;
+
+  // tandai kunci jawaban pada daftar opsi
+  sec.querySelectorAll('.opsi-item').forEach(o => {
+    o.classList.toggle('kunci', revealed && +o.dataset.oi === soal.c);
+  });
+
+  // baris jawaban siswa
+  const wrap = sec.querySelector('[data-wrap="' + qi + '"]');
+  wrap.innerHTML = '';
+  const names = activeStudents();
+  names.forEach((nm, i) => {
+    const row = el('div', 'siswa-row');
+    row.appendChild(el('span', 'siswa-nama', '👤 ' + nm));
+    const sel = q.pilih[qi] ? q.pilih[qi][i] : null;
+    for (let oi = 0; oi < 4; oi++) {
+      const b = el('button', 'abtn', 'ABCD'[oi]);
+      if (revealed) {
+        const ans = q.answers[qi];
+        const chosen = ans ? ans[i] : null;
+        if (chosen == null) {
+          b.classList.add(oi === soal.c ? 'hasil-benar' : 'hasil-kosong');
+        } else if (oi === chosen) {
+          b.classList.add(chosen === soal.c ? 'hasil-benar' : 'hasil-salah');
+        } else if (oi === soal.c) {
+          b.classList.add('hasil-benar');
+        } else {
+          b.classList.add('locked');
+        }
+        b.disabled = true;
+      } else {
+        if (sel === oi) b.classList.add('pilih');
+        if (locked) b.classList.add('locked');
+        b.addEventListener('click', () => {
+          if (locked) return;
+          q.pilih[qi] = q.pilih[qi] || {};
+          q.pilih[qi][i] = oi;
+          paintQuiz(qi);
+        });
+      }
+      row.appendChild(b);
+    }
+    wrap.appendChild(row);
+  });
+
+  // pembahasan
+  const bah = sec.querySelector('[data-bahas="' + qi + '"]');
+  bah.classList.toggle('hidden', !revealed);
+
+  // status pada quizbar
+  if (state.slide === slides.indexOf(sec)) {
+    $('#qb-save').disabled = locked;
+    $('#qb-reveal').disabled = revealed;
+    $('#qb-plus').disabled = q.timer.unlimited || q.timer.habis || !q.timer.id;
+    if (revealed) {
+      $('#qb-status').textContent = q.timer.habis
+        ? 'Waktu habis — jawaban dikonfirmasi & pembahasan dibuka.'
+        : '✅ Semua siswa sudah menjawab — jawaban dikonfirmasi & pembahasan dibuka.';
+    } else if (q.saved[qi]) {
+      const belum = names.length - Object.values(q.answers[qi] || {}).filter(v => v != null).length;
+      $('#qb-status').textContent = '💾 Jawaban tersimpan. Menunggu ' + belum + ' siswa lain…';
+    } else {
+      $('#qb-status').textContent = 'Pilih jawaban lalu tekan Simpan Jawaban.';
+    }
+  }
+}
+
+/* ====== timer kuis ====== */
+function fmt(t) {
+  const m = Math.floor(t / 60), s = t % 60;
+  return (m < 100 ? (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function startTimer(limit) {
+  const T = state.quiz.timer;
+  clearInterval(T.id);
+  T.limit = limit; T.left = limit;
+  T.unlimited = limit <= 0;
+  T.habis = false;
+  $('#qb-banner').classList.add('hidden');
+  if (T.unlimited) {
+    $('#qb-timer').textContent = '∞';
+    return;
+  }
+  $('#qb-timer').textContent = fmt(T.left);
+  T.id = setInterval(() => {
+    T.left--;
+    if (T.left <= 0) { timeUp(); return; }
+    $('#qb-timer').textContent = fmt(T.left);
+    if (T.left <= 30) $('#qb-timer').style.color = '#f87171';
+  }, 1000);
+}
+function timeUp() {
+  const T = state.quiz.timer;
+  clearInterval(T.id); T.id = null;
+  T.habis = true; T.left = 0;
+  $('#qb-timer').textContent = '00:00';
+  const q = state.quiz;
+  DATA.quiz.forEach((_, qi) => {
+    q.answers[qi] = Object.assign({}, q.pilih[qi] || {});
+    q.saved[qi] = true;
+    q.revealed[qi] = true;
+  });
+  $('#qb-banner').textContent = '⏰ Waktu habis! Jawaban dikonfirmasi dan pembahasan seluruh soal dibuka.';
+  $('#qb-banner').classList.remove('hidden');
+  const cur = slides[state.slide];
+  if (cur.dataset.kind === 'quiz') paintQuiz(+cur.dataset.qi);
+  toast('⏰ Waktu habis!');
+}
+
+/* ====== tombol quizbar ====== */
+function simpanJawaban() {
+  const cur = slides[state.slide];
+  if (!cur || cur.dataset.kind !== 'quiz') return;
+  const qi = +cur.dataset.qi;
+  const q = state.quiz;
+  if (q.revealed[qi] || q.saved[qi]) return;
+  const n = activeStudents().length;
+  const pilih = q.pilih[qi] || {};
+  const kosong = [];
+  for (let i = 0; i < n; i++) if (pilih[i] == null) kosong.push(activeStudents()[i]);
+  if (kosong.length && !window.confirm('Masih ada siswa yang belum memilih: ' + kosong.join(', ') + '.\nSimpan jawaban sekarang?')) return;
+  q.answers[qi] = Object.assign({}, pilih);
+  q.saved[qi] = true;
+  const semua = Array.from({ length: n }, (_, i) => q.answers[qi][i] != null).every(Boolean);
+  if (semua) q.revealed[qi] = true;
+  paintQuiz(qi);
+  if (semua) toast('✅ Semua siswa sudah menjawab — pembahasan dibuka!');
+}
+function bukaPembahasanManual() {
+  const cur = slides[state.slide];
+  if (!cur || cur.dataset.kind !== 'quiz') return;
+  const qi = +cur.dataset.qi;
+  const q = state.quiz;
+  if (!q.revealed[qi]) {
+    q.answers[qi] = Object.assign({}, q.pilih[qi] || {});
+    q.saved[qi] = true;
+    q.revealed[qi] = true;
+    paintQuiz(qi);
+    toast('📘 Pembahasan dibuka untuk soal ini.');
+  }
+}
+function tambah15() {
+  const T = state.quiz.timer;
+  if (T.unlimited) { toast('Kuis ini tanpa batas waktu — tombol +15 detik tidak aktif.'); return; }
+  if (T.habis) { toast('Waktu sudah habis, kuis diakhiri.'); return; }
+  T.left += 15;
+  $('#qb-timer').textContent = fmt(T.left);
+  toast('⏱️ +15 detik ditambahkan! Sisa ' + fmt(T.left));
+}
+function akhiriKuis() {
+  const q = state.quiz;
+  if (!q.aktif) { toast('Kuis belum dimulai. Tekan “Mulai Kuis” di slide pengantar.'); return; }
+  if (q.selesai) { goTo(slides.findIndex(s => s.dataset.menu === 'Hasil Kuis')); return; }
+  const belum = DATA.quiz.filter((_, qi) => !q.saved[qi]).length;
+  let msg = 'Akhiri kuis dan tampilkan hasil pengerjaan siswa?';
+  if (belum) msg = belum + ' soal belum disimpan. ' + msg + ' Soal yang belum disimpan dihitung kosong.';
+  if (!window.confirm(msg)) return;
+  const T = q.timer;
+  clearInterval(T.id); T.id = null;
+  DATA.quiz.forEach((_, qi) => {
+    if (!q.saved[qi]) q.answers[qi] = Object.assign({}, q.pilih[qi] || {});
+    q.saved[qi] = true;
+  });
+  q.selesai = true; q.aktif = false;
+  isiHasil();
+  goTo(slides.findIndex(s => s.dataset.menu === 'Hasil Kuis'));
+  $('#quizbar').classList.add('hidden');
+  toast('🎉 Kuis selesai! Hasil ditampilkan.');
+}
+
+/* ====== hasil kuis ====== */
+function isiHasil() {
+  const q = state.quiz;
+  const box = $('#hasil-isi');
+  const n = state.students.length || 1;
+  const rows = [];
+  let totalNilai = 0, terbaik = null;
+  state.students.forEach((nm, i) => {
+    let benar = 0, kosong = 0;
+    const salahSoal = [];
+    DATA.quiz.forEach((soal, qi) => {
+      const ans = q.answers[qi];
+      const p = ans ? ans[i] : null;
+      if (p == null) { kosong++; salahSoal.push(qi + 1); }
+      else if (p === soal.c) benar++;
+      else salahSoal.push(qi + 1);
+    });
+    const nilai = Math.round(benar / DATA.quiz.length * 100);
+    totalNilai += nilai;
+    if (!terbaik || nilai > terbaik.nilai) terbaik = { nm, nilai };
+    rows.push({ nm, benar, salah: DATA.quiz.length - benar - kosong, kosong, nilai, salahSoal });
+  });
+  const rata = Math.round(totalNilai / n);
+  const emas = rows.filter(r => r.nilai === Math.max(...rows.map(x => x.nilai))).map(r => r.nm);
+  let html = '<div class="sumchips">' +
+    '<div class="box"><div class="angka">' + rata + '</div>Rata-rata Kelas</div>' +
+    '<div class="box"><div class="angka">' + Math.max(...rows.map(r => r.nilai)) + '</div>Nilai Tertinggi</div>' +
+    '<div class="box"><div class="angka">🏆</div><div style="font-weight:700;font-size:.9rem">' + emas.join(', ') + '</div>Terbaik Hari Ini</div>' +
+    '</div>';
+  html += '<div class="tablewrap"><table><tr><th>Nama Siswa</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Nilai</th><th>Perlu Dibahas (nomor soal)</th></tr>';
+  rows.forEach(r => {
+    html += '<tr><td>👤 ' + r.nm + '</td><td>' + r.benar + '</td><td>' + r.salah + '</td><td>' + r.kosong +
+      '</td><td class="nilai-besar">' + r.nilai + '</td><td>' + (r.salahSoal.length ? r.salahSoal.join(', ') : '—') + '</td></tr>';
+  });
+  html += '</table></div>';
+  html += '<p class="hint">Skor maksimum ' + DATA.quiz.length + '. Nilai = jawaban benar ÷ ' + DATA.quiz.length + ' × 100. Soal kosong = tidak disimpan / waktu habis sebelum menjawab.</p>';
+  box.innerHTML = html;
+}
+
+/* ====== pengantar kuis ====== */
+function initQuizIntro() {
+  $('#btn-start-quiz').addEventListener('click', () => {
+    readStudents();
+    $('#preview-siswa').innerHTML = state.students.map(s => '<span class="chip">👤 ' + s + '</span>').join('');
+    const m = Math.max(0, parseInt($('#quiz-menit').value || '0', 10));
+    const d = Math.max(0, parseInt($('#quiz-detik').value || '0', 10));
+    const q = state.quiz;
+    q.aktif = true; q.selesai = false;
+    q.pilih = {}; q.answers = {}; q.saved = {}; q.revealed = {};
+    q.timer.habis = false;
+    $('#qb-timer').style.color = '#fca5a5';
+    startTimer(m * 60 + d);
+    const first = slides.findIndex(s => s.dataset.qi === '0');
+    goTo(first);
+    toast('🚀 Kuis dimulai! Semangat, ' + state.students.join(', ') + '!');
+  });
+}
+
+/* ====== keyboard & swipe ====== */
+function initKeys() {
+  document.addEventListener('keydown', e => {
+    if ($('#menu').classList.contains('open')) {
+      if (e.key === 'Escape') closeMenu();
+      return;
+    }
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') step(1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') step(-1);
+  });
+  let x0 = null, y0 = null;
+  $('#deck').addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    const t = e.target.closest('button,input,a');
+    x0 = t ? null : e.touches[0].clientX;
+    y0 = t ? null : e.touches[0].clientY;
+  }, { passive: true });
+  $('#deck').addEventListener('touchend', e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 80 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    x0 = y0 = null;
+  }, { passive: true });
+}
+
+/* ====== init ====== */
+function init() {
+  buildLatihanSlides();
+  buildQuizSlides();
+  slides = $$('.slide');
+  buildMenu();
+  initCover();
+  initQuizIntro();
+  $('#btn-prev').addEventListener('click', () => step(-1));
+  $('#btn-next').addEventListener('click', () => step(1));
+  $('#btn-menu').addEventListener('click', openMenu);
+  $('#menu-close').addEventListener('click', closeMenu);
+  $('#menu').addEventListener('click', e => { if (e.target.id === 'menu') closeMenu(); });
+  $('#qb-plus').addEventListener('click', tambah15);
+  $('#qb-save').addEventListener('click', simpanJawaban);
+  $('#qb-reveal').addEventListener('click', bukaPembahasanManual);
+  $('#qb-end').addEventListener('click', akhiriKuis);
+  initKeys();
+  showSlide(0);
+}
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
