@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barisan Aritmatika Bertingkat — Slide Interaktif SMA</title>
+<style>
+:root{
+  --bg:#070b1c; --bg2:#0b1230;
+  --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.14); --line2:rgba(255,255,255,.25);
+  --text:#e9edf9; --muted:#9aa8c9; --muted2:#7d8ab0;
+  --cyan:#22d3ee; --violet:#a78bfa; --pink:#f472b6; --amber:#fbbf24;
+  --green:#34d399; --red:#f87171;
+  --grad:linear-gradient(135deg,#22d3ee 0%,#8b5cf6 100%);
+  --grad2:linear-gradient(135deg,#34d399 0%,#22d3ee 100%);
+  --shadow:0 10px 40px rgba(0,0,0,.45);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:var(--bg); color:var(--text); overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(900px 500px at 8% -10%, rgba(34,211,238,.16), transparent 60%),
+    radial-gradient(800px 520px at 95% 15%, rgba(139,92,246,.18), transparent 60%),
+    radial-gradient(700px 600px at 50% 115%, rgba(244,114,182,.12), transparent 60%),
+    linear-gradient(180deg,#070b1c 0%,#0b1230 100%);
+}
+/* ===== kerangka slide ===== */
+#deck{position:fixed;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  opacity:0;visibility:hidden;transform:translateX(24px);
+  transition:opacity .45s ease,transform .45s ease,visibility 0s .45s;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.slide::-webkit-scrollbar{width:8px}
+.slide::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:8px}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease;z-index:2}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(64px,9vh,90px) clamp(16px,4vw,44px) 110px}
+/* ===== header & progress ===== */
+#topbar{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;
+  display:flex;align-items:center;gap:10px;padding:0 14px;
+  background:rgba(7,11,28,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+#brand{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#progress{position:fixed;top:52px;left:0;height:3px;background:var(--grad);width:0;z-index:50;transition:width .4s ease}
+#topbar .spacer{flex:1}
+.tbtn{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;
+  padding:7px 12px;font-size:.85rem;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap}
+.tbtn:hover{background:var(--card2);border-color:var(--line2)}
+#counter{font-size:.8rem;color:var(--muted);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+/* ===== footer nav ===== */
+#navbar{position:fixed;bottom:0;left:0;right:0;height:62px;z-index:50;
+  display:flex;align-items:center;gap:12px;padding:0 clamp(10px,3vw,22px);
+  background:rgba(7,11,28,.78);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+#navtitle{flex:1;font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navbtn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:9px 18px;
+  font-size:.92rem;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;border:1px solid var(--line);
+  background:var(--card);color:var(--text)}
+.navbtn:hover:not(:disabled){background:var(--card2);border-color:var(--line2)}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+.navbtn.primary{background:var(--grad);border:none;color:#fff;box-shadow:0 6px 22px rgba(139,92,246,.35)}
+.navbtn.primary:hover:not(:disabled){filter:brightness(1.12)}
+/* ===== elemen umum ===== */
+h1,h2,h3{line-height:1.25;font-weight:800}
+h2.stitle{font-size:clamp(1.5rem,3.6vw,2.2rem);margin-bottom:6px}
+.stitle .acc{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ssub{color:var(--muted);font-size:clamp(.92rem,2vw,1.05rem);margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(14px,2.6vw,24px);backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.card+.card{margin-top:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+  font-size:.76rem;font-weight:700;letter-spacing:.05em;border:1px solid var(--line);background:var(--card)}
+.badge.c1{color:var(--cyan);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.1)}
+.badge.c2{color:var(--violet);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.1)}
+.badge.c3{color:var(--pink);border-color:rgba(244,114,182,.4);background:rgba(244,114,182,.1)}
+.badge.c4{color:var(--amber);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1)}
+.badge.c5{color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 18px;
+  font-size:.92rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;border:1px solid var(--line);
+  background:var(--card2);color:var(--text)}
+.btn:hover:not(:disabled){border-color:var(--line2);filter:brightness(1.15)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--grad);border:none;color:#fff;box-shadow:0 6px 22px rgba(139,92,246,.35)}
+.btn.green{background:var(--grad2);border:none;color:#06281e}
+.btn.red{background:linear-gradient(135deg,#f87171,#ef4444);border:none;color:#fff}
+.btn.sm{padding:7px 13px;font-size:.84rem;border-radius:10px}
+input[type=text],input[type=number],textarea,select{
+  width:100%;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:12px;
+  color:var(--text);padding:11px 14px;font-size:.95rem;font-family:inherit;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+textarea{resize:vertical;min-height:74px}
+input[type=number]{-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none}
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding-left:26px;margin-bottom:10px;line-height:1.6}
+ul.clean li::before{content:"▸";position:absolute;left:4px;color:var(--cyan);font-weight:700}
+ol.steps{counter-reset:st;list-style:none}
+ol.steps li{counter-increment:st;position:relative;padding-left:44px;margin-bottom:12px;line-height:1.6}
+ol.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:9px;
+  background:var(--grad);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.math{font-family:'Cambria Math','STIX Two Math',Georgia,'Times New Roman',serif;font-size:1.06em;letter-spacing:.01em}
+.math i, .math var{font-style:italic}
+.fbox{background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.3);border-radius:14px;
+  padding:14px 18px;margin:12px 0;line-height:1.8}
+.fbox.v{background:rgba(167,139,250,.08);border-color:rgba(167,139,250,.35)}
+.fbox.p{background:rgba(244,114,182,.07);border-color:rgba(244,114,182,.3)}
+.fbox.g{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.3)}
+.fbox .ftag{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:6px}
+.fbox.v .ftag{color:var(--violet)} .fbox.p .ftag{color:var(--pink)} .fbox.g .ftag{color:var(--green)}
+.note{border-left:3px solid var(--amber);background:rgba(251,191,36,.07);border-radius:0 12px 12px 0;
+  padding:12px 16px;margin-top:14px;font-size:.92rem;line-height:1.6;color:#ffe9b8}
+.note b{color:var(--amber)}
+/* tabel beda */
+.dtable{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
+.dtable td,.dtable th{padding:8px 10px;text-align:center;border:1px solid var(--line)}
+.dtable th{background:rgba(255,255,255,.06);font-size:.8rem;color:var(--muted)}
+.dtable .rowlabel{text-align:left;font-weight:700;white-space:nowrap;font-size:.85rem}
+.dtable .t0 td.tval{color:#e9edf9}
+.dtable .t1 .tval{color:var(--cyan)}
+.dtable .t2 .tval{color:var(--violet)}
+.dtable .t3 .tval{color:var(--pink)}
+.dtable .const{background:rgba(52,211,153,.12);font-weight:800}
+.tscroll{overflow-x:auto;border-radius:12px}
+/* kbd */
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:6px;padding:1px 7px;font-size:.8em;font-family:inherit}
+/* ===== cover ===== */
+#cover .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:100%}
+.cover-emoji{font-size:clamp(2.6rem,7vw,4rem);margin-bottom:8px;filter:drop-shadow(0 6px 18px rgba(34,211,238,.4))}
+.cover-title{font-size:clamp(2rem,6.5vw,3.6rem);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.15;margin-bottom:12px}
+.cover-sub{color:var(--muted);font-size:clamp(.95rem,2.4vw,1.12rem);max-width:640px;margin-bottom:26px}
+.stucard{width:100%;max-width:560px;text-align:left}
+.stucard h3{font-size:1.02rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.countrow{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.countrow .lbl{font-size:.9rem;color:var(--muted);flex:1}
+.cbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);
+  color:var(--text);font-size:1.3rem;font-weight:800;cursor:pointer;transition:.2s;font-family:inherit}
+.cbtn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+.cbtn:disabled{opacity:.3;cursor:not-allowed}
+.cnum{font-size:1.5rem;font-weight:800;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.nameinput{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.nameinput .tag{width:88px;font-size:.8rem;color:var(--violet);font-weight:700;flex-shrink:0}
+.hintline{margin-top:18px;font-size:.8rem;color:var(--muted2);text-align:center}
+/* ===== latihan ===== */
+.latq{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:16px 18px;margin-bottom:14px}
+.latq .qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.qnum{flex-shrink:0;width:30px;height:30px;border-radius:10px;background:var(--grad);color:#fff;
+  font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.latq .qtext{line-height:1.65}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.ansrow input{max-width:260px;flex:1;min-width:150px}
+.fbk{font-size:.88rem;font-weight:700;white-space:nowrap}
+.fbk.ok{color:var(--green)} .fbk.no{color:var(--red)}
+.bahasan{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;
+  font-size:.92rem;line-height:1.7;color:#cdd8f2}
+.bahasan.show{display:block;animation:fadeIn .3s ease}
+.bahasan .btag{color:var(--green);font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* ===== kuis ===== */
+.timerbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#timer{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:800;font-variant-numeric:tabular-nums;
+  letter-spacing:.04em;color:var(--cyan)}
+#timer.danger{color:var(--red);animation:pulse 1s infinite}
+#timer.done{color:var(--muted2)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--muted);font-weight:700;font-size:.88rem;cursor:pointer;font-family:inherit;transition:.2s}
+.tab:hover{border-color:var(--line2);color:var(--text)}
+.tab.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 5px 18px rgba(139,92,246,.35)}
+.tab .chk{color:var(--green);font-weight:900}
+.tab.active .chk{color:#fff}
+.qidx{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.qidx button{width:34px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  color:var(--muted);font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;font-variant-numeric:tabular-nums}
+.qidx button.ans{background:rgba(34,211,238,.18);border-color:rgba(34,211,238,.5);color:var(--cyan)}
+.qidx button.hit{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.5);color:var(--green)}
+.qidx button.miss{background:rgba(248,113,113,.18);border-color:rgba(248,113,113,.5);color:var(--red)}
+.qcard{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:16px 18px;margin-bottom:14px;scroll-margin-top:70px}
+.qcard .qtext{line-height:1.65;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;
+  padding:10px 13px;cursor:pointer;transition:.18s;background:rgba(0,0,0,.2);line-height:1.5}
+.opt:hover{border-color:var(--line2)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .letter{flex-shrink:0;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.82rem;color:var(--muted)}
+.opt.sel{border-color:var(--cyan);background:rgba(34,211,238,.1)}
+.opt.sel .letter{background:var(--grad);color:#fff}
+.opt.correct{border-color:var(--green);background:rgba(52,211,153,.12)}
+.opt.correct .letter{background:var(--grad2);color:#06281e}
+.opt.wrong{border-color:var(--red);background:rgba(248,113,113,.12)}
+.opt.wrong .letter{background:var(--red);color:#fff}
+.opt.lock{cursor:default;pointer-events:none}
+.qkey{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;font-size:.92rem;line-height:1.7;color:#cdd8f2}
+.qcard.revealed .qkey{display:block;animation:fadeIn .3s ease}
+.qkey .ktag{color:var(--green);font-weight:800;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+.savestate{font-size:.85rem;font-weight:700}
+.savestate.saved{color:var(--green)} .savestate.unsaved{color:var(--amber)}
+/* ===== hasil ===== */
+.rescard{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px 20px}
+.rescard .rname{font-weight:800;font-size:1.08rem;margin-bottom:4px}
+.rescard .rnil{font-size:2.4rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.resbar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 12px}
+.resbar>div{height:100%;background:var(--grad);border-radius:6px;transition:width .8s ease}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{width:32px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums}
+.chip.ok{background:rgba(52,211,153,.2);color:var(--green);border:1px solid rgba(52,211,153,.4)}
+.chip.no{background:rgba(248,113,113,.2);color:var(--red);border:1px solid rgba(248,113,113,.4)}
+.chip.kos{background:rgba(255,255,255,.08);color:var(--muted2);border:1px solid var(--line)}
+.rstats{display:flex;gap:14px;font-size:.86rem;color:var(--muted);flex-wrap:wrap;margin-top:8px}
+.rstats b{color:var(--text)}
+table.rtab{width:100%;border-collapse:collapse;font-size:.9rem}
+table.rtab th,table.rtab td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.rtab th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+table.rtab td.num{text-align:center;font-variant-numeric:tabular-nums}
+/* ===== refleksi ===== */
+.emoji{font-size:1.9rem;padding:8px;border-radius:14px;cursor:pointer;border:2px solid transparent;
+  background:var(--card);transition:.2s;line-height:1}
+.emoji:hover{transform:scale(1.15)}
+.emoji.sel{border-color:var(--cyan);background:rgba(34,211,238,.15);transform:scale(1.12)}
+/* ===== menu overlay & modal & toast ===== */
+#menu{position:fixed;inset:0;background:rgba(4,7,18,.8);backdrop-filter:blur(8px);z-index:80;display:none}
+#menu.open{display:flex;align-items:center;justify-content:center}
+.menubox{width:min(92vw,420px);max-height:80vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--line);
+  border-radius:20px;padding:20px}
+.menubox h3{margin-bottom:14px;font-size:1.05rem}
+.mitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 14px;border-radius:12px;
+  background:transparent;border:1px solid transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:.9rem;transition:.15s;margin-bottom:4px}
+.mitem:hover{background:var(--card);color:var(--text)}
+.mitem.active{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.4);color:var(--cyan);font-weight:700}
+.mitem .mi{width:26px;height:26px;border-radius:8px;background:var(--card2);display:flex;align-items:center;
+  justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;font-variant-numeric:tabular-nums}
+#modal{position:fixed;inset:0;background:rgba(4,7,18,.82);backdrop-filter:blur(8px);z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
+#modal.open{display:flex}
+.modalbox{width:min(94vw,480px);background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);animation:fadeIn .25s ease}
+.modalbox h3{margin-bottom:10px;font-size:1.15rem}
+.modalbox p{color:var(--muted);line-height:1.65;font-size:.95rem;margin-bottom:18px}
+.mrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);z-index:95;
+  background:var(--bg2);border:1px solid rgba(52,211,153,.5);color:var(--text);border-radius:14px;
+  padding:12px 20px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:.35s;box-shadow:var(--shadow);max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* big number styling inside text */
+.bigseq{font-size:1.15em;font-weight:800;color:var(--cyan);letter-spacing:.03em}
+.seqchip{display:inline-block;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);
+  border-radius:10px;padding:3px 10px;margin:2px;font-family:'Cambria Math',Georgia,serif;font-weight:700}
+.footcredit{margin-top:34px;text-align:center;font-size:.78rem;color:var(--muted2)}
+@media(max-width:640px){
+  #topbar{padding:0 10px} #brand{max-width:38vw}
+  .wrap{padding-bottom:100px}
+  .ansrow input{max-width:none}
+  .opt{padding:9px 11px}
+  #navbar{gap:8px}
+  .navbtn{padding:9px 13px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="topbar">
+  <span id="brand">Barisan Bertingkat · SMA X–XI</span>
+  <span class="spacer"></span>
+  <span id="counter">1 / 17</span>
+  <button class="tbtn" id="btnMenu" title="Daftar slide">☰ Menu</button>
+  <button class="tbtn" id="btnFull" title="Layar penuh">⛶</button>
+</div>
+<div id="deck">
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide active" data-title="Cover" id="cover">
+  <div class="wrap">
+    <div class="cover-emoji">🔢</div>
+    <div class="badge c1" style="margin-bottom:14px">Matematika · SMA Kelas X–XI · Pola Bilangan</div>
+    <h1 class="cover-title">Barisan Aritmatika<br>Bertingkat</h1>
+    <p class="cover-sub">Tingkat 2 &amp; 3 · Rumus suku ke-n · Trick cepat dengan <span class="math">S<sub>n</sub></span> · Soal cerita · Kuis interaktif 20 soal pilihan ganda</p>
+    <div class="card stucard">
+      <h3>👤 Siapa yang belajar hari ini?</h3>
+      <div class="countrow">
+        <span class="lbl">Jumlah siswa (1–4)</span>
+        <button class="cbtn" id="stuMinus" aria-label="Kurangi siswa">−</button>
+        <span class="cnum" id="stuCount">1</span>
+        <button class="cbtn" id="stuPlus" aria-label="Tambah siswa">+</button>
+      </div>
+      <div id="stuInputs"></div>
+      <div style="margin-top:16px;display:flex;justify-content:flex-end">
+        <button class="btn primary" id="btnStart">Mulai Belajar →</button>
+      </div>
+    </div>
+    <p class="hintline">Navigasi: tombol <kbd>←</kbd> <kbd>→</kbd> pada keyboard, geser layar, atau tombol di bawah · <span id="todayDate"></span></p>
+  </div>
+</section>
+
+<!-- ================= SLIDE 2 : APERSEPSI ================= -->
+<section class="slide" data-title="Apersepsi">
+  <div class="wrap">
+    <h2 class="stitle">Apersepsi — <span class="acc">Mari Tebak Polanya!</span> 🔍</h2>
+    <p class="ssub">Sebelum masuk materi, coba ingat kembali barisan aritmatika yang sudah kalian kenal.</p>
+    <div class="card">
+      <h3 style="margin-bottom:10px">🔁 Mengingat kembali: barisan aritmatika biasa</h3>
+      <p style="line-height:1.7">Barisan <span class="bigseq">3, 7, 11, 15, …</span> adalah barisan aritmatika karena <b>beda (selisih) antar suku berurutan selalu tetap</b>, yaitu 4. Maka suku ke-5 adalah 15 + 4 = <b>19</b>, dan rumusnya <span class="math">U<sub>n</sub> = 3 + (n−1)·4</span>. Mudah, karena semua perubahan terjadi <i>secara rata</i>.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">🧩 Sekarang coba yang ini…</h3>
+      <p style="line-height:1.8;margin-bottom:10px">Perhatikan barisan <span class="bigseq">2, 6, 12, 20, 30, …</span></p>
+      <div class="tscroll"><table class="dtable">
+        <tr><th></th><td class="tval">2</td><td class="tval">6</td><td class="tval">12</td><td class="tval">20</td><td class="tval">30</td></tr>
+        <tr class="t1"><th class="rowlabel">Beda (Δ₁)</th><td></td><td class="tval">4</td><td class="tval">6</td><td class="tval">8</td><td class="tval">10</td></tr>
+        <tr class="t2"><th class="rowlabel">Beda dari beda (Δ₂)</th><td></td><td></td><td class="tval const">2</td><td class="tval const">2</td><td class="tval const">2</td></tr>
+      </table></div>
+      <p style="line-height:1.7">Bedanya <b>tidak konstan</b> (4, 6, 8, 10) — jadi ini bukan barisan aritmatika biasa. Tapi lihat: <b>beda dari bedanya selalu 2</b>! Barisan seperti inilah yang disebut <b style="color:var(--cyan)">barisan aritmatika bertingkat</b>.</p>
+      <div class="ansrow" style="margin-top:14px">
+        <input type="text" id="apInput" placeholder="Tebak suku ke-6 dari barisan 2, 6, 12, 20, 30, …" aria-label="Tebakan suku ke-6">
+        <button class="btn sm primary" id="apCheck">Cek Tebakan</button>
+        <span class="fbk" id="apFb"></span>
+      </div>
+      <p class="bahasan" id="apBahasan"><span class="btag">Pembahasan</span>Lanjutkan pola beda: 4, 6, 8, 10, lalu <b>12</b> → suku ke-6 = 30 + 12 = <b>42</b>. Rumusnya <span class="math">U<sub>n</sub> = n² + n</span> (uji: n=1 → 2 ✓, n=2 → 6 ✓). Jawaban 42 juga bisa didapat dengan <span class="math">U<sub>6</sub> = 2 + (4+6+8+10+12) = 2 + 40 = 42</span>.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">🌍 Mengapa perlu dipelajari?</h3>
+      <ul class="clean">
+        <li><b>Kursi stadion/amfiteater</b> — tiap baris di belakangnya lebih lebar, sehingga <i>selisih</i> jumlah kursi antar baris ikut bertambah.</li>
+        <li><b>Benda jatuh bebas</b> — jarak tempuh tiap detik bertambah menurut pola yang bisa ditelusuri dengan tabel beda.</li>
+        <li><b>Tabungan &amp; upah</b> — kenaikan tabungan tiap bulan sering juga naik teratur (naiknya naik), membentuk pola bertingkat.</li>
+        <li>Barisan kuadrat (1, 4, 9, 16, …) dan kubik (1, 8, 27, 64, …) yang sering muncul di UTBK &amp; olimpiade adalah contoh nyata barisan bertingkat.</li>
+      </ul>
+      <p style="line-height:1.7;margin-top:8px">Karena itu, kita butuh alat baru: <b>analisis beda bertingkat</b>, rumus suku ke-n, dan trick cepat dengan jumlahan <span class="math">S<sub>n</sub></span>. Semua akan kita kuasai hari ini! 💪</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 3 : TUJUAN ================= -->
+<section class="slide" data-title="Tujuan Pembelajaran">
+  <div class="wrap">
+    <h2 class="stitle">Tujuan <span class="acc">Pembelajaran</span> 🎯</h2>
+    <p class="ssub">Setelah mengikuti pembelajaran ini, siswa diharapkan mampu:</p>
+    <div class="card">
+      <ol class="steps">
+        <li><b>Mengidentifikasi</b> barisan aritmatika bertingkat 2 dan tingkat 3 beserta beda tingkatnya melalui tabel beda (Δ₁, Δ₂, Δ₃).</li>
+        <li><b>Menentukan rumus suku ke-n</b> barisan aritmatika bertingkat dua <span class="math">(U<sub>n</sub> = An² + Bn + C)</span> dan bertingkat tiga <span class="math">(U<sub>n</sub> = An³ + Bn² + Cn + D)</span>.</li>
+        <li><b>Menerapkan trick cepat</b> menentukan suku ke-n menggunakan <span class="math">S<sub>n−1</sub></span> (jumlahan) dari barisan beda tingkat 1, tanpa harus mencari rumus umum.</li>
+        <li><b>Menyelesaikan soal cerita</b> kontekstual (kursi, tabungan, upah, lari) yang melibatkan barisan bertingkat.</li>
+        <li><b>Menyelesaikan 20 soal pilihan ganda</b> secara serentak dalam waktu terbatas, lalu merefleksikan hasilnya.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">🗺️ Peta perjalanan hari ini</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <span class="badge c1">1 · Cover &amp; perkenalan</span>
+        <span class="badge c2">2 · Apersepsi &amp; tujuan</span>
+        <span class="badge c3">3 · 4 bagian materi</span>
+        <span class="badge c4">4 · 20 soal latihan + pembahasan</span>
+        <span class="badge c5">5 · Kuis 20 PG berwaktu</span>
+        <span class="badge c1">6 · Hasil, kesimpulan &amp; refleksi</span>
+      </div>
+      <p style="margin-top:14px;line-height:1.7;color:var(--muted)">Setiap bagian materi diakhiri <b style="color:var(--text)">5 latihan soal</b> dengan tombol <b style="color:var(--text)">Cek Jawaban</b> dan <b style="color:var(--text)">Pembahasan</b>. Kerjakan dulu, baru intip pembahasannya ya! 😄</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 4 : MATERI 1 ================= -->
+<section class="slide" data-title="Materi 1 · Bentuk Barisan">
+  <div class="wrap">
+    <h2 class="stitle">Materi 1 — <span class="acc">Bentuk Barisan Aritmatika Bertingkat 2 &amp; 3</span></h2>
+    <p class="ssub">Mengenali wajah barisan bertingkat lewat tabel beda.</p>
+    <div class="card">
+      <h3 style="margin-bottom:10px">📖 Definisi</h3>
+      <p style="line-height:1.75"><b>Barisan aritmatika bertingkat</b> adalah barisan yang bedanya tidak konstan, tetapi <b>barisan beda-nya membentuk barisan aritmatika</b>. Jika bedanya (Δ₁) belum juga konstan, kita turun satu tingkat lagi:</p>
+      <div class="fbox"><span class="ftag">Tingkat 2</span>Bedanya <b>Δ₁ = (U₂−U₁, U₃−U₂, …)</b> membentuk barisan aritmatika → beda tingkat dua <b>Δ₂ konstan</b>.<br>Contoh: <span class="bigseq">3, 8, 15, 24, 35</span> dengan Δ₁ = 5, 7, 9, 11 → Δ₂ = 2 (konstan).</div>
+      <div class="fbox v"><span class="ftag">Tingkat 3</span>Bedanya bertingkat 2 → beda tingkat tiga <b>Δ₃ konstan</b>.<br>Contoh: <span class="bigseq">2, 3, 6, 13, 26, 47</span> — lihat tabel di bawah.</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:6px">📊 Tabel beda: membongkar tingkat barisan</h3>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:8px">Cara paling ampuh: selisihkan suku berurutan berulang kali sampai muncul angka yang konstan.</p>
+      <p style="font-weight:700;margin-top:6px">Contoh tingkat 2: <span class="bigseq">3, 8, 15, 24, 35</span></p>
+      <div class="tscroll"><table class="dtable">
+        <tr><th></th><td class="tval">3</td><td class="tval">8</td><td class="tval">15</td><td class="tval">24</td><td class="tval">35</td></tr>
+        <tr class="t1"><th class="rowlabel">Δ₁ (beda tingkat 1)</th><td></td><td class="tval">5</td><td class="tval">7</td><td class="tval">9</td><td class="tval">11</td></tr>
+        <tr class="t2"><th class="rowlabel">Δ₂ (beda tingkat 2)</th><td></td><td></td><td class="tval const">2</td><td class="tval const">2</td><td class="tval const">2</td></tr>
+      </table></div>
+      <p style="line-height:1.7">Δ₂ konstan = 2 → barisan ini <b style="color:var(--violet)">bertingkat dua</b>.</p>
+      <p style="font-weight:700;margin-top:14px">Contoh tingkat 3: <span class="bigseq">2, 3, 6, 13, 26, 47</span></p>
+      <div class="tscroll"><table class="dtable">
+        <tr><th></th><td class="tval">2</td><td class="tval">3</td><td class="tval">6</td><td class="tval">13</td><td class="tval">26</td><td class="tval">47</td></tr>
+        <tr class="t1"><th class="rowlabel">Δ₁</th><td></td><td class="tval">1</td><td class="tval">3</td><td class="tval">7</td><td class="tval">13</td><td class="tval">21</td></tr>
+        <tr class="t2"><th class="rowlabel">Δ₂</th><td></td><td></td><td class="tval">2</td><td class="tval">4</td><td class="tval">6</td><td class="tval">8</td></tr>
+        <tr class="t3"><th class="rowlabel">Δ₃</th><td></td><td></td><td></td><td class="tval const">2</td><td class="tval const">2</td><td class="tval const">2</td></tr>
+      </table></div>
+      <p style="line-height:1.7">Δ₂ = 2, 4, 6, 8 belum konstan, tapi Δ₃ konstan = 2 → barisan ini <b style="color:var(--pink)">bertingkat tiga</b>.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-bottom:10px">⭐ Barisan terkenal yang bertingkat</h3>
+        <ul class="clean">
+          <li><b>Bilangan kuadrat</b> 1, 4, 9, 16, 25 → Δ₁ = 3, 5, 7, 9 (Δ₂ = 2) → <span style="color:var(--violet);font-weight:700">tingkat 2</span></li>
+          <li><b>Bilangan segitiga</b> 1, 3, 6, 10, 15 → Δ₁ = 2, 3, 4, 5 (Δ₂ = 1) → <span style="color:var(--violet);font-weight:700">tingkat 2</span></li>
+          <li><b>Bilangan kubik</b> 1, 8, 27, 64, 125 → Δ₃ = 6 → <span style="color:var(--pink);font-weight:700">tingkat 3</span></li>
+        </ul>
+        <p style="line-height:1.7;margin-top:6px;color:var(--muted)">Fakta menarik: barisan yang rumus suku ke-n-nya polinomial berderajat <i>k</i> selalu bertingkat <i>k</i>.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">🏷️ Notasi yang dipakai</h3>
+        <ul class="clean">
+          <li><span class="math">a = U₁</span> — suku pertama</li>
+          <li><span class="math">d₁ = U₂ − U₁</span> — beda tingkat 1 (barisan beda)</li>
+          <li><span class="math">Δ₂</span> — beda tingkat 2 (konstan untuk tingkat 2)</li>
+          <li><span class="math">Δ₃</span> — beda tingkat 3 (konstan untuk tingkat 3)</li>
+        </ul>
+        <div class="note"><b>Cara cek tingkat:</b> hitung Δ₁; jika konstan → aritmatika biasa (tingkat 1). Belum konstan? Hitung Δ₂. Belum? Hitung Δ₃. Barisan yang Δ-nya tak pernah konstan bukan barisan bertingkat.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 5 : LATIHAN 1 ================= -->
+<section class="slide" data-title="Latihan 1">
+  <div class="wrap">
+    <h2 class="stitle">Latihan 1 — <span class="acc">Bentuk Barisan Bertingkat</span> ✏️</h2>
+    <p class="ssub">5 soal · tulis jawabanmu, tekan <b style="color:var(--text)">Cek Jawaban</b>, lalu buka <b style="color:var(--text)">Pembahasan</b>.</p>
+    <div id="lat1"></div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 6 : MATERI 2 ================= -->
+<section class="slide" data-title="Materi 2 · Rumus Suku ke-n">
+  <div class="wrap">
+    <h2 class="stitle">Materi 2 — <span class="acc">Rumus Suku ke-n: Tingkat 2 &amp; 3</span></h2>
+    <p class="ssub">Barisan bertingkat 2 → rumus kuadrat. Bertingkat 3 → rumus kubik.</p>
+    <div class="card">
+      <h3 style="margin-bottom:8px">📐 Tingkat 2: <span class="math">U<sub>n</sub> = An² + Bn + C</span></h3>
+      <p style="line-height:1.75">Karena bedanya aritmatika, suku ke-n-nya berbentuk polinomial derajat dua. Hitung dulu dari barisannya: <span class="math">a = U₁</span>, <span class="math">d₁ = U₂ − U₁</span>, dan <span class="math">Δ₂</span> (beda tingkat 2, konstan). Lalu pakai koefisien cepat:</p>
+      <div class="fbox"><span class="ftag">Koefisien cepat (tingkat 2)</span>
+        <span class="math"><b>A = Δ₂ / 2</b> &nbsp;&nbsp;·&nbsp;&nbsp; <b>B = d₁ − 3A</b> &nbsp;&nbsp;·&nbsp;&nbsp; <b>C = a − A − B</b></span>
+      </div>
+      <p style="font-weight:700;margin-top:10px">Contoh: <span class="bigseq">3, 7, 13, 21, …</span> (a = 3, d₁ = 4, Δ₂ = 2)</p>
+      <ol class="steps" style="margin-top:10px">
+        <li>A = Δ₂/2 = 2/2 = <b>1</b></li>
+        <li>B = d₁ − 3A = 4 − 3 = <b>1</b></li>
+        <li>C = a − A − B = 3 − 1 − 1 = <b>1</b></li>
+        <li>Jadi <b><span class="math">U<sub>n</sub> = n² + n + 1</span></b>. Cek: U₁ = 1+1+1 = 3 ✓, U₂ = 4+2+1 = 7 ✓, U₃ = 9+3+1 = 13 ✓</li>
+      </ol>
+      <div class="note"><b>Metode alternatif:</b> misalkan U<sub>n</sub> = An² + Bn + C, substitusikan U₁, U₂, U₃ (tiga persamaan, tiga variabel), lalu selesaikan sistemnya. Koefisien cepat di atas adalah jalan pintas dari sistem itu.</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">📐 Tingkat 3: <span class="math">U<sub>n</sub> = An³ + Bn² + Cn + D</span></h3>
+      <p style="line-height:1.75">Sama logikanya, satu derajat lebih tinggi. Siapkan <span class="math">a = U₁</span>, <span class="math">d₁ = U₂ − U₁</span>, <span class="math">Δ₂</span> (beda tingkat 2), dan <span class="math">Δ₃</span> (beda tingkat 3, konstan):</p>
+      <div class="fbox v"><span class="ftag">Koefisien cepat (tingkat 3)</span>
+        <span class="math"><b>A = Δ₃ / 6</b> · <b>B = (Δ₂ − 12A) / 2</b> · <b>C = d₁ − 7A − 3B</b> · <b>D = a − A − B − C</b></span>
+      </div>
+      <p style="font-weight:700;margin-top:10px">Contoh: <span class="bigseq">2, 8, 26, 62, …</span> (a = 2, d₁ = 6, Δ₂ = 12, Δ₃ = 6)</p>
+      <ol class="steps" style="margin-top:10px">
+        <li>A = Δ₃/6 = 6/6 = <b>1</b></li>
+        <li>B = (Δ₂ − 12A)/2 = (12 − 12)/2 = <b>0</b></li>
+        <li>C = d₁ − 7A − 3B = 6 − 7 − 0 = <b>−1</b></li>
+        <li>D = a − A − B − C = 2 − 1 − 0 − (−1) = <b>2</b></li>
+        <li>Jadi <b><span class="math">U<sub>n</sub> = n³ − n + 2</span></b>. Cek: U₁ = 1−1+2 = 2 ✓, U₂ = 8−2+2 = 8 ✓, U₃ = 27−3+2 = 26 ✓, U₄ = 64−4+2 = 62 ✓</li>
+      </ol>
+      <div class="note"><b>Ujilah rumusmu!</b> Setelah menemukan U<sub>n</sub>, selalu substitusikan kembali ke 3–4 suku pertama barisan aslinya. cocok semua = rumus benar. Ini kebiasaan yang menyelamatkan nilai ujianmu 😉</div>
+    </div>
+  </div>
+</section>
+<!-- ================= SLIDE 7 : LATIHAN 2 ================= -->
+<section class="slide" data-title="Latihan 2">
+  <div class="wrap">
+    <h2 class="stitle">Latihan 2 — <span class="acc">Rumus Suku ke-n</span> ✏️</h2>
+    <p class="ssub">5 soal · boleh pakai koefisien cepat atau sistem persamaan. Untuk rumus, tulis bentuk paling sederhana (contoh: <span class="math">2n^2+n+2</span>).</p>
+    <div id="lat2"></div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 8 : MATERI 3 ================= -->
+<section class="slide" data-title="Materi 3 · Trick Cepat Sn">
+  <div class="wrap">
+    <h2 class="stitle">Materi 3 — <span class="acc">Trick Cepat dengan S<sub>n</sub> Barisan Beda</span> ⚡</h2>
+    <p class="ssub">Menentukan suku ke-n tanpa harus menemukan rumus umumnya.</p>
+    <div class="card">
+      <h3 style="margin-bottom:8px">💡 Ide besarnya</h3>
+      <p style="line-height:1.8">Suku ke-n <i>selalu</i> bisa dianggap "suku pertama + semua kenaikan sampai ke sana". Kenaikan itu adalah barisan beda tingkat 1, dan menjumlahkan barisan aritmatika itu kita sudah mahir:</p>
+      <div class="fbox g"><span class="ftag">Trick utama</span>
+        <span class="math"><b>U<sub>n</sub> = a + S<sub>n−1</sub></b></span> — jumlahkan <b>(n−1) suku pertama barisan beda-nya</b>!
+      </div>
+      <p style="line-height:1.7;color:var(--muted)">Ini persis yang tadi dipakai di apersepsi: 2, 6, 12, 20, 30 → U₆ = 2 + (4+6+8+10+12) = 42.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">⚡ Tingkat 2: satu rumus jalan pintas</h3>
+      <p style="line-height:1.7">Barisan beda dari barisan bertingkat 2 adalah <b>aritmatika</b> (suku awal <span class="math">d₁</span>, beda <span class="math">Δ₂</span>). Jumlahan aritmatika sudah punya rumus, sehingga:</p>
+      <div class="fbox"><span class="ftag">Rumus trick tingkat 2</span>
+        <span class="math"><b>U<sub>n</sub> = a + (n−1)/2 · (2d₁ + (n−2)Δ₂)</b></span>
+      </div>
+      <p style="font-weight:700;margin-top:10px">Contoh: <span class="bigseq">3, 7, 13, 21, …</span> — cari U₁₅ (a = 3, d₁ = 4, Δ₂ = 2)</p>
+      <ol class="steps" style="margin-top:8px">
+        <li>Barisan beda: 4, 6, 8, … (aritmatika, beda 2)</li>
+        <li><span class="math">S₁₄ = 14/2 · (2·4 + 13·2) = 7 · 34 = 238</span></li>
+        <li><span class="math">U₁₅ = 3 + 238 = <b>241</b></span></li>
+        <li>Verifikasi dengan rumus umum <span class="math">U<sub>n</sub> = n²+n+1</span> → 15²+15+1 = 225+15+1 = 241 ✓ sama!</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">⚡ Tingkat 3: trick dua lapis</h3>
+      <p style="line-height:1.7">Barisan beda dari barisan bertingkat 3 adalah <b>bertingkat 2</b>. Jadi: (1) cari rumus barisan beda dengan koefisien cepat Materi 2, (2) jumlahkan <span class="math">S<sub>n−1</sub></span>-nya memakai dua identitas klasik:</p>
+      <div class="fbox v"><span class="ftag">Identitas penjumlahan</span>
+        <span class="math">Σk² = m(m+1)(2m+1)/6 &nbsp;&nbsp;·&nbsp;&nbsp; Σk = m(m+1)/2</span> &nbsp;(untuk k = 1 s.d. m)
+      </div>
+      <p style="font-weight:700;margin-top:10px">Contoh: <span class="bigseq">2, 8, 26, 62, …</span> — cari U₇</p>
+      <ol class="steps" style="margin-top:8px">
+        <li>Barisan beda: 6, 18, 36, 60, 90, 126 (bertingkat 2: Δ₂ = 12, 18, 24 → Δ₃ = 6)</li>
+        <li>Rumus barisan beda (Materi 2, a = 6, d₁ = 12, Δ₂ = 6): <span class="math">b<sub>n</sub> = 3n² + 3n</span> — cek: 6, 18, 36 ✓</li>
+        <li><span class="math">S₆ = Σ(3k²+3k) = 3·(6·7·13/6) + 3·(6·7/2) = 3·91 + 3·21 = 273 + 63 = 336</span></li>
+        <li><span class="math">U₇ = 2 + 336 = <b>338</b></span> (rumus umumnya n³−n+2 → 343−7+2 = 338 ✓)</li>
+      </ol>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-bottom:10px">🤔 Kapan pakai yang mana?</h3>
+        <ul class="clean">
+          <li>Pakai <b>trick S<sub>n</sub></b> saat hanya butuh <i>satu suku tertentu</i> (terutama n besar) — cepat, minim hitungan aljabar.</li>
+          <li>Pakai <b>rumus umum U<sub>n</sub></b> saat butuh banyak suku sekaligus, membuktikan, atau soal meminta rumusnya langsung.</li>
+          <li>Sudah punya rumus? Substitusi saja: Uₙ = n²+n+1 untuk n = 15 lebih cepat daripada trick.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">🎁 Bonus trick: tabel beda maju</h3>
+        <p style="line-height:1.7">Untuk n yang tidak terlalu jauh, lanjutkan tabel beda ke kanan lalu "naiki tangga" kembali: tambahkan Δ berikutnya satu per satu. Contoh 3, 7, 13, 21 (Δ₁: 4, 6, 8, 10, lalu 12, 14, …) → U₅ = 21+10 = 31, U₆ = 31+12 = 43, U₇ = 43+14 = 57. Praktis untuk n kecil, tapi trick S<sub>n</sub> jauh lebih efisien untuk n besar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 9 : LATIHAN 3 ================= -->
+<section class="slide" data-title="Latihan 3">
+  <div class="wrap">
+    <h2 class="stitle">Latihan 3 — <span class="acc">Trick Cepat S<sub>n</sub></span> ✏️</h2>
+    <p class="ssub">5 soal · disarankan memakai trick <span class="math">U<sub>n</sub> = a + S<sub>n−1</sub></span>, lalu verifikasi bila sempat.</p>
+    <div id="lat3"></div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 10 : MATERI 4 ================= -->
+<section class="slide" data-title="Materi 4 · Soal Cerita">
+  <div class="wrap">
+    <h2 class="stitle">Materi 4 — <span class="acc">Soal Cerita Barisan Bertingkat</span> 📖</h2>
+    <p class="ssub">Empat langkah menaklukkan cerita.</p>
+    <div class="card">
+      <h3 style="margin-bottom:10px">🪜 Strategi 4 langkah</h3>
+      <ol class="steps">
+        <li><b>Terjemahkan cerita → barisan.</b> Tulis 3–4 suku pertama beserta satuannya (kursi, rupiah, km, …).</li>
+        <li><b>Tabel beda.</b> Tentukan tingkat barisan dan nilai Δ konstannya.</li>
+        <li><b>Pilih alat.</b> Butuh satu suku jauh → trick <span class="math">U<sub>n</sub> = a + S<sub>n−1</sub></span>; butuh rumus/jumlahan → rumus umum.</li>
+        <li><b>Hitung, uji, tafsirkan.</b> Verifikasi dengan satu suku yang diketahui dari cerita, lalu jawab <i>satuannya</i>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">🎬 Contoh tuntas: penjualan tiket bioskop</h3>
+      <p style="line-height:1.75"><i>"Penjualan tiket hari pertama 150 lembar, hari kedua 210 lembar, hari ketiga 282 lembar, dan hari keempat 366 lembar. Kenaikan penjualan harinya teratur. Berapa lembar penjualan pada hari ke-6?"</i></p>
+      <ol class="steps" style="margin-top:10px">
+        <li>Barisan: 150, 210, 282, 366, … (lembar)</li>
+        <li>Tabel beda: Δ₁ = 60, 72, 84 → Δ₂ = 12 konstan → <b>bertingkat 2</b></li>
+        <li>Trick: <span class="math">U₆ = 150 + S₅</span> dari barisan beda 60, 72, 84, 96, 108 → <span class="math">S₅ = 5/2·(2·60 + 4·12) = 5/2·168 = 420</span></li>
+        <li><span class="math">U₆ = 150 + 420 = <b>570 lembar</b></span>. Uji dengan rumus umum <span class="math">U<sub>n</sub> = 6n²+42n+102</span> → 6·36+42·6+102 = 216+252+102 = 570 ✓</li>
+      </ol>
+      <div class="note"><b>Jebakan klasik:</b> soal cerita sering menanyakan <i>jumlahan</i> (total tabungan, total kursi) bukan suku tunggal. Bedakan <span class="math">U<sub>n</sub></span> (satu suku) dan <span class="math">S<sub>n</sub></span> (jumlah n suku) sebelum menghitung!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 11 : LATIHAN 4 ================= -->
+<section class="slide" data-title="Latihan 4">
+  <div class="wrap">
+    <h2 class="stitle">Latihan 4 — <span class="acc">Soal Cerita</span> ✏️</h2>
+    <p class="ssub">5 soal · tulis angkanya saja (boleh sertakan satuan). Untuk uang, tulis tanpa titik, contoh: 122500.</p>
+    <div id="lat4"></div>
+  </div>
+</section>
+<!-- ================= SLIDE 12 : KUIS SETUP ================= -->
+<section class="slide" data-title="Kuis · Pengaturan">
+  <div class="wrap">
+    <h2 class="stitle">Kuis — <span class="acc">Pengaturan Tutor</span> 🛠️</h2>
+    <p class="ssub">20 soal pilihan ganda (A–E) · dijawab serentak oleh semua siswa dalam satu waktu pengerjaan.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-bottom:10px">⏱️ Durasi pengerjaan</h3>
+        <div class="ansrow" style="margin-top:4px">
+          <input type="number" id="durInput" value="20" min="1" max="180" step="1" style="max-width:130px" aria-label="Durasi kuis menit">
+          <span style="color:var(--muted)">menit (boleh diubah tutor)</span>
+        </div>
+        <ul class="clean" style="margin-top:14px">
+          <li>Tombol <b style="color:var(--text)">+15 dtk</b> tersedia selama kuis berjalan bila waktu perlu ditambah.</li>
+          <li>Bila <b style="color:var(--text)">waktu habis</b> atau <b style="color:var(--text)">semua siswa sudah menyimpan jawaban</b>, muncul konfirmasi untuk menampilkan kunci &amp; pembahasan.</li>
+          <li>Tombol <b style="color:var(--text)">Akhiri Kuis</b> langsung membawa ke slide hasil.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">👥 Peserta kuis</h3>
+        <div id="setupNames" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.6">Nama diatur di slide Cover (atur jumlah siswa 1–4 di sana). Setiap siswa punya lembar jawaban sendiri dengan tombol tab &amp; tombol <b style="color:var(--text)">Simpan Jawaban</b>.</p>
+        <div style="margin-top:16px">
+          <button class="btn primary" id="btnQuizStart">🚀 Mulai Kuis</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 13 : KUIS PENGERJAAN ================= -->
+<section class="slide" data-title="Kuis · Pengerjaan & Pembahasan">
+  <div class="wrap">
+    <h2 class="stitle">Kuis — <span class="acc">Pengerjaan</span> 📝</h2>
+    <div class="card" style="position:sticky;top:8px;z-index:5">
+      <div class="timerbox">
+        <div id="timer">20:00</div>
+        <div style="flex:1;min-width:140px">
+          <div class="savestate unsaved" id="quizStatus">Kuis belum dimulai</div>
+        </div>
+        <button class="btn sm" id="btnPlus15" disabled>+15 dtk</button>
+        <button class="btn sm red" id="btnEndQuiz" disabled>■ Akhiri Kuis</button>
+      </div>
+    </div>
+    <div id="quizEmpty" class="card" style="text-align:center;padding:34px 20px">
+      <div style="font-size:2.6rem;margin-bottom:8px">🚦</div>
+      <p style="color:var(--muted);margin-bottom:14px">Kuis belum dimulai. Buka slide <b style="color:var(--text)">Kuis · Pengaturan</b> untuk mengatur durasi dan memulai.</p>
+      <button class="btn" id="btnGoSetup">→ Ke Pengaturan Kuis</button>
+    </div>
+    <div id="quizArea" style="display:none">
+      <div class="tabs" id="quizTabs"></div>
+      <div class="qidx" id="quizIdx"></div>
+      <div id="quizPanels"></div>
+      <div class="card" id="saveRow" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 14 : HASIL ================= -->
+<section class="slide" data-title="Hasil Kuis">
+  <div class="wrap">
+    <h2 class="stitle">Hasil <span class="acc">Pengerjaan Siswa</span> 🏆</h2>
+    <p class="ssub">Nilai = jumlah benar × 5 (skala 100). Abu-abu = tidak dijawab.</p>
+    <div id="resEmpty" class="card" style="text-align:center;padding:34px 20px">
+      <div style="font-size:2.6rem;margin-bottom:8px">📭</div>
+      <p style="color:var(--muted)">Belum ada hasil. Selesaikan kuis terlebih dahulu.</p>
+    </div>
+    <div id="resArea" style="display:none">
+      <div id="resCards" class="grid2"></div>
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-bottom:12px">📋 Rekap kelas</h3>
+        <div class="tscroll"><table class="rtab" id="resTable"></table></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" id="btnSeeBahasan">Lihat Kunci &amp; Pembahasan</button>
+        <button class="btn red" id="btnRetryQuiz">🔁 Ulangi Kuis</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 15 : KESIMPULAN ================= -->
+<section class="slide" data-title="Kesimpulan">
+  <div class="wrap">
+    <h2 class="stitle">Kesimpulan <span class="acc">Materi</span> 🧠</h2>
+    <p class="ssub">Empat bekal utama yang wajib dibawa pulang.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-bottom:8px">1 · Mengenali bentuk</h3>
+        <p style="line-height:1.7">Selisihkan berulang! Δ₂ konstan → bertingkat 2 (contoh kuadrat &amp; segitiga); Δ₃ konstan → bertingkat 3 (contoh kubik). Tabel beda adalah peta jalan untuk semua soal barisan bertingkat.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">2 · Rumus suku ke-n</h3>
+        <p style="line-height:1.7">Tingkat 2: <span class="math">U<sub>n</sub> = An² + Bn + C</span> dengan <span class="math">A = Δ₂/2, B = d₁ − 3A, C = a − A − B</span>. Tingkat 3: <span class="math">U<sub>n</sub> = An³ + Bn² + Cn + D</span>. Selalu uji rumus ke 3–4 suku pertama.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">3 · Trick cepat S<sub>n</sub></h3>
+        <p style="line-height:1.7"><span class="math">U<sub>n</sub> = a + S<sub>n−1</sub></span> barisan beda. Tingkat 2: <span class="math">U<sub>n</sub> = a + (n−1)/2·(2d₁ + (n−2)Δ₂)</span>. Tingkat 3: cari rumus barisan beda dulu, lalu jumlahkan dengan Σk² dan Σk.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">4 · Soal cerita</h3>
+        <p style="line-height:1.7">Terjemahkan → tabel beda → pilih alat → uji &amp; tafsirkan satuan. Waspada jebakan: yang diminta bisa <span class="math">U<sub>n</sub></span> (satu suku) atau <span class="math">S<sub>n</sub></span> (total).</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">📌 Kartu contekan rumus</h3>
+      <div class="tscroll"><table class="dtable">
+        <tr><th>Hal</th><th>Tingkat 2</th><th>Tingkat 3</th></tr>
+        <tr><th class="rowlabel">Bentuk U<sub>n</sub></th><td><span class="math">An² + Bn + C</span></td><td><span class="math">An³ + Bn² + Cn + D</span></td></tr>
+        <tr><th class="rowlabel">Koefisien utama</th><td><span class="math">A = Δ₂/2</span></td><td><span class="math">A = Δ₃/6</span></td></tr>
+        <tr><th class="rowlabel">Trick</th><td colspan="2"><span class="math">U<sub>n</sub> = a + S<sub>n−1</sub> barisan beda</span></td></tr>
+        <tr><th class="rowlabel">Contoh ikonik</th><td>3, 7, 13, 21 → n²+n+1</td><td>2, 8, 26, 62 → n³−n+2</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 16 : REFLEKSI ================= -->
+<section class="slide" data-title="Refleksi">
+  <div class="wrap">
+    <h2 class="stitle">Refleksi <span class="acc">Belajar Hari Ini</span> 🪞</h2>
+    <p class="ssub" id="reflNames">Bagaimana perasaanmu setelah belajar barisan aritmatika bertingkat?</p>
+    <div class="card">
+      <h3 style="margin-bottom:12px">Pilih emoji yang paling menggambarkan perasaanmu</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap" id="emojiRow">
+        <button class="emoji" data-v="1" title="Masih bingung">😵</button>
+        <button class="emoji" data-v="2" title="Agak paham">😐</button>
+        <button class="emoji" data-v="3" title="Cukup paham">🙂</button>
+        <button class="emoji" data-v="4" title="Paham">😃</button>
+        <button class="emoji" data-v="5" title="Paham sekali, siap utk soal susah">🤩</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">Tuliskan refleksimu</h3>
+      <p style="font-size:.88rem;color:var(--muted);margin-bottom:8px">1 · Hal baru apa yang paling berkesan bagimu hari ini?</p>
+      <textarea id="refl1" placeholder="Contoh: Trick Un = a + Sn−1 membuat soal suku ke-15 terasa mudah…"></textarea>
+      <p style="font-size:.88rem;color:var(--muted);margin:12px 0 8px">2 · Bagian mana yang paling kamu kuasai?</p>
+      <textarea id="refl2" placeholder="Contoh: menentukan tingkat barisan dengan tabel beda…"></textarea>
+      <p style="font-size:.88rem;color:var(--muted);margin:12px 0 8px">3 · Bagian mana yang masih sulit dan perlu diulang?</p>
+      <textarea id="refl3" placeholder="Contoh: koefisien tingkat 3 pada barisan kubik…"></textarea>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap">
+        <button class="btn primary" id="btnRefl">Kirim Refleksi 📩</button>
+        <span class="fbk" id="reflFb"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 17 : PENUTUP ================= -->
+<section class="slide" data-title="Penutup">
+  <div class="wrap" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100%">
+    <div style="font-size:clamp(3rem,9vw,5rem);margin-bottom:10px">🌟</div>
+    <h2 class="cover-title" style="font-size:clamp(2rem,7vw,3.4rem)">Thank You<br>for Today!</h2>
+    <p class="cover-sub">Kerja bagus menaklukkan barisan aritmatika bertingkat! Tetap latih pola bilangan — di pertemuan berikutnya kita bertemu <b style="color:var(--cyan)">Barisan &amp; Deret Geometri</b>. 🚀</p>
+    <div class="card stucard" style="text-align:center">
+      <h3 style="justify-content:center">Hadir dan berjuang hari ini:</h3>
+      <div id="tyNames" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"></div>
+    </div>
+    <p class="footcredit">Slide pembelajaran interaktif · Barisan Aritmatika Bertingkat · Matematika SMA X–XI</p>
+  </div>
+</section>
+</div>
+<!-- ===== navigasi bawah ===== -->
+<nav id="navbar">
+  <button class="navbtn" id="btnPrev">← Sebelumnya</button>
+  <span id="navtitle">Cover</span>
+  <button class="navbtn primary" id="btnNext">Lanjut →</button>
+</nav>
+
+<!-- ===== menu overlay ===== -->
+<div id="menu">
+  <div class="menubox">
+    <h3>☰ Daftar Slide</h3>
+    <div id="menuList"></div>
+    <div style="margin-top:12px"><button class="btn" id="btnMenuClose" style="width:100%">Tutup</button></div>
+  </div>
+</div>
+
+<!-- ===== modal konfirmasi ===== -->
+<div id="modal">
+  <div class="modalbox">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="mrow" id="modalBtns"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script>
+/* ================= DATA SOAL (terverifikasi dengan skrip Python) ================= */
+const LAT = {
+  lat1: [
+    { q:`Tentukan <b>beda tingkat dua</b> dari barisan <span class="bigseq">3, 7, 13, 21, 31, …</span>`,
+      ph:"contoh: 2", acc:["2","dua"],
+      bah:`Δ₁ = 4, 6, 8, 10 → selisih Δ₁ selalu 2. Jadi beda tingkat dua <b>= 2</b> (barisan ini bertingkat 2).` },
+    { q:`Tentukan <b>beda tingkat tiga</b> dari barisan <span class="bigseq">2, 3, 6, 13, 26, 47, …</span>`,
+      ph:"contoh: 2", acc:["2","dua"],
+      bah:`Δ₁ = 1, 3, 7, 13, 21 → Δ₂ = 2, 4, 6, 8 (belum konstan) → Δ₃ = 2, 2, 2 <b>konstan = 2</b>. Barisan ini bertingkat 3.` },
+    { q:`Tentukan <b>suku ke-6</b> dari barisan <span class="bigseq">4, 6, 10, 16, 24, …</span>`,
+      ph:"contoh: 34", acc:["34"],
+      bah:`Δ₁ = 2, 4, 6, 8 (Δ₂ = 2 konstan). Δ₁ berikutnya = 10, jadi U₆ = 24 + 10 = <b>34</b>.` },
+    { q:`Barisan <span class="bigseq">1, 8, 27, 64, 125, …</span> (bilangan kubik) termasuk barisan aritmatika bertingkat <b>tingkat berapa</b>?`,
+      ph:"contoh: 3", acc:["3","tiga","tingkat 3","tingkat3","iii"],
+      bah:`Δ₁ = 7, 19, 37, 61 → Δ₂ = 12, 18, 24 (belum konstan) → Δ₃ = 6, 6 <b>konstan</b> → <b>tingkat 3</b>. Masuk akal: rumusnya Uₙ = n³, polinomial derajat 3.` },
+    { q:`Tentukan <b>beda tingkat dua</b> dari barisan <span class="bigseq">5, 12, 23, 38, 57, …</span>`,
+      ph:"contoh: 4", acc:["4","empat"],
+      bah:`Δ₁ = 7, 11, 15, 19 → selisih Δ₁ selalu 4. Jadi beda tingkat dua <b>= 4</b>.` },
+  ],
+  lat2: [
+    { q:`Tentukan <b>U₁₀</b> dari barisan <span class="bigseq">3, 7, 13, 21, …</span>`,
+      ph:"contoh: 111", acc:["111"],
+      bah:`a = 3, d₁ = 4, Δ₂ = 2 → A = 1, B = 4−3 = 1, C = 3−1−1 = 1 → U<sub>n</sub> = n²+n+1.<br>U₁₀ = 100+10+1 = <b>111</b>.` },
+    { q:`Tentukan <b>U₁₀</b> dari barisan <span class="bigseq">5, 12, 23, 38, …</span>`,
+      ph:"contoh: 212", acc:["212"],
+      bah:`Δ₂ = 4 → A = 2; d₁ = 7 → B = 7−6 = 1; C = 5−2−1 = 2 → U<sub>n</sub> = 2n²+n+2.<br>U₁₀ = 200+10+2 = <b>212</b>.` },
+    { q:`Tentukan <b>U₁₂</b> dari barisan <span class="bigseq">2, 8, 18, 32, …</span>`,
+      ph:"contoh: 288", acc:["288"],
+      bah:`Δ₁ = 6, 10, 14 → Δ₂ = 4 → A = 2; B = 6−6 = 0; C = 2−2 = 0 → U<sub>n</sub> = 2n².<br>U₁₂ = 2·144 = <b>288</b>.` },
+    { q:`Tentukan <b>U₆</b> dari barisan <span class="bigseq">2, 8, 26, 62, …</span> (bertingkat 3)`,
+      ph:"contoh: 212", acc:["212"],
+      bah:`a = 2, d₁ = 6, Δ₂ = 12, Δ₃ = 6 → A = 1, B = 0, C = −1, D = 2 → U<sub>n</sub> = n³−n+2.<br>U₆ = 216−6+2 = <b>212</b>.` },
+    { q:`Tentukan <b>rumus suku ke-n</b> dari barisan <span class="bigseq">2, 9, 22, 41, …</span> <i>(tulis mis. 3n^2−2n+1)</i>`,
+      ph:"contoh: 3n^2-2n+1", acc:["3n^2-2n+1"],
+      bah:`Δ₁ = 7, 13, 19 → Δ₂ = 6 → A = 3; B = 7−9 = −2; C = 2−3+2 = 1 → <b>U<sub>n</sub> = 3n²−2n+1</b>.<br>Cek: U₁ = 2 ✓, U₂ = 9 ✓, U₃ = 22 ✓, U₄ = 41 ✓` },
+  ],
+  lat3: [
+    { q:`Gunakan trick S<sub>n</sub>! Tentukan <b>U₁₅</b> dari barisan <span class="bigseq">3, 7, 13, 21, …</span>`,
+      ph:"contoh: 241", acc:["241"],
+      bah:`Barisan beda 4, 6, 8, … (aritmatika, beda 2).<br>S₁₄ = 14/2 · (2·4 + 13·2) = 7 · 34 = 238 → U₁₅ = 3 + 238 = <b>241</b>.` },
+    { q:`Gunakan trick S<sub>n</sub>! Tentukan <b>U₁₂</b> dari barisan <span class="bigseq">5, 12, 23, 38, …</span>`,
+      ph:"contoh: 302", acc:["302"],
+      bah:`Barisan beda 7, 11, 15, … (beda 4).<br>S₁₁ = 11/2 · (2·7 + 10·4) = 11/2 · 54 = 297 → U₁₂ = 5 + 297 = <b>302</b>.` },
+    { q:`Gunakan trick S<sub>n</sub>! Tentukan <b>U₂₀</b> dari barisan <span class="bigseq">2, 8, 18, 32, …</span>`,
+      ph:"contoh: 800", acc:["800"],
+      bah:`Barisan beda 6, 10, 14, … (beda 4).<br>S₁₉ = 19/2 · (2·6 + 18·4) = 19/2 · 84 = 798 → U₂₀ = 2 + 798 = <b>800</b>.<br>(Rumus umum 2n² → 2·400 = 800 ✓)` },
+    { q:`Tingkat 3 — trick dua lapis! Tentukan <b>U₇</b> dari barisan <span class="bigseq">2, 8, 26, 62, …</span>`,
+      ph:"contoh: 338", acc:["338"],
+      bah:`Barisan beda: 6, 18, 36, 60, 90, 126 (bertingkat 2) → rumus beda: b<sub>n</sub> = 3n²+3n.<br>S₆ = 3·Σk² + 3·Σk = 3·91 + 3·21 = 336 → U₇ = 2 + 336 = <b>338</b>.` },
+    { q:`Gunakan trick S<sub>n</sub>! Tentukan <b>U₁₀</b> dari barisan <span class="bigseq">4, 13, 28, 49, …</span>`,
+      ph:"contoh: 301", acc:["301"],
+      bah:`Barisan beda 9, 15, 21, … (beda 6).<br>S₉ = 9/2 · (2·9 + 8·6) = 9/2 · 66 = 297 → U₁₀ = 4 + 297 = <b>301</b>.<br>(Rumus umum 3n²+1 → 301 ✓)` },
+  ],
+  lat4: [
+    { q:`🏃 <b>Latihan lari.</b> Dipa menempuh 2 km pada hari pertama. Kenaikan jarak harinya bertambah 2 km setiap hari (hari kedua naik 3 km, hari ketiga naik 5 km, …). Jarak lari Dipa pada <b>hari ke-7</b> adalah … km`,
+      ph:"contoh: 50", acc:["50","50km","50 km"],
+      bah:`Barisan: 2, 5, 10, 17, … (Δ₁ = 3, 5, 7, … Δ₂ = 2).<br>U₇ = 2 + S₆ = 2 + 6/2·(2·3 + 5·2) = 2 + 48 = <b>50 km</b>. (Rumus n²+1 → 49+1 = 50 ✓)` },
+    { q:`🎟️ <b>Amfiteater.</b> Baris pertama 12 kursi, baris kedua 18 kursi, baris ketiga 26 kursi — selisih antar baris bertambah 2. Banyak kursi pada <b>baris ke-10</b> adalah … kursi`,
+      ph:"contoh: 138", acc:["138","138kursi","138 kursi"],
+      bah:`Barisan: 12, 18, 26, … (Δ₁ = 6, 8, 10, …).<br>U₁₀ = 12 + S₉ = 12 + 9/2·(2·6 + 8·2) = 12 + 126 = <b>138 kursi</b>. (Rumus n²+3n+8 → 100+30+8 = 138 ✓)` },
+    { q:`💰 <b>Tabungan.</b> Rani menabung bulan ke-1 Rp5.000, bulan ke-2 Rp8.500, bulan ke-3 Rp14.000 — selisih tabungan antar bulan bertambah Rp2.000. <b>Total tabungan setelah 6 bulan</b> adalah Rp…`,
+      ph:"contoh: 122500", acc:["122500","rp122500"],
+      bah:`Barisan: 5000, 8500, 14000, 21500, 31000, 42500 (Δ₁ = 3500, 5500, 7500, 9500, 11500).<br>S₆ = 5000+8500+14000+21500+31000+42500 = <b>Rp122.500</b>.<br>Ini soal <i>jumlahan</i> (S₆), bukan suku tunggal — jebakan klasik!` },
+    { q:`🔺 <b>Kelereng piramida segitiga.</b> Baris teratas 1 butir, baris kedua 3 butir, baris ketiga 6 butir, dan seterusnya (selisih bertambah 1). Banyak kelereng pada <b>baris ke-8</b> adalah … butir`,
+      ph:"contoh: 36", acc:["36","36butir","36 butir"],
+      bah:`Bilangan segitiga: 1, 3, 6, 10, … (Δ₁ = 2, 3, 4, …).<br>U₈ = 1 + S₇ = 1 + (2+3+4+5+6+7+8) = 1 + 35 = <b>36 butir</b>. (Rumus n(n+1)/2 → 8·9/2 = 36 ✓)` },
+    { q:`💼 <b>Upah kerja.</b> Upah hari pertama Rp40.000. Setiap hari, kenaikan upah bertambah Rp5.000 dari kenaikan sebelumnya (hari kedua naik Rp10.000, hari ketiga naik Rp15.000, …). Upah pada <b>hari ke-7</b> adalah Rp…`,
+      ph:"contoh: 175000", acc:["175000","rp175000"],
+      bah:`Barisan (ribu): 40, 50, 65, 85, 110, 140, 175 (Δ₁ = 10, 15, 20, … ribu; Δ₂ = 5 ribu).<br>U₇ = 40.000 + S₆ = 40.000 + 6/2·(20.000 + 5·5.000) = 40.000 + 135.000 = <b>Rp175.000</b>.` },
+  ],
+};
+
+const KUIS = [
+  { q:`Beda tingkat dua dari barisan <span class="bigseq">5, 11, 19, 29, 41, …</span> adalah …`,
+    opts:["1","2","3","4","6"], key:1,
+    bah:`Δ₁ = 6, 8, 10, 12 → selisih Δ₁ selalu 2, jadi beda tingkat dua = 2. (Barisan bertingkat 2.)` },
+  { q:`Barisan <span class="bigseq">1, 4, 9, 16, 25, …</span> (bilangan kuadrat) termasuk …`,
+    opts:["barisan aritmatika bertingkat dua","barisan aritmatika biasa (beda konstan)","barisan aritmatika bertingkat tiga","barisan geometri","barisan Fibonacci"], key:0,
+    bah:`Δ₁ = 3, 5, 7, 9 membentuk barisan aritmatika (beda 2) → bertingkat dua. Karena Δ₂ = 2 sudah konstan, bukan bertingkat tiga.` },
+  { q:`Suku berikutnya dari barisan <span class="bigseq">2, 6, 14, 26, …</span> adalah …`,
+    opts:["38","40","42","44","46"], key:2,
+    bah:`Δ₁ = 4, 8, 12 (Δ₂ = 4 konstan) → Δ₁ berikutnya 16 → U₅ = 26 + 16 = 42.` },
+  { q:`Barisan <span class="bigseq">1, 8, 27, 64, 125, …</span> (bilangan kubik) merupakan barisan aritmatika bertingkat tingkat …`,
+    opts:["satu","dua","geometri","tiga","empat"], key:3,
+    bah:`Δ₁ = 7, 19, 37, 61; Δ₂ = 12, 18, 24; Δ₃ = 6, 6 konstan → tingkat 3 (rumusnya U<sub>n</sub> = n³, derajat 3).` },
+  { q:`Rumus suku ke-n dari barisan <span class="bigseq">3, 7, 13, 21, …</span> adalah …`,
+    opts:["n<sup>2</sup> + 1","n<sup>2</sup> + 2n","2n<sup>2</sup> + 1","n<sup>2</sup> + n + 1","2n<sup>2</sup> − n + 1"], key:3,
+    bah:`A = Δ₂/2 = 1, B = d₁ − 3A = 4 − 3 = 1, C = a − A − B = 1 → U<sub>n</sub> = n²+n+1.<br>Pengecoh n²+2n dan 2n²+1 hanya cocok di U₁, tetapi gagal di U₂ (harusnya 7).` },
+  { q:`Rumus suku ke-n dari barisan <span class="bigseq">2, 8, 18, 32, …</span> adalah …`,
+    opts:["n<sup>2</sup> + n","n<sup>2</sup> + 3n − 2","2n<sup>2</sup>","3n<sup>2</sup> − 1","n<sup>2</sup> + 2n − 1"], key:2,
+    bah:`Δ₂ = 4 → A = 2; B = 6 − 6 = 0; C = 0 → U<sub>n</sub> = 2n².<br>Hati-hati: n²+3n−2 cocok di U₁ dan U₂, tetapi memberi 16 ≠ 18 di U₃. Selalu uji 3–4 suku!` },
+  { q:`Nilai <span class="math">U<sub>8</sub></span> dari barisan <span class="bigseq">4, 13, 28, 49, …</span> adalah …`,
+    opts:["193","181","187","199","205"], key:0,
+    bah:`Δ₁ = 9, 15, 21 (Δ₂ = 6). U₈ = 4 + S₇ = 4 + 7/2·(2·9 + 6·6) = 4 + 189 = 193.<br>Cek rumus: U<sub>n</sub> = 3n²+1 → 3·64+1 = 193 ✓` },
+  { q:`Rumus suku ke-n dari barisan <span class="bigseq">2, 8, 26, 62, …</span> adalah …`,
+    opts:["n<sup>3</sup> + n − 2","n<sup>3</sup> − n + 2","n<sup>3</sup> − 2n + 3","2n<sup>3</sup> − n + 1","n<sup>3</sup> − n"], key:1,
+    bah:`A = Δ₃/6 = 1, B = (Δ₂ − 12A)/2 = 0, C = d₁ − 7A − 3B = −1, D = a − A − B − C = 2 → U<sub>n</sub> = n³−n+2.<br>Uji: 2, 8, 26, 62 ✓ semua cocok.` },
+  { q:`Nilai <span class="math">U<sub>5</sub></span> dari barisan <span class="bigseq">2, 8, 26, 62, …</span> adalah …`,
+    opts:["114","118","126","130","122"], key:4,
+    bah:`Δ₁ = 6, 18, 36, 60 → U₅ = 62 + 60 = 122. (Atau rumus n³−n+2 → 125−5+2 = 122.)` },
+  { q:`Pada barisan aritmatika bertingkat, cara <b>trick cepat</b> menentukan suku ke-n adalah …`,
+    opts:["U<sub>n</sub> = a + S<sub>n−1</sub>, yaitu a ditambah jumlah (n−1) suku pertama barisan bedanya","a ditambah jumlah n suku pertama barisan bedanya (S<sub>n</sub>)","a dikali S<sub>n−1</sub> barisan bedanya","a dikurangi S<sub>n−1</sub> barisan bedanya","suku ke-(n−1) dari barisan bedanya"], key:0,
+    bah:`Untuk sampai ke suku ke-n, kita menaiki (n−1) kali kenaikan. Kenaikan itu adalah (n−1) suku pertama barisan beda → U<sub>n</sub> = a + S<sub>n−1</sub>. Pakai S<sub>n</sub> berarti menambahkan SATU kenaikan berlebih.` },
+  { q:`Gunakan trick! Nilai <span class="math">U<sub>11</sub></span> dari barisan <span class="bigseq">5, 12, 23, 38, …</span> adalah …`,
+    opts:["243","247","251","259","255"], key:4,
+    bah:`Δ₁ = 7, 11, 15, … (beda 4). S₁₀ = 10/2·(2·7 + 9·4) = 5·50 = 250 → U₁₁ = 5 + 250 = 255.<br>(Rumus 2n²+n+2 → 242+11+2 = 255 ✓)` },
+  { q:`Gunakan trick! Nilai <span class="math">U<sub>10</sub></span> dari barisan <span class="bigseq">4, 13, 28, 49, …</span> adalah …`,
+    opts:["289","295","301","307","313"], key:2,
+    bah:`Δ₁ = 9, 15, 21, … (beda 6). S₉ = 9/2·(2·9 + 8·6) = 9/2·66 = 297 → U₁₀ = 4 + 297 = 301.<br>(Rumus 3n²+1 → 301 ✓)` },
+  { q:`Jumlah 6 suku pertama barisan <span class="bigseq">2, 8, 18, 32, 50, 72, …</span> adalah …`,
+    opts:["172","182","192","202","212"], key:1,
+    bah:`U<sub>n</sub> = 2n² → S₆ = 2·(1+4+9+16+25+36) = 2·91 = 182. Atau jumlahkan langsung: 2+8+18+32+50+72 = 182.` },
+  { q:`🏃 <b>Soal cerita.</b> Pelari menempuh 3 km pada hari pertama. Kenaikan jarak harinya bertambah 2 km tiap hari (hari kedua naik 4 km, hari ketiga naik 6 km, …). Jarak lari pada hari ke-8 adalah …`,
+    opts:["61 km","65 km","69 km","73 km","77 km"], key:3,
+    bah:`Barisan: 3, 7, 13, 21, … (Δ₁ = 4, 6, 8, …). U₈ = 3 + S₇ = 3 + 7/2·(2·4 + 6·2) = 3 + 70 = <b>73 km</b>. (Rumus n²+n+1 → 64+8+1 = 73 ✓)` },
+  { q:`🏟️ <b>Soal cerita.</b> Baris pertama stadion 14 kursi, baris kedua 20, baris ketiga 28 — selisih antar baris bertambah 2. Banyak kursi pada baris ke-9 adalah …`,
+    opts:["118","112","124","130","106"], key:0,
+    bah:`Δ₁ = 6, 8, 10, … U₉ = 14 + S₈ = 14 + 8/2·(2·6 + 7·2) = 14 + 104 = <b>118 kursi</b>. (Rumus n²+3n+10 → 81+27+10 = 118 ✓)` },
+  { q:`💰 <b>Soal cerita.</b> Tabungan: bulan ke-1 Rp5.000, bulan ke-2 Rp8.000, bulan ke-3 Rp13.000 — selisih bulanan bertambah Rp2.000. <b>Total tabungan 5 bulan pertama</b> adalah …`,
+    opts:["Rp65.000","Rp70.000","Rp75.000","Rp80.000","Rp85.000"], key:2,
+    bah:`Barisan: 5000, 8000, 13000, 20000, 29000 (Δ₁ = 3000, 5000, 7000, 9000).<br>S₅ = 5000+8000+13000+20000+29000 = <b>Rp75.000</b>. (U<sub>n</sub> = 1000n²+4000 → S₅ = 1000·55 + 4000·5 = 75.000 ✓)` },
+  { q:`Barisan beda dari <span class="bigseq">2, 3, 6, 13, 26, …</span> yaitu <span class="bigseq">1, 3, 7, 13, …</span> merupakan barisan …`,
+    opts:["aritmatika biasa (beda konstan)","aritmatika bertingkat dua","barisan geometri","barisan Fibonacci","bukan barisan aritmatika"], key:1,
+    bah:`Beda dari 1, 3, 7, 13 adalah 2, 4, 6 — aritmatika dengan beda 2 → barisan beda itu bertingkat dua. Itulah sebabnya barisan aslinya bertingkat tiga.` },
+  { q:`Jika <span class="math">U<sub>n</sub> = 3n² − 2n + 1</span>, maka nilai <span class="math">U<sub>9</sub></span> adalah …`,
+    opts:["206","211","216","221","226"], key:4,
+    bah:`U₉ = 3·81 − 2·9 + 1 = 243 − 18 + 1 = 226. (Barisannya: 2, 9, 22, 41, … — soal terkait latihan Materi 2.)` },
+  { q:`Suatu barisan bertingkat 2 mempunyai <span class="math">U<sub>1</sub> = 5</span>, beda tingkat 1 = 9, dan beda tingkat 2 = 8. Rumus suku ke-n-nya adalah …`,
+    opts:["4n<sup>2</sup> + 3n − 2","2n<sup>2</sup> − 3n + 6","4n<sup>2</sup> − 3n − 4","4n<sup>2</sup> − 3n + 4","8n<sup>2</sup> − 3n + 2"], key:3,
+    bah:`A = 8/2 = 4; B = 9 − 12 = −3; C = 5 − 4 + 3 = 4 → U<sub>n</sub> = 4n²−3n+4.<br>Uji: U₂ = 16−6+4 = 14 = 5+9 ✓; U₃ = 36−9+4 = 31 = 14+17 ✓ (Δ₂ = 8 ✓).` },
+  { q:`Tingkat 3! Nilai <span class="math">U<sub>7</sub></span> dari barisan <span class="bigseq">2, 8, 26, 62, …</span> adalah …`,
+    opts:["322","330","346","354","338"], key:4,
+    bah:`Barisan beda: 6, 18, 36, 60, 90, 126 → rumusnya 3n²+3n.<br>S₆ = 3·91 + 3·21 = 336 → U₇ = 2 + 336 = 338. (Rumus n³−n+2 → 343−7+2 = 338 ✓)` },
+];
+</script>
+<script>
+/* ================= LOGIKA ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---- normalisasi jawaban (persis meniru skrip verifikasi Python) ---- */
+function norm(s){
+  s = String(s).toLowerCase().trim();
+  s = s.replace(/²/g,'^2').replace(/³/g,'^3').replace(/×/g,'*').replace(/·/g,'*');
+  s = s.replace(/\([^)]*\)/g,'');
+  s = s.replace(/^(un|u|y)\s*=/,'');
+  s = s.replace(/^rp\.?/,'');
+  s = s.replace(/(km|kursi|butir|orang|dtk|detik|menit|bulan|hari)$/,'');
+  s = s.replace(/[\s.,]/g,'');
+  s = s.replace(/n2/g,'n^2').replace(/n3/g,'n^3');
+  return s;
+}
+
+/* ================= NAVIGASI SLIDE ================= */
+const slides = $$('.slide');
+const titles = slides.map(s => s.dataset.title || 'Slide');
+let cur = 0;
+function go(i){
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides[cur].classList.remove('active');
+  cur = i;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop = 0;
+  $('#counter').textContent = (cur + 1) + ' / ' + slides.length;
+  $('#navtitle').textContent = titles[cur];
+  $('#progress').style.width = (cur / (slides.length - 1) * 100) + '%';
+  $('#btnPrev').disabled = cur === 0;
+  $('#btnNext').disabled = cur === slides.length - 1;
+  $$('#menuList .mitem').forEach((b, k) => b.classList.toggle('active', k === cur));
+}
+$('#btnPrev').onclick = () => go(cur - 1);
+$('#btnNext').onclick = () => go(cur + 1);
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if(tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  if($('#modal').classList.contains('open') || $('#menu').classList.contains('open')) return;
+  if(e.key === 'ArrowRight') go(cur + 1);
+  if(e.key === 'ArrowLeft') go(cur - 1);
+});
+let tx = 0, ty = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if(tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button' || tag === 'label') return;
+  if($('#modal').classList.contains('open') || $('#menu').classList.contains('open')) return;
+  if(dx < 0) go(cur + 1); else go(cur - 1);
+}, {passive:true});
+
+/* menu overlay */
+function buildMenu(){
+  const list = $('#menuList'); list.innerHTML = '';
+  titles.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'mitem';
+    b.innerHTML = `<span class="mi">${i + 1}</span> ${t}`;
+    b.onclick = () => { $('#menu').classList.remove('open'); go(i); };
+    list.appendChild(b);
+  });
+}
+$('#btnMenu').onclick = () => $('#menu').classList.add('open');
+$('#btnMenuClose').onclick = () => $('#menu').classList.remove('open');
+$('#menu').addEventListener('click', e => { if(e.target.id === 'menu') $('#menu').classList.remove('open'); });
+$('#btnFull').onclick = () => {
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  else document.exitFullscreen && document.exitFullscreen();
+};
+
+/* modal & toast */
+function showModal(title, text, buttons){
+  $('#modalTitle').innerHTML = title;
+  $('#modalText').innerHTML = text;
+  const box = $('#modalBtns'); box.innerHTML = '';
+  buttons.forEach(b => {
+    const el = document.createElement('button');
+    el.className = 'btn ' + (b.cls || '');
+    el.innerHTML = b.label;
+    el.onclick = () => { closeModal(); if(b.cb) b.cb(); };
+    box.appendChild(el);
+  });
+  $('#modal').classList.add('open');
+}
+function closeModal(){ $('#modal').classList.remove('open'); }
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ================= COVER: SISWA ================= */
+let nStudents = 1;
+const STUDENTS = [];
+const savedNames = JSON.parse(localStorage.getItem('bt_names') || '[]');
+function renderStuInputs(){
+  const box = $('#stuInputs'); box.innerHTML = '';
+  for(let i = 0; i < nStudents; i++){
+    const row = document.createElement('div'); row.className = 'nameinput';
+    row.innerHTML = `<span class="tag">Siswa ${i + 1}</span>`;
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.placeholder = `Nama siswa ${i + 1}`;
+    inp.value = savedNames[i] || '';
+    row.appendChild(inp); box.appendChild(row);
+  }
+  $('#stuCount').textContent = nStudents;
+  $('#stuMinus').disabled = nStudents <= 1;
+  $('#stuPlus').disabled = nStudents >= 4;
+}
+$('#stuMinus').onclick = () => { if(nStudents > 1){ nStudents--; renderStuInputs(); } };
+$('#stuPlus').onclick = () => { if(nStudents < 4){ nStudents++; renderStuInputs(); } };
+$('#btnStart').onclick = () => {
+  STUDENTS.length = 0;
+  $$('#stuInputs input').forEach((inp, i) => STUDENTS.push({ name: inp.value.trim() || ('Siswa ' + (i + 1)) }));
+  localStorage.setItem('bt_names', JSON.stringify(STUDENTS.map(s => s.name)));
+  renderNamesEverywhere();
+  toast('Selamat datang, ' + STUDENTS.map(s => s.name).join(', ') + '! 👋');
+  go(1);
+};
+function renderNamesEverywhere(){
+  $('#setupNames').innerHTML = STUDENTS.map(s => `<span class="badge c2">👤 ${esc(s.name)}</span>`).join('');
+  $('#reflNames').textContent = 'Refleksi untuk: ' + STUDENTS.map(s => s.name).join(', ');
+  $('#tyNames').innerHTML = STUDENTS.map(s => `<span class="badge c5">✨ ${esc(s.name)}</span>`).join('');
+}
+$('#todayDate').textContent = new Date().toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+/* ================= APERSEPSI ================= */
+$('#apCheck').onclick = () => {
+  const v = norm($('#apInput').value), fb = $('#apFb');
+  if(!v){ fb.textContent = 'Ketik tebakanmu dulu'; fb.className = 'fbk no'; return; }
+  if(v === '42'){
+    fb.textContent = '✅ Benar! Suku ke-6 = 42';
+    fb.className = 'fbk ok';
+    $('#apBahasan').classList.add('show');
+  } else {
+    fb.textContent = '❌ Belum tepat — periksa pola bedanya (4, 6, 8, 10, …)';
+    fb.className = 'fbk no';
+  }
+};
+$('#apInput').addEventListener('keydown', e => { if(e.key === 'Enter') $('#apCheck').click(); });
+
+/* ================= LATIHAN ================= */
+function renderLatihan(){
+  Object.keys(LAT).forEach(key => {
+    const box = document.getElementById(key); box.innerHTML = '';
+    LAT[key].forEach((item, qi) => {
+      const d = document.createElement('div'); d.className = 'latq';
+      d.innerHTML = `
+        <div class="qhead"><div class="qnum">${qi + 1}</div><div class="qtext">${item.q}</div></div>
+        <div class="ansrow">
+          <input type="text" placeholder="${item.ph}" aria-label="Jawaban soal ${qi + 1}">
+          <button class="btn sm green bcek">✓ Cek Jawaban</button>
+          <span class="fbk"></span>
+        </div>
+        <div class="bahasan"><span class="btag">Pembahasan</span>${item.bah}</div>
+        <div style="margin-top:10px"><button class="btn sm bbah">💡 Lihat Pembahasan</button></div>`;
+      const inp = d.querySelector('input'), cek = d.querySelector('.bcek'), fb = d.querySelector('.fbk'),
+            bah = d.querySelector('.bahasan'), btnBah = d.querySelector('.bbah');
+      cek.onclick = () => {
+        if(!inp.value.trim()){ fb.textContent = 'Isi jawabanmu dulu'; fb.className = 'fbk no'; return; }
+        if(item.acc.includes(norm(inp.value))){
+          fb.textContent = '✅ Benar!'; fb.className = 'fbk ok';
+          bah.classList.add('show');
+        } else { fb.textContent = '❌ Belum tepat, coba lagi'; fb.className = 'fbk no'; }
+      };
+      inp.addEventListener('keydown', e => { if(e.key === 'Enter') cek.click(); });
+      btnBah.onclick = () => bah.classList.toggle('show');
+      box.appendChild(d);
+    });
+  });
+}
+
+/* ================= KUIS ================= */
+const QS = { started:false, revealed:false, timeUp:false, remaining:0, tick:null, students:[], allSavedShown:false };
+let curStudent = 0;
+const LET = 'ABCDE';
+
+$('#btnGoSetup').onclick = () => go(11);
+
+$('#btnQuizStart').onclick = () => {
+  let mins = parseInt($('#durInput').value, 10);
+  if(!mins || mins < 1 || mins > 180){ mins = 20; $('#durInput').value = 20; toast('Durasi harus 1–180 menit — kembali ke 20 menit.'); }
+  startQuiz(mins);
+};
+
+function startQuiz(mins){
+  QS.started = true; QS.revealed = false; QS.timeUp = false; QS.allSavedShown = false;
+  QS.remaining = mins * 60;
+  QS.students = STUDENTS.map(s => ({ name: s.name, saved: false, auto: false, ans: {} }));
+  curStudent = 0;
+  $('#quizEmpty').style.display = 'none';
+  $('#quizArea').style.display = 'block';
+  $('#btnPlus15').disabled = false;
+  $('#btnEndQuiz').disabled = false;
+  renderQuiz();
+  startTimer();
+  setStatus('Kuis berjalan — pilih jawaban tiap soal, lalu <b>Simpan Jawaban</b>', 'unsaved');
+  go(12);
+  toast('⏱️ Kuis dimulai! Durasi ' + mins + ' menit.');
+}
+
+function setStatus(html, cls){ const el = $('#quizStatus'); el.innerHTML = html; el.className = 'savestate ' + cls; }
+
+function renderQuiz(){
+  const st = QS.students[curStudent];
+  /* tab siswa */
+  const tabs = $('#quizTabs'); tabs.innerHTML = '';
+  QS.students.forEach((s, i) => {
+    const t = document.createElement('button');
+    t.className = 'tab' + (i === curStudent ? ' active' : '');
+    t.innerHTML = esc(s.name) + ((s.saved || s.auto) ? ' <span class="chk">✓</span>' : '');
+    t.onclick = () => { curStudent = i; renderQuiz(); };
+    tabs.appendChild(t);
+  });
+  /* chip indeks soal */
+  const idx = $('#quizIdx'); idx.innerHTML = '';
+  KUIS.forEach((_, qi) => {
+    const b = document.createElement('button');
+    b.textContent = qi + 1;
+    if(QS.revealed){
+      const a = st.ans[qi];
+      if(a === undefined){ b.className = ''; b.style.opacity = .45; }
+      else b.className = (a === KUIS[qi].key) ? 'hit' : 'miss';
+    } else if(st.ans[qi] !== undefined) b.className = 'ans';
+    b.title = 'Soal ' + (qi + 1);
+    b.onclick = () => document.getElementById('kq' + qi).scrollIntoView({behavior:'smooth', block:'start'});
+    idx.appendChild(b);
+  });
+  /* panel soal */
+  const panels = $('#quizPanels'); panels.innerHTML = '';
+  const lockAll = QS.revealed || QS.timeUp;
+  KUIS.forEach((item, qi) => {
+    const d = document.createElement('div');
+    d.className = 'qcard' + (QS.revealed ? ' revealed' : '');
+    d.id = 'kq' + qi;
+    let opts = '';
+    item.opts.forEach((o, oi) => {
+      let cls = 'opt';
+      if(st.ans[qi] === oi) cls += ' sel';
+      if(QS.revealed){
+        if(oi === item.key) cls += ' correct';
+        else if(st.ans[qi] === oi) cls += ' wrong';
+        cls += ' lock';
+      } else if(lockAll || st.saved) cls += ' lock';
+      opts += `<label class="${cls}"><input type="radio" name="kq${qi}" data-qi="${qi}" data-oi="${oi}" ${st.ans[qi] === oi ? 'checked' : ''}><span class="letter">${LET[oi]}</span><span>${o}</span></label>`;
+    });
+    const perSt = QS.revealed ? perStudentMarks(qi) : '';
+    d.innerHTML = `
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div class="qnum">${qi + 1}</div>
+        <div style="flex:1;min-width:0">
+          <div class="qtext">${item.q}</div>
+          <div class="opts">${opts}</div>
+          <div class="qkey"><span class="ktag">Kunci: ${LET[item.key]} · Pembahasan</span>${item.bah}${perSt}</div>
+        </div>
+      </div>`;
+    panels.appendChild(d);
+  });
+  /* baris simpan */
+  const stSaved = st.saved || st.auto;
+  $('#saveRow').innerHTML = `
+    <button class="btn primary" id="btnSave" ${stSaved ? 'disabled' : ''}>💾 Simpan Jawaban: ${esc(st.name)}</button>
+    <span class="savestate ${stSaved ? 'saved' : 'unsaved'}">${stSaved ? '✓ Jawaban ' + esc(st.name) + ' tersimpan' : 'Belum disimpan — jawaban bisa diubah'}</span>`;
+  const bs = $('#btnSave');
+  if(bs) bs.onclick = onSaveClick;
+}
+
+function perStudentMarks(qi){
+  return '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:.8rem;color:var(--muted)">Jawaban siswa:</span>' +
+    QS.students.map(st => {
+      const a = st.ans[qi];
+      const cls = a === undefined ? 'kos' : (a === KUIS[qi].key ? 'ok' : 'no');
+      const txt = a === undefined ? '—' : LET[a];
+      return `<span class="chip ${cls}" style="width:auto;padding:0 10px">${esc(st.name)}: ${txt}</span>`;
+    }).join('') + '</div>';
+}
+
+$('#quizPanels').addEventListener('change', e => {
+  const inp = e.target;
+  if(inp.type !== 'radio') return;
+  const qi = +inp.dataset.qi, oi = +inp.dataset.oi;
+  const st = QS.students[curStudent];
+  if(st.saved || st.auto || QS.revealed || QS.timeUp) return;
+  st.ans[qi] = oi;
+  const chip = $$('#quizIdx button')[qi];
+  if(chip && !QS.revealed) chip.className = 'ans';
+});
+
+function onSaveClick(){
+  const st = QS.students[curStudent];
+  if(st.saved || st.auto || QS.revealed || QS.timeUp) return;
+  const blanks = KUIS.reduce((n, _, qi) => n + (st.ans[qi] === undefined ? 1 : 0), 0);
+  if(blanks > 0){
+    showModal('⚠️ Masih ada soal kosong', `Siswa <b>${esc(st.name)}</b> belum menjawab <b>${blanks} soal</b>. Soal kosong akan dihitung salah. Simpan sekali lagi?`, [
+      {label:'Kembali Mengerjakan', cls:''},
+      {label:'Ya, Simpan Sekali Jadi', cls:'primary', cb: () => doSave(st)}
+    ]);
+  } else doSave(st);
+}
+function doSave(st){
+  st.saved = true;
+  toast('✓ Jawaban ' + st.name + ' tersimpan');
+  const nextUnsaved = QS.students.findIndex(s => !s.saved && !s.auto);
+  if(nextUnsaved !== -1) curStudent = nextUnsaved;
+  renderQuiz();
+  const done = QS.students.every(s => s.saved || s.auto);
+  if(done){
+    setStatus('🎉 Semua siswa sudah menyimpan jawaban', 'saved');
+    if(!QS.allSavedShown && !QS.timeUp){
+      QS.allSavedShown = true;
+      showModal('🎉 Semua siswa sudah menjawab!', 'Semua siswa telah menyimpan jawabannya. Tampilkan <b>kunci jawaban &amp; pembahasan</b> sekarang?', [
+        {label:'Belum, Nanti Dulu', cls:''},
+        {label:'📖 Tampilkan Kunci & Pembahasan', cls:'primary', cb: reveal}
+      ]);
+    }
+  } else setStatus(`Tersimpan ${QS.students.filter(s => s.saved || s.auto).length}/${QS.students.length} siswa — lanjut ke tab berikutnya`, 'unsaved');
+}
+
+/* ---- timer ---- */
+function startTimer(){
+  stopTimer(); renderTimer();
+  QS.tick = setInterval(() => {
+    QS.remaining--;
+    if(QS.remaining <= 0){ QS.remaining = 0; renderTimer(); timeUp(); }
+    else renderTimer();
+  }, 1000);
+}
+function stopTimer(){ if(QS.tick){ clearInterval(QS.tick); QS.tick = null; } }
+function renderTimer(){
+  const t = $('#timer');
+  const m = Math.floor(QS.remaining / 60), s = QS.remaining % 60;
+  t.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  t.className = (QS.timeUp || QS.revealed) ? 'done' : (QS.remaining <= 60 ? 'danger' : '');
+}
+$('#btnPlus15').onclick = () => {
+  if(!QS.started || QS.revealed || QS.timeUp) return;
+  QS.remaining += 15;
+  renderTimer();
+  toast('+15 detik ditambahkan ⏱️');
+};
+function timeUp(){
+  QS.timeUp = true; stopTimer();
+  QS.students.forEach(st => { if(!st.saved) st.auto = true; });
+  renderTimer(); renderQuiz();
+  $('#btnPlus15').disabled = true;
+  setStatus('⏰ Waktu habis — jawaban dinilai otomatis', 'unsaved');
+  showModal('⏰ Waktu Habis!', 'Waktu pengerjaan sudah habis. Jawaban yang telah dipilih dinilai otomatis. Tampilkan <b>kunci jawaban &amp; pembahasan</b>?', [
+    {label:'📖 Tampilkan Kunci & Pembahasan', cls:'primary', cb: reveal}
+  ]);
+}
+
+/* ---- pembahasan & akhiri kuis ---- */
+function reveal(){
+  QS.revealed = true; stopTimer();
+  renderTimer(); renderQuiz();
+  $('#btnPlus15').disabled = true;
+  setStatus('✅ Kunci & pembahasan ditampilkan — tekan <b>Akhiri Kuis</b> untuk melihat hasil', 'saved');
+  toast('Kunci jawaban & pembahasan ditampilkan 📖');
+}
+$('#btnEndQuiz').onclick = () => {
+  if(!QS.started) return;
+  showModal('■ Akhiri Kuis?', 'Semua jawaban akan dinilai dan hasil pengerjaan siswa ditampilkan. Lanjutkan?', [
+    {label:'Batal', cls:''},
+    {label:'Ya, Akhiri & Lihat Hasil', cls:'red', cb: endQuiz}
+  ]);
+};
+function endQuiz(){
+  QS.students.forEach(st => { if(!st.saved) st.auto = true; });
+  if(!QS.revealed) reveal();
+  showResults();
+  go(13);
+}
+$('#btnSeeBahasan').onclick = () => go(12);
+$('#btnRetryQuiz').onclick = () => {
+  showModal('🔁 Ulangi Kuis?', 'Semua jawaban, waktu, dan hasil kuis akan dihapus. Kembali ke pengaturan kuis?', [
+    {label:'Batal', cls:''},
+    {label:'Ya, Ulangi', cls:'red', cb: resetQuiz}
+  ]);
+};
+function resetQuiz(){
+  QS.started = false; QS.revealed = false; QS.timeUp = false; QS.students = [];
+  stopTimer();
+  QS.remaining = (parseInt($('#durInput').value, 10) || 20) * 60;
+  renderTimer();
+  $('#quizArea').style.display = 'none';
+  $('#quizEmpty').style.display = 'block';
+  $('#resArea').style.display = 'none';
+  $('#resEmpty').style.display = 'block';
+  $('#btnPlus15').disabled = true;
+  $('#btnEndQuiz').disabled = true;
+  setStatus('Kuis belum dimulai', 'unsaved');
+  go(11);
+  toast('Kuis direset — atur durasi lalu mulai lagi 🚀');
+}
+
+/* ---- hasil ---- */
+function showResults(){
+  $('#resEmpty').style.display = 'none';
+  $('#resArea').style.display = 'block';
+  const cards = $('#resCards'); cards.innerHTML = '';
+  const rows = [];
+  QS.students.forEach(st => {
+    let benar = 0, salah = 0, kosong = 0;
+    KUIS.forEach((item, qi) => {
+      const a = st.ans[qi];
+      if(a === undefined) kosong++;
+      else if(a === item.key) benar++;
+      else salah++;
+    });
+    const nilai = benar * 5;
+    let chips = '';
+    KUIS.forEach((item, qi) => {
+      const a = st.ans[qi];
+      const cls = a === undefined ? 'kos' : (a === item.key ? 'ok' : 'no');
+      chips += `<span class="chip ${cls}" title="Soal ${qi + 1}: ${a === undefined ? 'kosong' : 'pilih ' + LET[a] + ', kunci ' + LET[item.key]}">${qi + 1}</span>`;
+    });
+    const ket = st.saved ? 'jawaban tersimpan' : (st.auto ? 'otomatis dinilai (waktu habis / kuis diakhiri)' : 'tidak menyimpan jawaban');
+    const card = document.createElement('div'); card.className = 'rescard';
+    card.innerHTML = `
+      <div class="rname">👤 ${esc(st.name)}</div>
+      <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap">
+        <div class="rnil">${nilai}</div>
+        <div style="font-size:.85rem;color:var(--muted);padding-bottom:6px">dari 100 · ${ket}</div>
+      </div>
+      <div class="resbar"><div style="width:${nilai}%"></div></div>
+      <div class="rstats"><span style="color:var(--green)">✔ Benar: <b>${benar}</b></span><span style="color:var(--red)">✘ Salah: <b>${salah}</b></span><span>○ Kosong: <b>${kosong}</b></span></div>
+      <div class="chips" style="margin-top:10px">${chips}</div>`;
+    cards.appendChild(card);
+    rows.push({name: st.name, benar, salah, kosong, nilai, ket});
+  });
+  $('#resTable').innerHTML = `
+    <tr><th>Siswa</th><th style="text-align:center">Benar</th><th style="text-align:center">Salah</th><th style="text-align:center">Kosong</th><th style="text-align:center">Nilai</th><th>Keterangan</th></tr>` +
+    rows.map(r => `<tr><td>${esc(r.name)}</td><td class="num" style="color:var(--green)">${r.benar}</td><td class="num" style="color:var(--red)">${r.salah}</td><td class="num">${r.kosong}</td><td class="num"><b>${r.nilai}</b></td><td>${r.ket}</td></tr>`).join('');
+}
+
+/* ================= REFLEKSI ================= */
+let reflScore = 0;
+$$('#emojiRow .emoji').forEach(b => b.onclick = () => {
+  $$('#emojiRow .emoji').forEach(x => x.classList.remove('sel'));
+  b.classList.add('sel');
+  reflScore = +b.dataset.v;
+});
+$('#btnRefl').onclick = () => {
+  if(!reflScore){ toast('Pilih emoji perasaanmu dulu ya 😊'); return; }
+  const data = { skor: reflScore, t1: $('#refl1').value, t2: $('#refl2').value, t3: $('#refl3').value, waktu: new Date().toLocaleString('id-ID') };
+  localStorage.setItem('bt_refleksi', JSON.stringify(data));
+  $('#reflFb').textContent = '✅ Refleksi tersimpan di perangkat ini';
+  $('#reflFb').className = 'fbk ok';
+  toast('Terima kasih atas refleksinya! 🙏');
+};
+
+/* ================= INIT ================= */
+renderStuInputs();
+renderLatihan();
+buildMenu();
+$('#timer').textContent = '20:00';
+go(0);
+</script>
+</body>
+</html>
